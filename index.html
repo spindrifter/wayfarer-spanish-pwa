@@ -7909,7 +7909,7 @@ class AudioControllerEngine {
     this.buffers = {};
     this.loadedModule = null;
     this.currentSource = null;
-    this.spriteUrl = './audio/mod_01.flac';
+    this.spriteUrl = './mod_01.flac';
     this.htmlAudio = null;
     this.blobUrl = null;
     this.stopTimer = null;
@@ -7937,7 +7937,7 @@ class AudioControllerEngine {
     if (this.buffers[num]) {
       this.audioBuffer = this.buffers[num];
       this.loadedModule = num;
-      this.spriteUrl = `./audio/mod_${pad}.flac`;
+      this.spriteUrl = `./mod_${pad}.flac`;
       this.isLoaded = true;
       return true;
     }
@@ -7951,12 +7951,12 @@ class AudioControllerEngine {
         this.buffers[num] = decoded;
         this.audioBuffer = decoded;
         this.loadedModule = num;
-        this.spriteUrl = `./audio/mod_${pad}.flac`;
+        this.spriteUrl = `./mod_${pad}.flac`;
         this.isLoaded = true;
         return true;
       } catch (e) {}
     }
-    for (const url of [`./audio/mod_${pad}.flac`]) {
+    for (const url of [`./mod_${pad}.flac`]) {
       try {
         const response = await fetch(url);
         if (!response.ok) continue;
