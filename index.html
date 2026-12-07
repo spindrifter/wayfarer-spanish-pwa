@@ -1228,6 +1228,10 @@ body.dark-mode .replies-box {
 .modal-card.replies-sheet .brick-phon {
   color: #FFFFFF !important;
 }
+.modal-card.replies-sheet .phon-syl.active {
+  background: #FBBF24 !important;
+  color: #111827 !important;
+}
 
 </style>
 </head>
@@ -8556,6 +8560,48 @@ function renderPhoneticSyllables(text) {
     }
   });
 }
+
+let _replyPhonRaf = null;
+function stopReplyPhoneticSweep() {
+  if (_replyPhonRaf) { cancelAnimationFrame(_replyPhonRaf); _replyPhonRaf = null; }
+  document.querySelectorAll('.modal-card.replies-sheet .phon-syl.active').forEach((s) => s.classList.remove('active'));
+}
+function renderReplyPhonetics(el, text) {
+  if (!el) return;
+  el.innerHTML = '';
+  const parts = String(text || '').split(/([•\s]+)/);
+  parts.forEach((part) => {
+    if (!part) return;
+    if (/^[•\s]+$/.test(part)) {
+      el.appendChild(document.createTextNode(part));
+    } else {
+      const sp = document.createElement('span');
+      sp.className = 'phon-syl';
+      sp.textContent = part;
+      el.appendChild(sp);
+    }
+  });
+}
+function startReplyPhoneticSweep(el, durationSec, rate) {
+  stopReplyPhoneticSweep();
+  if (!el) return;
+  const syls = Array.from(el.querySelectorAll('.phon-syl'));
+  if (!syls.length) return;
+  const totalMs = Math.max(250, ((Number(durationSec) || 1.5) / (Number(rate) || 1.0)) * 1000);
+  const t0 = performance.now();
+  function tick(now) {
+    const elapsed = now - t0;
+    if (elapsed >= totalMs) {
+      stopReplyPhoneticSweep();
+      return;
+    }
+    const idx = Math.min(syls.length - 1, Math.floor((elapsed / totalMs) * syls.length));
+    syls.forEach((s, i) => s.classList.toggle('active', i === idx));
+    _replyPhonRaf = requestAnimationFrame(tick);
+  }
+  _replyPhonRaf = requestAnimationFrame(tick);
+}
+
 function startPhoneticSweep(durationSec, rate) {
   stopPhoneticSweep();
   if (!phoneticGuide) return;
@@ -8877,13 +8923,16 @@ function initEvents() {
               <div class="brick-body">
                 <div class="brick-en">${b.english || ''}</div>
                 <div class="brick-text">${b.text}</div>
-                <div class="brick-phon">${b.phonetic || ''}</div>
+                <div class="brick-phon"></div>
               </div>
             </div>
           `;
+          const phonEl = item.querySelector('.brick-phon');
+          renderReplyPhonetics(phonEl, b.phonetic || '');
           item.addEventListener('click', (ev) => {
             ev.stopPropagation();
             playTextOrSlice(b.text, b.audioStart, b.audioDuration, card.module);
+            startReplyPhoneticSweep(phonEl, b.audioDuration, currentSpeed);
           });
           list.appendChild(item);
         });
@@ -9133,6 +9182,7 @@ if (closeModalBtn) closeModalBtn.addEventListener('click', () => {
   modalOverlay.classList.add('hidden');
   const mc = modalOverlay.querySelector('.modal-card');
   if (mc) mc.classList.remove('replies-sheet');
+  stopReplyPhoneticSweep();
 });
 
 // Onboarding 3-screen controller + Guide reopen button
