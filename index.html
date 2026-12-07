@@ -166,18 +166,29 @@ body {
 .reading-stage {
   flex: 1 1 auto;
   min-height: 0;
-  padding: 14px 18px;
+  padding: 20px 18px;
   display: flex;
   flex-direction: column;
   text-align: center;
   overflow-y: auto;
 }
 
-.stage-inner { margin: auto 0; width: 100%; display: flex; flex-direction: column; }
-.meaning-display { font-size: 19px; font-weight: 600; color: var(--english-color); margin-bottom: 8px; }
-.primary-shield { font-size: 30px; font-weight: 700; line-height: 1.15; }
-.bracketed-modifier { font-size: 17px; font-weight: 500; color: var(--accent-amber); margin-top: 6px; }
-.phonetic-guide { font-family: monospace; font-size: 17px; font-weight: 700; margin-top: 12px; }
+.stage-inner {
+  margin: auto 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 20px 16px;
+  border-radius: 16px;
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+.meaning-display { font-size: 19px; font-weight: 600; color: var(--english-color); margin-bottom: 4px; line-height: 1.35; }
+.primary-shield { font-size: 30px; font-weight: 700; line-height: 1.24; letter-spacing: 0.01em; padding: 2px 0; }
+.bracketed-modifier { font-size: 17px; font-weight: 500; color: var(--accent-amber); margin-top: 2px; line-height: 1.3; }
+.phonetic-guide { font-family: monospace; font-size: 17px; font-weight: 700; margin-top: 6px; line-height: 1.4; }
 .phon-syl { display: inline; border-radius: 4px; padding: 1px 2px; transition: background-color 0.08s ease, color 0.08s ease; }
 .phon-syl.active { background: var(--accent-amber); color: var(--btn-audio-bg); }
 
@@ -995,27 +1006,251 @@ body {
   align-items: center;
   justify-content: center;
 }
+
+.interaction-zone {
+  gap: 12px !important;
+  padding-bottom: calc(4px + env(safe-area-inset-bottom)) !important;
+}
+.reading-stage {
+  margin: 4px 0 !important;
+  padding: 10px 14px !important;
+}
+.live-hint-bar {
+  margin-top: 8px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px dashed var(--border-color);
+  font-size: 12px;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* === INTEGRATED WORD SWAPPING VIEW === */
+#wsContainer {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  width: 100vw;
+  max-width: 480px;
+  margin: 0 auto;
+}
+.ws-topbar {
+  flex: 0 0 46px;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+.ws-modbar {
+  flex: 0 0 auto;
+  padding: 6px 12px;
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.ws-stage-top {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 18px 18px 6px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow-y: auto;
+  text-align: center;
+}
+.ws-phrase-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px 12px;
+  border-radius: 16px;
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+}
+.ws-meaning { font-size: 18px; font-weight: 600; color: var(--english-color); line-height: 1.35; }
+.ws-phrase-es { font-size: 27px; font-weight: 800; color: var(--text-main); line-height: 1.24; }
+.swap-hl { color: var(--accent-amber); text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 2.5px; }
+.ws-phonetic { font-family: monospace; font-size: 16px; font-weight: 700; color: var(--text-main); line-height: 1.35; }
+.ws-stage-bottom {
+  flex: 0 0 auto;
+  padding: 8px 14px calc(14px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.swap-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.swap-btn {
+  background: var(--card-bg);
+  color: var(--text-main);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 10px 8px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.swap-btn.active {
+  border: 2px solid var(--accent-amber);
+  background: var(--amber-soft);
+}
+.ws-nav-row {
+  display: flex;
+  gap: 10px;
+}
+.ws-nav-row .nav-btn { flex: 1; }
+.preview-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.preview-tab-btn {
+  flex: 1 1 46%;
+  background: var(--card-bg);
+  color: var(--text-main);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 8px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.preview-tab-btn.active {
+  border: 2px solid var(--accent-amber);
+  background: var(--amber-soft);
+}
+
+
+/* === MODULE 1 REVIEW FIXES === */
+.mod-select {
+  max-width: 112px !important;
+}
+.stage-inner {
+  background: var(--card-bg) !important;
+  border: 1px solid var(--border-color) !important;
+  border-radius: 16px !important;
+  padding: 20px 16px !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08) !important;
+}
+
+
+
+.replies-box {
+  margin-top: 12px;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 10px;
+  background: rgba(255, 248, 244, 0.28);
+}
+body.dark-mode .replies-box {
+  background: rgba(8, 35, 45, 0.45);
+}
+.replies-box .expansion-bricks {
+  margin-top: 0 !important;
+  max-height: 165px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+.replies-box .ob-scroll-bar {
+  margin-top: 8px;
+  display: flex;
+  gap: 8px;
+}
+.ob-scroll-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+
+/* === HEADER FIT & VISIBLE REPLIES SCROLLBAR === */
+.app-header {
+  padding: 0 8px !important;
+  gap: 4px !important;
+}
+#cardCounter {
+  font-size: 11px !important;
+  flex-shrink: 0 !important;
+}
+.mod-select {
+  max-width: 98px !important;
+  min-width: 90px !important;
+  font-size: 11.5px !important;
+  padding: 0 4px !important;
+}
+#focusDeckBtn {
+  font-size: 11px !important;
+  padding: 4px 7px !important;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+}
+#menuBtn {
+  font-size: 11.5px !important;
+  padding: 4px 8px !important;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+}
+.replies-box .expansion-bricks::-webkit-scrollbar {
+  width: 6px;
+}
+.replies-box .expansion-bricks::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.08);
+  border-radius: 999px;
+}
+.replies-box .expansion-bricks::-webkit-scrollbar-thumb {
+  background: var(--accent-amber);
+  border-radius: 999px;
+}
+
+
+
+/* === LOCAL REPLIES SHEET AMENDMENTS === */
+.modal-card.replies-sheet #closeModalBtn {
+  background: #EA580C !important;
+  color: #FFFFFF !important;
+  border: none !important;
+  font-weight: 700 !important;
+}
+.modal-card.replies-sheet .brick-item {
+  background: #1F2937 !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+}
+.modal-card.replies-sheet .brick-en,
+.modal-card.replies-sheet .brick-text,
+.modal-card.replies-sheet .brick-phon {
+  color: #FFFFFF !important;
+}
+
 </style>
 </head>
 <body>
 
   <div class="viewport-container">
     <header class="app-header">
+      <span id="cardCounter">1 / 25</span>
       <select id="moduleSelect" class="mod-select" aria-label="Module Selector">
-        <option value="1">Mod 01</option>
-        <option value="2">Mod 02</option>
-        <option value="3">Mod 03</option>
-        <option value="4">Mod 04</option>
-        <option value="5">Mod 05</option>
-        <option value="6">Mod 06</option>
-        <option value="7">Mod 07</option>
-        <option value="8">Mod 08</option>
-        <option value="9">Mod 09</option>
-        <option value="10">Mod 10</option>
+        <option value="1">Module 01</option>
+        <option value="2">Module 02</option>
+        <option value="3">Module 03</option>
+        <option value="4">Module 04</option>
+        <option value="5">Module 05</option>
+        <option value="6">Module 06</option>
+        <option value="7">Module 07</option>
+        <option value="8">Module 08</option>
+        <option value="9">Module 09</option>
+        <option value="10">Module 10</option>
       </select>
       <button id="focusDeckBtn" class="theme-btn" type="button">★ Bookmarks (0)</button>
       <button id="menuBtn" class="theme-btn" type="button">☰ Menu</button>
-      <span id="cardCounter">1 / 25</span>
+      
     </header>
 
     <div class="subbar">
@@ -1037,8 +1272,8 @@ body {
 
         <div id="obStep0" class="ob-step">
           <h1 class="doorway-title">Welcome to Wayfarer</h1>
-          <div class="doorway-note"><strong>Choose Your Guide:</strong> Take the <strong>Quick Tour</strong> right here on your phone, or open the <strong>Printable PDF Manual</strong> if you prefer reading from paper.</div>
-          <div class="doorway-note"><strong>Works Anywhere Offline:</strong> All 10 modules (250 phrases + studio audio) run 100% without internet once loaded &mdash; on a flight, on a train, or in a remote village.</div>
+          <div class="doorway-note"><strong>Castilian Spanish Course &amp; User Guide:</strong> An interactive Castilian Spanish course and <strong>User Guide</strong> built for real travel &mdash; online or offline, on a flight, train, or quiet village street. Tap the <strong>&ldquo;Quick Tour (Next &rarr;)&rdquo; button</strong> to see how it works, or tap the <strong>&ldquo;Printable PDF Manual&rdquo; button</strong> to read on paper.</div>
+          <div class="doorway-note"><strong>What You Get:</strong> Master 250 everyday phrases, 100 swappable phrases (400 spoken combinations), and 4 curriculum milestones with studio voices.</div>
           <button id="obNext0" class="doorway-btn" type="button">Quick Tour (Next &rarr;)</button>
           <div class="ob-actions">
             <button id="obPaperBtn" class="ob-sec-btn" type="button">Printable PDF Manual</button>
@@ -1048,13 +1283,14 @@ body {
 
         <div id="obStep1" class="ob-step hidden">
           <h1 class="doorway-title">How to Read &amp; Listen</h1>
-          <div class="doorway-note"><strong>How Each Card Flows:</strong> Read the English first, watch the Spanish roll in, then hear the voice as the gold highlight steps across the syllables. Slow the slider (0.50x&ndash;1.50x) anytime.</div>
+          <div class="doorway-note"><strong>See It, Hear It, Speak It:</strong> Read the English first, watch the Spanish and its <strong>phonetic</strong> guide sweep in, then follow the gold highlight across each <strong>phonetic</strong> syllable with studio Castilian audio. Slide the speed from 0.50x to 1.50x anytime.</div>
           <div class="doorway-note" style="text-align:center;">
             <div style="font-weight:700;margin-bottom:5px;">Sample: Buenos d&iacute;as. &mdash; <span id="obSamplePhon" style="font-family:monospace;"><span class="ob-syl phon-syl">BWEH</span>&bull;<span class="ob-syl phon-syl">nos</span> <span class="ob-syl phon-syl">DEE</span>&bull;<span class="ob-syl phon-syl">as.</span></span></div>
+            <div style="font-size:12px;color:var(--text-muted);margin-bottom:6px;"><strong>Phonetics Key:</strong> &bull; = syllable break &bull; CAPS = stress &bull; th = Castilian z/c (e.g. ther&bull;VEH&bull;thah)</div>
             <button id="obTryAudioBtn" class="ob-sec-btn" style="width:100%;font-weight:700;min-height:40px;" type="button">&#9654; Try Audio Sample</button>
           </div>
-          <div class="doorway-note"><strong>&#10022; Note (Wayfarer Astrolabe):</strong> Just as mariners used an astrolabe to navigate unfamiliar skies, Wayfarer&rsquo;s <strong>&#10022; Note</strong> acts as your cultural compass &mdash; quick tips on Spanish etiquette.</div>
-          <button id="obNext1" class="doorway-btn" type="button">Next: Practice &amp; Checks &rarr;</button>
+          <div class="doorway-note"><strong>&#10022; Note (Wayfarer Astrolabe):</strong> Like a sailor&rsquo;s astrolabe, the <strong>&ldquo;&#10022; Note&rdquo; button</strong> at the top right of every card is your cultural compass &mdash; tap it for fast, practical tips on Spanish manners and everyday use.</div>
+          <button id="obNext1" class="doorway-btn" type="button">Next: Practice &amp; Milestones &rarr;</button>
           <div class="ob-actions">
             <button id="obBack1" class="ob-sec-btn" type="button">&larr; Back</button>
             <button id="obSkip1" class="ob-sec-btn" type="button">Skip</button>
@@ -1062,10 +1298,10 @@ body {
         </div>
 
         <div id="obStep2" class="ob-step hidden">
-          <h1 class="doorway-title" style="margin-bottom:8px;">Practice &amp; Checks</h1>
-          <div class="doorway-note"><strong>Smart Review:</strong> Tap <strong>&ldquo;Needs Practice&rdquo;</strong> to stay on the card and keep listening (the app brings it back sooner later on), or <strong>&ldquo;Got It&rdquo;</strong> when you know it to move straight to the next card.</div>
-          <div class="doorway-note"><strong>&#9733; Bookmark:</strong> Tap <strong>&#9733; Bookmark</strong> on any card to save it in <strong>&#9733; Bookmarks (0)</strong> at the top for your own review anytime.</div>
-          <div class="doorway-note"><strong>Local Replies &amp; 4-Stage Checks:</strong> Hear what locals say back right away or later &mdash; just before each Milestone Check (after Modules 3, 6, 9, and 10).</div>
+          <h1 class="doorway-title" style="margin-bottom:8px;">Practice &amp; Milestones</h1>
+          <div class="doorway-note"><strong>Smart Review &amp; Bookmarks:</strong> Tap the <strong>&ldquo;Needs Practice&rdquo; button</strong> to keep listening right on the card, the <strong>&ldquo;Got It&rdquo; button</strong> to move on, or the <strong>&ldquo;&#9733; Bookmark&rdquo; button</strong> to save your personal favorites.</div>
+          <div class="doorway-note"><strong>Local Replies:</strong> Tap the <strong>&ldquo;Play Local Replies&rdquo; button</strong> on any card to hear what Spaniards actually say back in real conversation.</div>
+          <div class="doorway-note"><strong>4 Curriculum Milestones &amp; Word Swapping:</strong> Hit your curriculum milestones at Modules 03, 06, 09, and 10 &mdash; and pass the final milestone to unlock Word Swapping (100 stems, 400 combinations).</div>
           <button id="startModBtn" class="doorway-btn" type="button">Start Learning &rarr;</button>
           <div class="ob-actions">
             <button id="obBack2" class="ob-sec-btn" type="button">&larr; Back</button>
@@ -1089,8 +1325,11 @@ body {
         </div>
         <button id="repliesToggle" class="replies-toggle-btn" type="button" style="display:none;"></button>
         <div id="repliesNone" class="replies-none" style="display:none;">No reply needed</div>
-        <div id="expansionBricks" class="expansion-bricks" style="display:none;"></div>
-        <div id="scrollMoreHint" class="scroll-more-hint" style="display:none;">Scroll for more &#9662;</div>
+        <div id="repliesBox" class="replies-box" style="display:none;">
+          <div id="cardScrollBar" class="ob-scroll-bar" style="display:none;"><span style="font-size:11px;font-weight:700;color:var(--text-muted);margin-right:auto;align-self:center;">More replies</span><button id="cardScrollUp" class="ob-scroll-btn" type="button">&#9650;</button><button id="cardScrollDown" class="ob-scroll-btn" type="button">&#9660;</button></div>
+          <div id="expansionBricks" class="expansion-bricks"></div>
+        </div>
+        <div id="liveHintBar" class="live-hint-bar hidden">Tip: Tap the card anytime to reveal Spanish early, or tap ★ Bookmark to save it.</div>
       </div>
     </main>
 
@@ -1129,8 +1368,38 @@ body {
   </div>
 
   
-  <script>
-const FLAC_B64 = {};
+  
+  <div id="wsContainer" class="hidden">
+    <header class="ws-topbar">
+      <button id="wsBackAlphaBtn" class="theme-btn" type="button">&larr; Alpha</button>
+      <span>WORD SWAPPING</span>
+      <span id="wsCounter">1 / 100</span>
+    </header>
+    <div class="ws-modbar">
+      <select id="wsModSelect" class="mod-select" aria-label="Word Swapping Module"></select>
+    </div>
+    <main class="ws-stage-top">
+      <div class="ws-phrase-card">
+        <div id="wsMeaningLine" class="ws-meaning"></div>
+        <div id="wsPhraseEs" class="ws-phrase-es"></div>
+        <div id="wsPhoneticLine" class="ws-phonetic"></div>
+      </div>
+    </main>
+    <section class="ws-stage-bottom">
+      <div id="wsSwapGrid" class="swap-grid"></div>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <span style="font-size:12px;font-weight:700;color:var(--text-muted);">Speed</span>
+        <input id="wsSpeedSlider" type="range" min="0.50" max="1.50" step="0.10" value="1.00" style="flex:1;">
+      </div>
+      <button id="wsPlayBtn" class="doorway-btn" type="button">&#9654; Listen (1.00x)</button>
+      <div class="ws-nav-row">
+        <button id="wsPrevBtn" class="nav-btn" type="button">&larr;</button>
+        <button id="wsNextBtn" class="nav-btn" type="button">&rarr;</button>
+      </div>
+    </section>
+  </div>
+
+<script>
 /* cards.data.js - Wayfarer Castilian es-ES Modules 01-10 (250 Cards) */
 /* All 10 Modules (556 Utterances) Sliced & Verified from Lossless Master Audio */
 
@@ -7795,6 +8064,7 @@ class StorageController {
       key: 'main',
       phoneticsGateAccepted: false,
       unlockedMaxModule: 0,
+      completedModules: {},
       milestoneChecks: {},
       wordSwappingUnlocked: false,
       updatedAt: null
@@ -7865,171 +8135,107 @@ class StorageController {
 const Storage = new StorageController();
 
 /* AudioController.js - Pitch-Preserving 0.6x-1.3x Playback Engine */
-function _encodeWavSliceBlobUrl(audioBuffer, startTime, duration) {
-  const sr = audioBuffer.sampleRate;
-  const chCount = audioBuffer.numberOfChannels;
-  const startSample = Math.max(0, Math.floor(startTime * sr));
-  const endSample = Math.min(audioBuffer.length, Math.ceil((startTime + duration) * sr));
-  const frameCount = Math.max(1, endSample - startSample);
-  const dataBytes = frameCount * chCount * 2;
-  const buf = new ArrayBuffer(44 + dataBytes);
-  const view = new DataView(buf);
-  const writeStr = (off, s) => { for (let i = 0; i < s.length; i++) view.setUint8(off + i, s.charCodeAt(i)); };
-  writeStr(0, 'RIFF');
-  view.setUint32(4, 36 + dataBytes, true);
-  writeStr(8, 'WAVE');
-  writeStr(12, 'fmt ');
-  view.setUint32(16, 16, true);
-  view.setUint16(20, 1, true);
-  view.setUint16(22, chCount, true);
-  view.setUint32(24, sr, true);
-  view.setUint32(28, sr * chCount * 2, true);
-  view.setUint16(32, chCount * 2, true);
-  view.setUint16(34, 16, true);
-  writeStr(36, 'data');
-  view.setUint32(40, dataBytes, true);
-  const channels = [];
-  for (let c = 0; c < chCount; c++) channels.push(audioBuffer.getChannelData(c));
-  let offset = 44;
-  for (let i = 0; i < frameCount; i++) {
-    const idx = startSample + i;
-    for (let c = 0; c < chCount; c++) {
-      let s = channels[c][idx] || 0;
-      if (s > 1) s = 1; else if (s < -1) s = -1;
-      view.setInt16(offset, s < 0 ? s * 0x8000 : s * 0x7FFF, true);
-      offset += 2;
-    }
+
+
+window.__wayfarerPreviewMode = true;
+function isPreviewMode() {
+  try {
+    const saved = localStorage.getItem('wayfarer_preview');
+    if (saved === '0') return false;
+    return true;
+  } catch (e) {
+    return Boolean(window.__wayfarerPreviewMode);
   }
-  return URL.createObjectURL(new Blob([buf], { type: 'audio/wav' }));
 }
+function setPreviewMode(on) {
+  window.__wayfarerPreviewMode = Boolean(on);
+  try { localStorage.setItem('wayfarer_preview', on ? '1' : '0'); } catch (e) {}
+}
+
+window.__wayfarerDiag = { lastError: 'none', lastAudioUrl: 'none', lastAudioStatus: 'idle' };
+window.addEventListener('error', (ev) => {
+  window.__wayfarerDiag.lastError = ev && ev.message ? String(ev.message) : 'script error';
+});
+window.addEventListener('unhandledrejection', (ev) => {
+  window.__wayfarerDiag.lastError = ev && ev.reason ? String(ev.reason) : 'promise rejection';
+});
+function buildWayfarerDiagnosticReport() {
+  const mod = typeof activeModule !== 'undefined' ? activeModule : 1;
+  const cardIdx = typeof currentIndex !== 'undefined' ? (currentIndex + 1) : 1;
+  const diag = window.__wayfarerDiag || {};
+  const audioState = diag.lastAudioStatus === 'error' ? 'Audio missing' : (diag.lastAudioStatus === 'blocked' ? 'Audio blocked' : 'Audio OK');
+  const errLine = diag.lastError && diag.lastError !== 'none' ? 'Issue: ' + diag.lastError : 'Issue: None';
+  return [
+    'Wayfarer Status — Mod ' + String(mod).padStart(2, '0') + ', Card ' + cardIdx,
+    audioState,
+    errLine
+  ].join('\n');
+}
+
 class AudioControllerEngine {
   constructor() {
     this.audioCtx = null;
-    this.audioBuffer = null;
-    this.buffers = {};
-    this.loadedModule = null;
-    this.currentSource = null;
-    this.spriteUrl = './mod_01.flac';
+    this.loadedModule = 1;
     this.htmlAudio = null;
-    this.blobUrl = null;
+    this._playToken = 0;
     this.stopTimer = null;
-    this.isLoaded = false;
+    this.isLoaded = true;
   }
-  init() {
-    if (!this.audioCtx) {
-      const AudioContext = window.AudioContext || window.webkitAudioContext;
-      this.audioCtx = new AudioContext();
-    }
-    if (this.audioCtx.state === 'suspended' || this.audioCtx.state === 'interrupted') {
-      this.audioCtx.resume().catch(() => {});
-    }
-  }
-  async ensureReady() {
-    this.init();
-    if (this.audioCtx && (this.audioCtx.state === 'suspended' || this.audioCtx.state === 'interrupted')) {
-      try { await this.audioCtx.resume(); } catch (e) {}
-    }
-  }
+  init() {}
+  async ensureReady() {}
   async loadModule(modNum = 1) {
-    this.init();
-    const num = Number(modNum) || 1;
-    const pad = String(num).padStart(2, '0');
-    if (this.buffers[num]) {
-      this.audioBuffer = this.buffers[num];
-      this.loadedModule = num;
-      this.spriteUrl = `./mod_${pad}.flac`;
-      this.isLoaded = true;
-      return true;
-    }
-    const inlineB64 = (typeof FLAC_B64 === 'object' && FLAC_B64 !== null) ? FLAC_B64[String(num)] : (num === 1 && typeof FLAC_B64 === 'string' ? FLAC_B64 : null);
-    if (inlineB64 && inlineB64.length > 100) {
-      try {
-        const bin = atob(inlineB64);
-        const bytes = new Uint8Array(bin.length);
-        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-        const decoded = await this.audioCtx.decodeAudioData(bytes.buffer);
-        this.buffers[num] = decoded;
-        this.audioBuffer = decoded;
-        this.loadedModule = num;
-        this.spriteUrl = `./mod_${pad}.flac`;
-        this.isLoaded = true;
-        return true;
-      } catch (e) {}
-    }
-    for (const url of [`./mod_${pad}.flac`]) {
-      try {
-        const response = await fetch(url);
-        if (!response.ok) continue;
-        const arrayBuffer = await response.arrayBuffer();
-        const decoded = await this.audioCtx.decodeAudioData(arrayBuffer);
-        this.buffers[num] = decoded;
-        this.audioBuffer = decoded;
-        this.loadedModule = num;
-        this.spriteUrl = url;
-        this.isLoaded = true;
-        return true;
-      } catch (e) {}
-    }
-    this.audioBuffer = null;
-    this.loadedModule = null;
-    this.isLoaded = false;
-    return false;
+    this.loadedModule = Number(modNum) || 1;
+    this.isLoaded = true;
+    return true;
   }
   stopAll() {
+    this._playToken++;
     if (this.stopTimer) { clearTimeout(this.stopTimer); this.stopTimer = null; }
-    if (this.currentSource) { try { this.currentSource.stop(); } catch (e) {} this.currentSource = null; }
-    if (this.htmlAudio) { try { this.htmlAudio.pause(); this.htmlAudio.currentTime = 0; } catch (e) {} }
-    if (this.blobUrl) { try { URL.revokeObjectURL(this.blobUrl); } catch (e) {} this.blobUrl = null; }
+    if (this.htmlAudio) {
+      try { this.htmlAudio.pause(); this.htmlAudio.currentTime = 0; } catch (e) {}
+    }
   }
   async playSnippet(startTime = 0, duration = 3.0, playbackRate = 1.0) {
-    await this.ensureReady();
     this.stopAll();
-    if (!this.audioBuffer) return;
-    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-    const clampedRate = Math.min(1.5, Math.max(0.5, Number(playbackRate) || 1.0));
-    if (Math.abs(clampedRate - 1.0) <= 0.01 || typeof Audio === 'undefined') {
-      const source = this.audioCtx.createBufferSource();
-      source.buffer = this.audioBuffer;
-      source.playbackRate.value = 1.0;
-      source.connect(this.audioCtx.destination);
-      source.start(0, startTime, duration);
-      this.currentSource = source;
-      return;
+    const myToken = this._playToken;
+    const mod = Number(this.loadedModule) || 1;
+    const pad = String(mod).padStart(2, '0');
+    const url = `./audio/alpha/m${pad}_${startTime}_${duration}.flac`;
+    const clamped = Math.min(1.5, Math.max(0.5, Number(playbackRate) || 1.0));
+    if (window.__wayfarerDiag) {
+      window.__wayfarerDiag.lastAudioUrl = url;
+      window.__wayfarerDiag.lastAudioStatus = 'loading';
     }
-    const url = _encodeWavSliceBlobUrl(this.audioBuffer, startTime, duration);
-    this.blobUrl = url;
-    const player = new Audio();
-    this.htmlAudio = player;
-    this._targetRate = clampedRate;
-    player.preload = 'auto';
-    player.preservesPitch = true;
-    player.mozPreservesPitch = true;
-    player.webkitPreservesPitch = true;
-    player.defaultPlaybackRate = clampedRate;
-    player.playbackRate = clampedRate;
-    player.addEventListener('loadedmetadata', () => {
-      player.preservesPitch = true;
-      player.webkitPreservesPitch = true;
-      player.defaultPlaybackRate = clampedRate;
-      player.playbackRate = clampedRate;
+    const p = new Audio(url);
+    this.htmlAudio = p;
+    p.addEventListener('error', () => {
+      if (window.__wayfarerDiag) {
+        window.__wayfarerDiag.lastAudioStatus = 'error';
+        window.__wayfarerDiag.lastError = 'Audio failed to load: ' + url;
+      }
     });
-    player.addEventListener('play', () => {
-      player.playbackRate = clampedRate;
+    p.preservesPitch = true;
+    p.mozPreservesPitch = true;
+    p.webkitPreservesPitch = true;
+    p.defaultPlaybackRate = clamped;
+    p.playbackRate = clamped;
+    const startClip = () => {
+      if (myToken !== this._playToken) return;
+      p.playbackRate = clamped;
+      p.play().then(() => {
+        if (window.__wayfarerDiag) window.__wayfarerDiag.lastAudioStatus = 'playing';
+      }).catch((err) => {
+        if (window.__wayfarerDiag) {
+          window.__wayfarerDiag.lastAudioStatus = 'blocked';
+          window.__wayfarerDiag.lastError = 'Audio play blocked: ' + (err && err.message ? err.message : String(err));
+        }
+      });
+    };
+    p.addEventListener('play', () => {
+      if (myToken === this._playToken) p.playbackRate = clamped;
     });
-    player.src = url;
-    player.load();
-    const p = player.play();
-    if (p && p.then) p.then(() => { player.playbackRate = clampedRate; }).catch(() => {});
-    if (p && p.catch) p.catch(() => this._playWebAudio(startTime, duration, clampedRate));
-  }
-  _playWebAudio(startTime, duration, clampedRate) {
-    if (!this.audioBuffer) return;
-    const source = this.audioCtx.createBufferSource();
-    source.buffer = this.audioBuffer;
-    source.playbackRate.value = clampedRate;
-    source.connect(this.audioCtx.destination);
-    source.start(0, startTime, duration);
-    this.currentSource = source;
+    if (p.readyState >= 1) startClip();
+    else p.addEventListener('loadedmetadata', startClip, { once: true });
   }
 }
 const AudioEngine = new AudioControllerEngine();
@@ -8044,7 +8250,7 @@ const MILESTONE_CHECKS = {
     label: 'First Milestone Check',
     afterModule: 3,
     questionCount: 10,
-    optionsPerQuestion: 4,
+    optionsPerQuestion: 3,
     tieredUnlock: true
   },
   second: {
@@ -8052,7 +8258,7 @@ const MILESTONE_CHECKS = {
     label: 'Second Milestone Check',
     afterModule: 6,
     questionCount: 10,
-    optionsPerQuestion: 4,
+    optionsPerQuestion: 3,
     tieredUnlock: true
   },
   third: {
@@ -8060,7 +8266,7 @@ const MILESTONE_CHECKS = {
     label: 'Third Milestone Check',
     afterModule: 9,
     questionCount: 10,
-    optionsPerQuestion: 4,
+    optionsPerQuestion: 3,
     tieredUnlock: true
   },
   final: {
@@ -8068,7 +8274,7 @@ const MILESTONE_CHECKS = {
     label: 'Final Milestone Check',
     afterModule: 10,
     questionCount: 20,
-    optionsPerQuestion: 4,
+    optionsPerQuestion: 3,
     passThreshold: 0.75,
     passMinScore: 15,
     tieredUnlock: false
@@ -8107,7 +8313,32 @@ class ProgressionEngine {
 
   async isModuleUnlocked(moduleNumber) {
     const state = await this.getState();
-    return state.phoneticsGateAccepted && moduleNumber <= state.unlockedMaxModule;
+    return moduleNumber <= Math.max(3, state.unlockedMaxModule || 3);
+  }
+
+  async markModuleCompleted(moduleNumber) {
+    const state = await this.getState();
+    if (!state.completedModules) state.completedModules = {};
+    if (!state.completedModules[moduleNumber]) {
+      state.completedModules[moduleNumber] = true;
+      await Storage.saveProgressionState(state);
+    }
+    return state;
+  }
+
+  getGateModuleForCheck(checkId) {
+    const cfg = MILESTONE_CHECKS[checkId];
+    return cfg ? cfg.afterModule : 3;
+  }
+
+  async isCheckUnlocked(checkId, curMod, curIdx, curTotal, isFocus) {
+    if (isPreviewMode()) return true;
+    const state = await this.getState();
+    const gateMod = this.getGateModuleForCheck(checkId);
+    const completed = state.completedModules || {};
+    if (completed[gateMod]) return true;
+    if (!isFocus && curMod === gateMod && curTotal > 0 && curIdx >= curTotal - 1) return true;
+    return false;
   }
 
   buildQuestionSet(checkId, pool) {
@@ -8345,16 +8576,10 @@ function startPhoneticSweep(durationSec, rate) {
   _phonRaf = requestAnimationFrame(tick);
 }
 
-function speakFallback(text, rate) {
-  if (!('speechSynthesis' in window) || !text) return;
-  window.speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text);
-  u.lang = 'es-ES';
-  u.rate = Math.min(1.3, Math.max(0.5, Number(rate) || 1.0));
-  window.speechSynthesis.speak(u);
-}
 
 async function playTextOrSlice(text, start, duration, modNum = activeModule) {
+  if (_revealTimer) { clearTimeout(_revealTimer); _revealTimer = null; }
+  if (_voiceTimer) { clearTimeout(_voiceTimer); _voiceTimer = null; }
   const targetMod = Number(modNum) || activeModule || 1;
   if (typeof start === 'number' && duration > 0) {
     if (AudioEngine.loadedModule !== targetMod || !AudioEngine.isLoaded) {
@@ -8368,16 +8593,29 @@ async function playTextOrSlice(text, start, duration, modNum = activeModule) {
       return;
     }
   }
-  speakFallback(text, currentSpeed);
+  console.warn('Audio clip missing for module', targetMod);
   Storage.logUsageEvent('audio_play', { module: targetMod, speed: currentSpeed });
 }
 
 async function loadModuleCards(modNum) {
+  const prog = await Progression.getState();
+  const maxUnlocked = isPreviewMode() ? 10 : Math.max(3, prog.unlockedMaxModule || 3);
+  if (modNum > maxUnlocked) {
+    if (moduleSelect) moduleSelect.value = String(activeModule || 1);
+    if (modalTitle && modalBody && modalOverlay) {
+      modalTitle.textContent = 'Module Locked';
+      modalBody.innerHTML = `<p>Module ${String(modNum).padStart(2, '0')} is locked.</p><p style="margin-top:8px;">Reach the end of Module ${String(maxUnlocked).padStart(2, '0')} and complete its Milestone Check to unlock more modules.</p>`;
+      modalOverlay.classList.remove('hidden');
+    }
+    return;
+  }
   focusMode = false;
   activeModule = modNum;
   activeCards = ALL_MODULES_DATA.filter((c) => c.module === modNum);
   currentIndex = 0;
+  if (moduleSelect) moduleSelect.value = String(modNum);
   renderCard(currentIndex);
+  refreshStatusPills();
 }
 
 async function loadFocusDeck() {
@@ -8395,11 +8633,28 @@ async function refreshStatusPills() {
   if (focusDeckBtn) {
     focusDeckBtn.textContent = `★ Bookmarks (${deck.length})`;
   }
+  const maxUnlocked = isPreviewMode() ? 10 : Math.max(3, prog.unlockedMaxModule || 3);
+  if (moduleSelect) {
+    Array.from(moduleSelect.options).forEach((opt) => {
+      const mVal = parseInt(opt.value, 10) || 1;
+      const pad = String(mVal).padStart(2, '0');
+      const locked = mVal > maxUnlocked;
+      opt.disabled = locked;
+      opt.textContent = locked ? `Module ${pad} (Locked)` : `Module ${pad}`;
+    });
+  }
+  if (openCheckBtn) {
+    const checkId = getCheckIdForModule(activeModule || 1);
+    const unlocked = await Progression.isCheckUnlocked(checkId, activeModule || 1, currentIndex, activeCards.length, focusMode);
+    openCheckBtn.textContent = unlocked ? 'Milestone Check' : 'Milestone Check (Locked)';
+  }
   if (milestoneStatus) {
     const passedCount = Object.values(prog.milestoneChecks || {}).filter((m) => m.passed).length;
-    milestoneStatus.textContent = prog.wordSwappingUnlocked
-      ? 'Word Swapping Unlocked'
-      : `Unlocked: Mod 1-${Math.max(3, prog.unlockedMaxModule || 3)} | Checks: ${passedCount}/4`;
+    milestoneStatus.textContent = isPreviewMode()
+      ? 'All 10 Modules, 4 Checks & Word Swapping Open'
+      : (prog.wordSwappingUnlocked
+          ? 'Word Swapping Unlocked'
+          : `Unlocked: Mod 1-${maxUnlocked} | Checks: ${passedCount}/4`);
   }
 }
 
@@ -8449,6 +8704,9 @@ function renderCard(index) {
 
   const card = activeCards[index];
   if (!card) return;
+  if (!focusMode && activeCards.length > 0 && index >= activeCards.length - 1) {
+    Progression.markModuleCompleted(activeModule).then(() => refreshStatusPills());
+  }
 
   primaryShield.textContent = card.spanish;
   bracketedModifier.textContent = card.modifier ? `(${card.modifier})` : '';
@@ -8510,7 +8768,9 @@ function renderCard(index) {
 
   repliesOpen = false;
   expansionBricks.innerHTML = '';
-  expansionBricks.style.display = 'none';
+  const rBox = document.getElementById('repliesBox'); if (rBox) rBox.style.display = 'none';
+  
+  const csBar = document.getElementById('cardScrollBar'); if (csBar) csBar.style.display = 'none';
 
   const bricks = (card.bricks || []).filter((b) => b.text && b.text !== 'Response not necessary');
 
@@ -8593,20 +8853,45 @@ function initEvents() {
 
   if (repliesToggle) {
     repliesToggle.addEventListener('click', () => {
-      repliesOpen = !repliesOpen;
-      expansionBricks.style.display = repliesOpen ? 'flex' : 'none';
-      const count = expansionBricks.children.length;
-      repliesToggle.textContent = repliesOpen ? 'Hide Local Replies ▴' : `Play Local Replies (${count}) ▾`;
-      const hint = document.getElementById('scrollMoreHint');
-      if (hint && readingStage) {
-        if (repliesOpen) {
-          requestAnimationFrame(() => {
-            hint.style.display = (readingStage.scrollHeight > readingStage.clientHeight + 8) ? 'block' : 'none';
+      const card = activeCards[currentIndex];
+      if (!card) return;
+      const bricks = (card.bricks || []).filter((b) => b.text && b.text !== 'Response not necessary');
+      if (!bricks.length) return;
+      if (modalTitle) modalTitle.textContent = `Local Replies (${bricks.length})`;
+      if (modalBody) {
+        modalBody.innerHTML = `<p style="font-size:13px;color:var(--text-muted);margin-bottom:10px;"><strong>${card.spanish}</strong></p>`;
+        const list = document.createElement('div');
+        list.className = 'expansion-bricks';
+        list.style.display = 'flex';
+        list.style.marginTop = '0';
+        bricks.forEach((b) => {
+          const item = document.createElement('button');
+          item.type = 'button';
+          item.className = 'brick-item';
+          item.style.width = '100%';
+          item.style.textAlign = 'left';
+          item.style.cursor = 'pointer';
+          item.innerHTML = `
+            <div class="brick-row">
+              <div class="brick-play-badge">&#9654;</div>
+              <div class="brick-body">
+                <div class="brick-en">${b.english || ''}</div>
+                <div class="brick-text">${b.text}</div>
+                <div class="brick-phon">${b.phonetic || ''}</div>
+              </div>
+            </div>
+          `;
+          item.addEventListener('click', (ev) => {
+            ev.stopPropagation();
+            playTextOrSlice(b.text, b.audioStart, b.audioDuration, card.module);
           });
-        } else {
-          hint.style.display = 'none';
-        }
+          list.appendChild(item);
+        });
+        modalBody.appendChild(list);
       }
+      const mc = modalOverlay ? modalOverlay.querySelector('.modal-card') : null;
+      if (mc) mc.classList.add('replies-sheet');
+      if (modalOverlay) modalOverlay.classList.remove('hidden');
     });
   }
 
@@ -8627,6 +8912,12 @@ function initEvents() {
       goToIntroHome();
     }
   });
+
+
+  const csUp = document.getElementById('cardScrollUp');
+  const csDn = document.getElementById('cardScrollDown');
+  if (csUp && expansionBricks) csUp.addEventListener('click', (e) => { e.stopPropagation(); expansionBricks.scrollBy({ top: -110, behavior: 'smooth' }); });
+  if (csDn && expansionBricks) csDn.addEventListener('click', (e) => { e.stopPropagation(); expansionBricks.scrollBy({ top: 110, behavior: 'smooth' }); });
 
   if (readingStage) {
     readingStage.addEventListener('click', (e) => {
@@ -8718,7 +9009,7 @@ function buildMcqPool(checkId) {
 
   return poolCards.map((c) => {
     const correctReply = c.bricks.find((b) => b.audioDuration > 0).text;
-    const distractors = shuffleArray(allReplies.filter((r) => r !== correctReply)).slice(0, 3);
+    const distractors = shuffleArray(allReplies.filter((r) => r !== correctReply)).slice(0, 2);
     return {
       prompt: c.spanish,
       audioStart: c.audioStart,
@@ -8730,9 +9021,19 @@ function buildMcqPool(checkId) {
   });
 }
 
-function launchMilestoneCheck() {
-  const checkId = getCheckIdForModule(activeModule);
+async function launchMilestoneCheck(forcedCheckId) {
+  const checkId = (typeof forcedCheckId === 'string' && MILESTONE_CHECKS[forcedCheckId])
+    ? forcedCheckId
+    : getCheckIdForModule(activeModule);
   const cfg = MILESTONE_CHECKS[checkId];
+  const gateMod = cfg.afterModule;
+  const unlocked = await Progression.isCheckUnlocked(checkId, activeModule, currentIndex, activeCards.length, focusMode);
+  if (!unlocked) {
+    modalTitle.textContent = cfg.label + ' (Locked)';
+    modalBody.innerHTML = `<p>This Milestone Check opens at the end of <strong>Module ${String(gateMod).padStart(2, '0')}</strong>.</p><p style="margin-top:8px;">Finish all cards in Module ${String(gateMod).padStart(2, '0')} first to unlock it.</p>`;
+    modalOverlay.classList.remove('hidden');
+    return;
+  }
   const questions = Progression.buildQuestionSet(checkId, buildMcqPool(checkId));
   let qIdx = 0;
   let score = 0;
@@ -8759,12 +9060,22 @@ function launchMilestoneCheck() {
     }
 
     const q = questions[qIdx];
-    modalBody.innerHTML = `
+    const previewTabsHtml = isPreviewMode() ? `
+      <div class="preview-tabs">
+        <button class="preview-tab-btn ${checkId === 'first' ? 'active' : ''}" data-pcheck="first" type="button">Check 1 (01–03)</button>
+        <button class="preview-tab-btn ${checkId === 'second' ? 'active' : ''}" data-pcheck="second" type="button">Check 2 (04–06)</button>
+        <button class="preview-tab-btn ${checkId === 'third' ? 'active' : ''}" data-pcheck="third" type="button">Check 3 (07–09)</button>
+        <button class="preview-tab-btn ${checkId === 'final' ? 'active' : ''}" data-pcheck="final" type="button">Final (01–10)</button>
+      </div>` : '';
+    modalBody.innerHTML = previewTabsHtml + `
       <p style="font-size:12px;color:var(--text-muted);">Question ${qIdx + 1} of ${questions.length} &bull; Choose the matching Local Reply</p>
       <p style="margin-top:8px;font-size:18px;font-weight:800;">${q.prompt}</p>
       <button id="mcqListenBtn" class="mini-btn" style="margin-top:8px;" type="button">&#9654; Listen</button>
       <div id="mcqOptions" style="margin-top:8px;"></div>
     `;
+    modalBody.querySelectorAll('[data-pcheck]').forEach((pb) => {
+      pb.onclick = () => launchMilestoneCheck(pb.dataset.pcheck);
+    });
     const lBtn = document.getElementById('mcqListenBtn');
     if (lBtn) lBtn.addEventListener('click', () => playTextOrSlice(q.prompt, q.audioStart, q.audioDuration, q.module));
     const optWrap = document.getElementById('mcqOptions');
@@ -8794,11 +9105,13 @@ async function openReadinessModal() {
     <div class="stat-line"><span>Mastered Phrases</span><strong>${r.graduatedCount}</strong></div>
     <div class="stat-line"><span>Needs Practice</span><strong>${r.needsPracticeCount}</strong></div>
     <div class="stat-line"><span>★ Bookmarks</span><strong>${r.bookmarkCount}</strong></div>
-    <div class="stat-line"><span>Bonus Word Swapping</span><strong>${r.wordSwappingUnlocked ? 'Unlocked' : 'Unlocks after Module 10'}</strong></div>
+    <div class="stat-line"><span>Bonus Word Swapping</span><button id="openWsFromReadiness" class="mini-btn" type="button">${(r.wordSwappingUnlocked || isPreviewMode()) ? 'Open Word Swapping' : 'Locked (Pass Final Check)'}</button></div>
     <button id="reviseKnownBtn" class="ob-sec-btn" style="width:100%;margin-top:12px;" type="button">Review Cards I Already Know</button>
     <button id="printReadinessBtn" class="doorway-btn" style="margin-top:10px;" type="button">Save / Print Progress PDF</button>
   `;
   modalOverlay.classList.remove('hidden');
+  const wsRBtn = document.getElementById('openWsFromReadiness');
+  if (wsRBtn) wsRBtn.addEventListener('click', () => openWordSwapping());
   const rkBtn = document.getElementById('reviseKnownBtn');
   if (rkBtn) rkBtn.addEventListener('click', async () => {
     const allProg = await Storage.getAllCardProgress();
@@ -8816,7 +9129,11 @@ async function openReadinessModal() {
 
 if (openCheckBtn) openCheckBtn.addEventListener('click', launchMilestoneCheck);
 if (openReadinessBtn) openReadinessBtn.addEventListener('click', openReadinessModal);
-if (closeModalBtn) closeModalBtn.addEventListener('click', () => modalOverlay.classList.add('hidden'));
+if (closeModalBtn) closeModalBtn.addEventListener('click', () => {
+  modalOverlay.classList.add('hidden');
+  const mc = modalOverlay.querySelector('.modal-card');
+  if (mc) mc.classList.remove('replies-sheet');
+});
 
 // Onboarding 3-screen controller + Guide reopen button
 (function initOnboarding() {
@@ -8946,10 +9263,20 @@ if (closeModalBtn) closeModalBtn.addEventListener('click', () => modalOverlay.cl
 
 <script>
 if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
-      .then((reg) => { reg.update().catch(() => {}); })
-      .catch(() => {});
+  window.addEventListener('load', async () => {
+    try {
+      const regs = await navigator.serviceWorker.getRegistrations();
+      let hadOld = false;
+      for (const r of regs) { await r.unregister(); hadOld = true; }
+      if ('caches' in window) {
+        const keys = await caches.keys();
+        for (const k of keys) { await caches.delete(k); }
+      }
+      if (hadOld && !sessionStorage.getItem('wf_sw_cleared')) {
+        sessionStorage.setItem('wf_sw_cleared', '1');
+        location.reload();
+      }
+    } catch (e) {}
   });
 }
 </script>
@@ -8988,6 +9315,17 @@ if ('serviceWorker' in navigator) {
       cardNoteBtn.style.display = card.astrolabe ? 'inline-block' : 'none';
     }
   };
+
+
+  function applyLiveHintsState() {
+    let on = false;
+    try { on = localStorage.getItem('wayfarer_hints') === '1'; } catch (e) {}
+    const bar = document.getElementById('liveHintBar');
+    if (bar) bar.classList.toggle('hidden', !on);
+    const lbl = document.getElementById('mHintsLabel');
+    if (lbl) lbl.textContent = on ? '💡 Live Hints: On' : '💡 Live Hints: Off';
+  }
+  applyLiveHintsState();
 
   window.syncBookmarkLabels();
 
@@ -9037,11 +9375,53 @@ if ('serviceWorker' in navigator) {
               <span>✓ Milestone Check</span>
               <span class="menu-item-sub">Quick quiz</span>
             </button>
+            <button id="mWordSwapBtn" class="menu-item-btn" type="button">
+              <span>🔄 Word Swapping</span>
+              <span class="menu-item-sub">${isPreviewMode() ? 'Unlocked (Preview)' : 'After Final Check'}</span>
+            </button>
+            <button id="mPreviewBtn" class="menu-item-btn" type="button">
+              <span>👁️ Preview Mode: ${isPreviewMode() ? 'On' : 'Off'}</span>
+              <span class="menu-item-sub">${isPreviewMode() ? 'All modules &amp; tests open' : 'Unlock all to inspect'}</span>
+            </button>
+            <button id="mHintsBtn" class="menu-item-btn" type="button">
+              <span id="mHintsLabel">💡 Live Hints: Off</span>
+              <span class="menu-item-sub">1-line card tips</span>
+            </button>
             <button id="mGuideBtn" class="menu-item-btn" type="button">
               <span>? Quick Tour</span>
               <span class="menu-item-sub">How Wayfarer works</span>
             </button>
+            <button id="mDiagBtn" class="menu-item-btn" type="button">
+              <span>🛠️ Copy Diagnostic Report</span>
+              <span class="menu-item-sub">For support</span>
+            </button>
           </div>`;
+        applyLiveHintsState();
+        const mDiag = document.getElementById('mDiagBtn');
+        if (mDiag) mDiag.onclick = async () => {
+          const report = buildWayfarerDiagnosticReport();
+          let copied = false;
+          try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              await navigator.clipboard.writeText(report);
+              copied = true;
+            }
+          } catch (e) {}
+          if (title) title.textContent = '🛠️ Diagnostic Report';
+          if (body) {
+            body.innerHTML = `
+              <p style="font-size:13px;margin-bottom:8px;">${copied ? 'Copied to clipboard. Paste it into your support message.' : 'Select and copy the report below for support:'}</p>
+              <textarea readonly style="width:100%;height:84px;font-size:12px;padding:8px;border-radius:8px;border:1px solid var(--border-color);background:var(--card-bg);color:var(--text-main);">${report.replace(/</g, '&lt;')}</textarea>
+            `;
+          }
+        };
+        const mHints = document.getElementById('mHintsBtn');
+        if (mHints) mHints.onclick = () => {
+          let cur = false;
+          try { cur = localStorage.getItem('wayfarer_hints') === '1'; } catch (e) {}
+          try { localStorage.setItem('wayfarer_hints', cur ? '0' : '1'); } catch (e) {}
+          applyLiveHintsState();
+        };
         document.getElementById('mThemeBtn').onclick = () => {
           document.body.classList.toggle('dark-mode');
           const darkNow = document.body.classList.contains('dark-mode');
@@ -9056,6 +9436,17 @@ if ('serviceWorker' in navigator) {
         };
         document.getElementById('mCheckBtn').onclick = () => {
           if (typeof launchMilestoneCheck === 'function') launchMilestoneCheck();
+        };
+        const mWs = document.getElementById('mWordSwapBtn');
+        if (mWs) mWs.onclick = () => {
+          if (overlay) overlay.classList.add('hidden');
+          openWordSwapping();
+        };
+        const mPrev = document.getElementById('mPreviewBtn');
+        if (mPrev) mPrev.onclick = () => {
+          setPreviewMode(!isPreviewMode());
+          refreshStatusPills();
+          if (overlay) overlay.classList.add('hidden');
         };
         document.getElementById('mGuideBtn').onclick = () => {
           if (overlay) overlay.classList.add('hidden');
@@ -9073,6 +9464,131 @@ if ('serviceWorker' in navigator) {
 })();
 </script>
 
+
+
+<script>
+const WS_STEMS = [{"id":"ws_001","mod":1,"cefr":"A1","en":"Excuse me, I have {s}.","es":"Disculpe, tengo {s}.","phon":"dis•KOOL•peh, TEN•goh {s}.","swaps":[{"es":"una pregunta","phon":"OO•nah preh•GOON•tah","en":"a question","existing":false,"b":"ex","start":0.0,"dur":2.2,"clipFile":"m01_ex_0.0_2.2.flac"},{"es":"una duda","phon":"OO•nah DOO•dah","en":"a doubt","existing":false,"b":1,"start":0.1,"dur":0.82,"clipFile":"m01_1_0.1_0.82.flac"},{"es":"un problema","phon":"oon proh•BLEH•mah","en":"a problem","existing":false,"b":1,"start":1.88,"dur":0.98,"clipFile":"m01_1_1.88_0.98.flac"},{"es":"una reserva","phon":"OO•nah rreh•SEHR•vah","en":"a reservation","existing":false,"b":1,"start":3.82,"dur":1.08,"clipFile":"m01_1_3.82_1.08.flac"}]},{"id":"ws_002","mod":1,"cefr":"A1","en":"Could you speak {s}, please?","es":"¿Puede hablar {s}, por favor?","phon":"¿PWEH•deh ah•BLAR {s}, por fah•VOR?","swaps":[{"es":"más despacio","phon":"mahs des•PAH•thyoh","en":"more slowly","existing":false,"b":"ex","start":2.2,"dur":2.2,"clipFile":"m01_ex_2.2_2.2.flac"},{"es":"más alto","phon":"mahs AL•toh","en":"louder","existing":false,"b":1,"start":5.86,"dur":0.86,"clipFile":"m01_1_5.86_0.86.flac"},{"es":"más claro","phon":"mahs KLAH•roh","en":"more clearly","existing":false,"b":1,"start":7.72,"dur":0.98,"clipFile":"m01_1_7.72_0.98.flac"},{"es":"un poco más suave","phon":"oon POH•koh mahs SWAH•veh","en":"a little softer","existing":false,"b":1,"start":9.72,"dur":1.5,"clipFile":"m01_1_9.72_1.5.flac"}]},{"id":"ws_003","mod":1,"cefr":"A2","en":"How do you say {s} in Spanish?","es":"¿Cómo se dice {s} en español?","phon":"¿KOH•moh seh DEE•theh {s} en es•pah•NYOL?","swaps":[{"es":"esto","phon":"ES•toh","en":"this","existing":false,"b":"ex","start":4.4,"dur":1.78,"clipFile":"m01_ex_4.4_1.78.flac"},{"es":"esta palabra","phon":"ES•tah pah•LAH•brah","en":"this word","existing":false,"b":1,"start":12.2,"dur":1.04,"clipFile":"m01_1_12.2_1.04.flac"},{"es":"este plato","phon":"ES•teh PLAH•toh","en":"this dish","existing":false,"b":1,"start":14.2,"dur":0.92,"clipFile":"m01_1_14.2_0.92.flac"},{"es":"esta calle","phon":"ES•tah KAH•yeh","en":"this street","existing":false,"b":1,"start":16.12,"dur":0.98,"clipFile":"m01_1_16.12_0.98.flac"}]},{"id":"ws_004","mod":2,"cefr":"A1","en":"Excuse me, where is {s}?","es":"Disculpe, ¿dónde está {s}?","phon":"dis•KOOL•peh, ¿DOHN•deh es•TAH {s}?","swaps":[{"es":"la estación de metro","phon":"lah es•tah•THYON deh MEH•troh","en":"the metro station","existing":false,"b":"ex","start":6.18,"dur":2.98,"clipFile":"m02_ex_6.18_2.98.flac"},{"es":"la parada de taxis","phon":"lah pah•RAH•dah deh TAK•sees","en":"the taxi rank","existing":false,"b":1,"start":18.08,"dur":1.46,"clipFile":"m02_1_18.08_1.46.flac"},{"es":"la taquilla","phon":"lah tah•KEE•yah","en":"the ticket office","existing":false,"b":1,"start":20.52,"dur":0.9,"clipFile":"m02_1_20.52_0.9.flac"},{"es":"el museo","phon":"el moo•SEH•oh","en":"the museum","existing":false,"b":1,"start":22.4,"dur":0.8,"clipFile":"m02_1_22.4_0.8.flac"}]},{"id":"ws_005","mod":2,"cefr":"A1","en":"Excuse me, is there {s} around here?","es":"Perdón, ¿hay {s} por aquí?","phon":"pehr•DON, ¿ah•ee {s} por ah•KEE?","swaps":[{"es":"una parada de taxis","phon":"OO•nah pah•RAH•dah deh TAK•sees","en":"a taxi rank","existing":false,"b":"ex","start":9.16,"dur":5.13,"clipFile":"m02_ex_9.16_5.13.flac"},{"es":"una boca de metro","phon":"OO•nah BOH•kah deh MEH•troh","en":"a metro entrance","existing":false,"b":1,"start":24.22,"dur":1.24,"clipFile":"m02_1_24.22_1.24.flac"},{"es":"una parada de autobús","phon":"OO•nah pah•RAH•dah deh ow•toh•BOOS","en":"a bus stop","existing":false,"b":1,"start":26.46,"dur":1.52,"clipFile":"m02_1_26.46_1.52.flac"},{"es":"un cajero","phon":"oon kah•HEH•roh","en":"a cash machine","existing":false,"b":1,"start":28.92,"dur":0.86,"clipFile":"m02_1_28.92_0.86.flac"}]},{"id":"ws_006","mod":2,"cefr":"A1","en":"I am looking for {s}, please.","es":"Busco {s}, por favor.","phon":"BOOS•koh {s}, por fah•VOR.","swaps":[{"es":"esta calle","phon":"ES•tah KAH•yeh","en":"this street","existing":false,"b":"ex","start":14.29,"dur":2.13,"clipFile":"m02_ex_14.29_2.13.flac"},{"es":"esta plaza","phon":"ES•tah PLAH•thah","en":"this square","existing":false,"b":1,"start":30.74,"dur":0.96,"clipFile":"m02_1_30.74_0.96.flac"},{"es":"este hotel","phon":"ES•teh oh•TEL","en":"this hotel","existing":false,"b":1,"start":32.68,"dur":0.94,"clipFile":"m02_1_32.68_0.94.flac"},{"es":"esta dirección","phon":"ES•tah dee•rek•THYON","en":"this address","existing":false,"b":1,"start":34.62,"dur":1.1,"clipFile":"m02_1_34.62_1.1.flac"}]},{"id":"ws_007","mod":2,"cefr":"A2","en":"Is {s} very far from here on foot?","es":"¿Está muy lejos de aquí a pie {s}?","phon":"¿es•TAH mwee LEH•hos deh ah•KEE ah pyeh {s}?","swaps":[{"es":"el centro","phon":"el THEN•troh","en":"the city centre","existing":false,"b":"ex","start":16.42,"dur":1.63,"clipFile":"m02_ex_16.42_1.63.flac"},{"es":"la catedral","phon":"lah kah•teh•DRAL","en":"the cathedral","existing":false,"b":1,"start":44.46,"dur":0.9,"clipFile":"m02_1_44.46_0.9.flac"},{"es":"la estación","phon":"lah es•tah•THYON","en":"the station","existing":false,"b":1,"start":58.2,"dur":1.0,"clipFile":"m02_1_58.2_1.0.flac"},{"es":"el museo","phon":"el moo•SEH•oh","en":"the museum","existing":false,"b":1,"start":22.4,"dur":0.8,"clipFile":"m02_1_22.4_0.8.flac"}]},{"id":"ws_008","mod":2,"cefr":"A1","en":"I need {s}, please.","es":"Quiero {s}, por favor.","phon":"KYEH•roh {s}, por fah•VOR.","swaps":[{"es":"un billete sencillo","phon":"oon bee•YEH•teh sen•THEE•yoh","en":"a single ticket","existing":false,"b":"ex","start":18.05,"dur":2.27,"clipFile":"m02_ex_18.05_2.27.flac"},{"es":"un billete de ida y vuelta","phon":"oon bee•YEH•teh deh EE•dah ee BWEL•tah","en":"a return ticket","existing":false,"b":1,"start":36.72,"dur":1.76,"clipFile":"m02_1_36.72_1.76.flac"},{"es":"un bono de diez viajes","phon":"oon BOH•noh deh dyeth BYAH•hes","en":"a ten-trip pass","existing":false,"b":1,"start":39.44,"dur":1.78,"clipFile":"m02_1_39.44_1.78.flac"},{"es":"un plano del metro","phon":"oon PLAH•noh del MEH•troh","en":"a metro map","existing":false,"b":1,"start":42.2,"dur":1.26,"clipFile":"m02_1_42.2_1.26.flac"}]},{"id":"ws_009","mod":2,"cefr":"A1","en":"What is the next {s}?","es":"¿Cuál es la próxima {s}?","phon":"¿kwal es lah PROK•see•mah {s}?","swaps":[{"es":"parada","phon":"pah•RAH•dah","en":"stop","existing":false,"b":"ex","start":20.32,"dur":1.58,"clipFile":"m02_ex_20.32_1.58.flac"},{"es":"estación","phon":"es•tah•THYON","en":"station","existing":false,"b":"s009","start":0.1,"dur":0.84,"clipFile":"m02_s009_0.1_0.84.flac"},{"es":"salida","phon":"sah•LEE•dah","en":"exit","existing":false,"b":"s009","start":1.9,"dur":0.78,"clipFile":"m02_s009_1.9_0.78.flac"},{"es":"calle","phon":"KAH•yeh","en":"street","existing":false,"b":"s009","start":3.74,"dur":0.56,"clipFile":"m02_s009_3.74_0.56.flac"}]},{"id":"ws_010","mod":2,"cefr":"A2","en":"Where do I need to get off for {s}?","es":"¿Dónde tengo que bajar para ir a {s}?","phon":"¿DOHN•deh TEN•goh keh bah•HAR PAH•rah eer ah {s}?","swaps":[{"es":"el museo","phon":"el moo•SEH•oh","en":"the museum","existing":false,"b":"ex","start":21.9,"dur":2.19,"clipFile":"m02_ex_21.9_2.19.flac"},{"es":"la catedral","phon":"lah kah•teh•DRAL","en":"the cathedral","existing":false,"b":1,"start":44.46,"dur":0.9,"clipFile":"m02_1_44.46_0.9.flac"},{"es":"el centro","phon":"el THEN•troh","en":"the city centre","existing":false,"b":1,"start":46.36,"dur":0.88,"clipFile":"m02_1_46.36_0.88.flac"},{"es":"la Plaza Mayor","phon":"lah PLAH•thah mah•YOR","en":"the Plaza Mayor","existing":false,"b":1,"start":48.2,"dur":1.04,"clipFile":"m02_1_48.2_1.04.flac"}]},{"id":"ws_011","mod":2,"cefr":"A1","en":"Excuse me, is {s} free?","es":"Disculpe, ¿está libre {s}?","phon":"dis•KOOL•peh, ¿es•TAH LEE•breh {s}?","swaps":[{"es":"este asiento","phon":"ES•teh ah•SYEN•toh","en":"this seat","existing":false,"b":"ex","start":24.09,"dur":2.43,"clipFile":"m02_ex_24.09_2.43.flac"},{"es":"esta mesa","phon":"ES•tah MEH•sah","en":"this table","existing":false,"b":2,"start":0.12,"dur":0.96,"clipFile":"m02_2_0.12_0.96.flac"},{"es":"este taxi","phon":"ES•teh TAK•see","en":"this taxi","existing":false,"b":2,"start":2.06,"dur":0.96,"clipFile":"m02_2_2.06_0.96.flac"},{"es":"esta plaza","phon":"ES•tah PLAH•thah","en":"this space","existing":false,"b":2,"start":4.0,"dur":0.94,"clipFile":"m02_2_4.0_0.94.flac"}]},{"id":"ws_012","mod":2,"cefr":"A2","en":"Can you show me where {s} is on the map?","es":"¿Me puede enseñar dónde está {s} en el mapa?","phon":"¿meh PWEH•deh en•seh•NYAR DOHN•deh es•TAH {s} en el MAH•pah?","swaps":[{"es":"el hotel","phon":"el oh•TEL","en":"the hotel","existing":false,"b":"ex","start":26.52,"dur":2.45,"clipFile":"m02_ex_26.52_2.45.flac"},{"es":"la estación","phon":"lah es•tah•THYON","en":"the station","existing":false,"b":2,"start":5.94,"dur":1.0,"clipFile":"m02_2_5.94_1.0.flac"},{"es":"el aeropuerto","phon":"el ah•eh•roh•PWER•toh","en":"the airport","existing":false,"b":2,"start":7.94,"dur":1.18,"clipFile":"m02_2_7.94_1.18.flac"},{"es":"la catedral","phon":"lah kah•teh•DRAL","en":"the cathedral","existing":false,"b":2,"start":10.1,"dur":0.9,"clipFile":"m02_2_10.1_0.9.flac"}]},{"id":"ws_013","mod":2,"cefr":"A1","en":"Does this bus go straight to {s}?","es":"¿Este autobús va directo a {s}?","phon":"¿ES•teh ow•toh•BOOS bah dee•REK•toh ah {s}?","swaps":[{"es":"el centro","phon":"el THEN•troh","en":"the city centre","existing":false,"b":"ex","start":28.97,"dur":2.06,"clipFile":"m02_ex_28.97_2.06.flac"},{"es":"el aeropuerto","phon":"el ah•eh•roh•PWER•toh","en":"the airport","existing":false,"b":2,"start":11.98,"dur":1.16,"clipFile":"m02_2_11.98_1.16.flac"},{"es":"la estación","phon":"lah es•tah•THYON","en":"the station","existing":false,"b":2,"start":14.16,"dur":1.0,"clipFile":"m02_2_14.16_1.0.flac"},{"es":"la playa","phon":"lah PLAH•yah","en":"the beach","existing":false,"b":2,"start":16.18,"dur":0.82,"clipFile":"m02_2_16.18_0.82.flac"}]},{"id":"ws_014","mod":2,"cefr":"A2","en":"How long until we reach {s}?","es":"¿Cuánto falta para llegar a {s}?","phon":"¿KWAN•toh FAL•tah PAH•rah yeh•GAR ah {s}?","swaps":[{"es":"el aeropuerto","phon":"el ah•eh•roh•PWER•toh","en":"the airport","existing":false,"b":"ex","start":31.03,"dur":2.15,"clipFile":"m02_ex_31.03_2.15.flac"},{"es":"el centro","phon":"el THEN•troh","en":"the city centre","existing":false,"b":2,"start":17.98,"dur":0.84,"clipFile":"m02_2_17.98_0.84.flac"},{"es":"la estación","phon":"lah es•tah•THYON","en":"the station","existing":false,"b":2,"start":19.82,"dur":1.0,"clipFile":"m02_2_19.82_1.0.flac"},{"es":"la Plaza Mayor","phon":"lah PLAH•thah mah•YOR","en":"the Plaza Mayor","existing":false,"b":2,"start":21.8,"dur":1.08,"clipFile":"m02_2_21.8_1.08.flac"}]},{"id":"ws_015","mod":3,"cefr":"A1","en":"Hello, I have a reservation under {s}.","es":"Hola, tengo una reserva a nombre de {s}.","phon":"OH•lah, TEN•goh OO•nah rreh•SEHR•vah ah NOM•breh deh {s}.","swaps":[{"es":"García","phon":"gar•THEE•ah","en":"García","existing":false,"b":"ex","start":0.0,"dur":2.98,"clipFile":"m03_ex_0.0_2.98.flac"},{"es":"López","phon":"LOH•peth","en":"López","existing":false,"b":2,"start":23.92,"dur":0.64,"clipFile":"m03_2_23.92_0.64.flac"},{"es":"Martínez","phon":"mar•TEE•neth","en":"Martínez","existing":false,"b":2,"start":25.74,"dur":0.76,"clipFile":"m03_2_25.74_0.76.flac"},{"es":"Mellors","phon":"MEH•lors","en":"Mellors","existing":false,"b":2,"start":27.56,"dur":0.72,"clipFile":"m03_2_27.56_0.72.flac"}]},{"id":"ws_016","mod":3,"cefr":"A1","en":"What time is {s}?","es":"¿A qué hora es {s}?","phon":"¿ah keh OH•rah es {s}?","swaps":[{"es":"la salida","phon":"lah sah•LEE•dah","en":"check-out","existing":false,"b":"ex","start":2.98,"dur":1.49,"clipFile":"m03_ex_2.98_1.49.flac"},{"es":"la entrada","phon":"lah en•TRAH•dah","en":"check-in","existing":false,"b":2,"start":29.36,"dur":0.92,"clipFile":"m03_2_29.36_0.92.flac"},{"es":"el desayuno","phon":"el deh•sah•YOO•noh","en":"breakfast","existing":false,"b":2,"start":31.28,"dur":1.04,"clipFile":"m03_2_31.28_1.04.flac"},{"es":"la cena","phon":"lah THEH•nah","en":"dinner","existing":false,"b":2,"start":33.28,"dur":0.68,"clipFile":"m03_2_33.28_0.68.flac"}]},{"id":"ws_017","mod":3,"cefr":"A1","en":"Is there {s} in the room?","es":"¿Hay {s} en la habitación?","phon":"¿ah•ee {s} en lah ah•bee•tah•THYON?","swaps":[{"es":"wifi","phon":"WEE•fee","en":"Wi-Fi","existing":false,"b":"ex","start":4.47,"dur":1.58,"clipFile":"m03_ex_4.47_1.58.flac"},{"es":"aire acondicionado","phon":"AH•ee•reh ah•kon•dee•thyoh•NAH•doh","en":"air conditioning","existing":false,"b":2,"start":35.12,"dur":1.4,"clipFile":"m03_2_35.12_1.4.flac"},{"es":"caja fuerte","phon":"KAH•hah FWER•teh","en":"a safe","existing":false,"b":2,"start":37.5,"dur":0.92,"clipFile":"m03_2_37.5_0.92.flac"},{"es":"calefacción","phon":"kah•leh•fak•THYON","en":"heating","existing":false,"b":2,"start":39.4,"dur":0.96,"clipFile":"m03_2_39.4_0.96.flac"}]},{"id":"ws_018","mod":3,"cefr":"A1","en":"Could you give me another {s}, please?","es":"¿Me puede dar otra {s}, por favor?","phon":"¿meh PWEH•deh dar OH•trah {s}, por fah•VOR?","swaps":[{"es":"llave","phon":"YAH•veh","en":"key","existing":false,"b":"ex","start":6.05,"dur":2.11,"clipFile":"m03_ex_6.05_2.11.flac"},{"es":"toalla","phon":"toh•AH•yah","en":"towel","existing":false,"b":2,"start":41.3,"dur":0.62,"clipFile":"m03_2_41.3_0.62.flac"},{"es":"almohada","phon":"al•moh•AH•dah","en":"pillow","existing":false,"b":2,"start":43.14,"dur":0.78,"clipFile":"m03_2_43.14_0.78.flac"},{"es":"manta","phon":"MAN•tah","en":"blanket","existing":false,"b":2,"start":44.94,"dur":0.6,"clipFile":"m03_2_44.94_0.6.flac"}]},{"id":"ws_019","mod":3,"cefr":"A2","en":"Is {s} included in the price?","es":"¿Está incluido en el precio {s}?","phon":"¿es•TAH een•kloo•EE•doh en el PREH•thyoh {s}?","swaps":[{"es":"el desayuno","phon":"el deh•sah•YOO•noh","en":"breakfast","existing":false,"b":"ex","start":8.16,"dur":2.31,"clipFile":"m03_ex_8.16_2.31.flac"},{"es":"el wifi","phon":"el WEE•fee","en":"Wi-Fi","existing":false,"b":2,"start":46.78,"dur":0.8,"clipFile":"m03_2_46.78_0.8.flac"},{"es":"el aparcamiento","phon":"el ah•par•kah•MYEN•toh","en":"parking","existing":false,"b":2,"start":48.58,"dur":1.16,"clipFile":"m03_2_48.58_1.16.flac"},{"es":"el IVA","phon":"el EE•vah","en":"VAT","existing":false,"b":2,"start":50.72,"dur":0.68,"clipFile":"m03_2_50.72_0.68.flac"}]},{"id":"ws_020","mod":3,"cefr":"A1","en":"Sorry, there is a problem with {s}.","es":"Perdón, hay un problema con {s}.","phon":"pehr•DON, ah•ee oon proh•BLEH•mah kon {s}.","swaps":[{"es":"el aire acondicionado","phon":"el AH•ee•reh ah•kon•dee•thyoh•NAH•doh","en":"the air conditioning","existing":false,"b":"ex","start":10.47,"dur":2.94,"clipFile":"m03_ex_10.47_2.94.flac"},{"es":"la llave","phon":"lah YAH•veh","en":"the key","existing":false,"b":2,"start":52.52,"dur":0.74,"clipFile":"m03_2_52.52_0.74.flac"},{"es":"el grifo","phon":"el GREE•foh","en":"the tap","existing":false,"b":2,"start":54.36,"dur":0.74,"clipFile":"m03_2_54.36_0.74.flac"},{"es":"la ducha","phon":"lah DOO•chah","en":"the shower","existing":false,"b":2,"start":56.16,"dur":0.76,"clipFile":"m03_2_56.16_0.76.flac"}]},{"id":"ws_021","mod":3,"cefr":"A2","en":"Could I change {s}?","es":"¿Podría cambiar de {s}?","phon":"¿poh•DREE•ah kam•BYAR deh {s}?","swaps":[{"es":"habitación","phon":"ah•bee•tah•THYON","en":"room","existing":false,"b":"ex","start":13.41,"dur":3.41,"clipFile":"m03_ex_13.41_3.41.flac"},{"es":"fecha","phon":"FEH•chah","en":"date","existing":false,"b":3,"start":0.14,"dur":0.58,"clipFile":"m03_3_0.14_0.58.flac"},{"es":"cama","phon":"KAH•mah","en":"bed","existing":false,"b":3,"start":1.92,"dur":0.52,"clipFile":"m03_3_1.92_0.52.flac"},{"es":"planta","phon":"PLAN•tah","en":"floor","existing":false,"b":3,"start":3.76,"dur":0.64,"clipFile":"m03_3_3.76_0.64.flac"}]},{"id":"ws_022","mod":3,"cefr":"A1","en":"Is there {s} in the hotel?","es":"¿Hay {s} en el hotel?","phon":"¿ah•ee {s} en el oh•TEL?","swaps":[{"es":"piscina","phon":"pees•THEE•nah","en":"a pool","existing":false,"b":"ex","start":16.82,"dur":1.73,"clipFile":"m03_ex_16.82_1.73.flac"},{"es":"spa","phon":"es•PAH","en":"a spa","existing":false,"b":3,"start":5.58,"dur":0.52,"clipFile":"m03_3_5.58_0.52.flac"},{"es":"gimnasio","phon":"heem•NAH•syoh","en":"a gym","existing":false,"b":3,"start":7.4,"dur":0.82,"clipFile":"m03_3_7.4_0.82.flac"},{"es":"aparcamiento","phon":"ah•par•kah•MYEN•toh","en":"parking","existing":false,"b":3,"start":9.24,"dur":1.0,"clipFile":"m03_3_9.24_1.0.flac"}]},{"id":"ws_023","mod":3,"cefr":"A2","en":"Could you wake me up tomorrow at {s}, please?","es":"¿Me puede despertar mañana a las {s}, por favor?","phon":"¿meh PWEH•deh des•pehr•TAR mah•NYAH•nah ah lahs {s}, por fah•VOR?","swaps":[{"es":"seis","phon":"says","en":"six","existing":false,"b":"ex","start":18.55,"dur":2.86,"clipFile":"m03_ex_18.55_2.86.flac"},{"es":"siete","phon":"SYEH•teh","en":"seven","existing":false,"b":3,"start":11.24,"dur":0.64,"clipFile":"m03_3_11.24_0.64.flac"},{"es":"ocho","phon":"OH•choh","en":"eight","existing":false,"b":3,"start":13.0,"dur":0.6,"clipFile":"m03_3_13.0_0.6.flac"},{"es":"nueve","phon":"NWEH•veh","en":"nine","existing":false,"b":3,"start":14.9,"dur":0.62,"clipFile":"m03_3_14.9_0.62.flac"}]},{"id":"ws_024","mod":3,"cefr":"A1","en":"Could you bring up an extra {s}, please?","es":"¿Me podría subir {s} extra, por favor?","phon":"¿meh poh•DREE•ah soo•BEER {s} EKS•trah, por fah•VOR?","swaps":[{"es":"una toalla","phon":"OO•nah toh•AH•yah","en":"towel","existing":false,"b":"ex","start":21.41,"dur":2.77,"clipFile":"m03_ex_21.41_2.77.flac"},{"es":"una almohada","phon":"OO•nah al•moh•AH•dah","en":"pillow","existing":false,"b":3,"start":16.64,"dur":1.16,"clipFile":"m03_3_16.64_1.16.flac"},{"es":"una manta","phon":"OO•nah MAN•tah","en":"blanket","existing":false,"b":3,"start":18.76,"dur":0.94,"clipFile":"m03_3_18.76_0.94.flac"},{"es":"una silla","phon":"OO•nah SEE•yah","en":"chair","existing":false,"b":3,"start":20.68,"dur":0.86,"clipFile":"m03_3_20.68_0.86.flac"}]},{"id":"ws_025","mod":3,"cefr":"A2","en":"Can we request {s}?","es":"¿Podemos pedir {s}?","phon":"¿poh•DEH•mohs peh•DEER {s}?","swaps":[{"es":"una cama supletoria","phon":"OO•nah KAH•mah soo•pleh•TOH•ryah","en":"an extra bed","existing":false,"b":"ex","start":24.18,"dur":1.96,"clipFile":"m03_ex_24.18_1.96.flac"},{"es":"una cuna","phon":"OO•nah KOO•nah","en":"a cot","existing":false,"b":3,"start":22.52,"dur":0.84,"clipFile":"m03_3_22.52_0.84.flac"},{"es":"salida tardía","phon":"sah•LEE•dah tar•DEE•ah","en":"late check-out","existing":false,"b":3,"start":24.38,"dur":1.16,"clipFile":"m03_3_24.38_1.16.flac"},{"es":"servicio de habitaciones","phon":"sehr•VEE•thyoh deh ah•bee•tah•THYOH•nehs","en":"room service","existing":false,"b":3,"start":26.56,"dur":1.76,"clipFile":"m03_3_26.56_1.76.flac"}]},{"id":"ws_026","mod":4,"cefr":"A1","en":"A table for {s}, please.","es":"Una mesa para {s}, por favor.","phon":"OO•nah MEH•sah PAH•rah {s}, por fah•VOR.","swaps":[{"es":"dos","phon":"dohs","en":"two","existing":false,"b":"ex","start":0.0,"dur":2.2,"clipFile":"m04_ex_0.0_2.2.flac"},{"es":"tres","phon":"trehs","en":"three","existing":false,"b":3,"start":29.28,"dur":0.58,"clipFile":"m04_3_29.28_0.58.flac"},{"es":"cuatro","phon":"KWAH•troh","en":"four","existing":false,"b":3,"start":31.12,"dur":0.54,"clipFile":"m04_3_31.12_0.54.flac"},{"es":"seis","phon":"says","en":"six","existing":false,"b":3,"start":32.9,"dur":0.74,"clipFile":"m04_3_32.9_0.74.flac"}]},{"id":"ws_027","mod":4,"cefr":"A1","en":"Could you bring us {s}, please?","es":"¿Nos trae {s}, por favor?","phon":"¿nohs TRAH•eh {s}, por fah•VOR?","swaps":[{"es":"la carta","phon":"lah KAR•tah","en":"the menu","existing":false,"b":"ex","start":2.2,"dur":1.95,"clipFile":"m04_ex_2.2_1.95.flac"},{"es":"la carta de vinos","phon":"lah KAR•tah deh VEE•nohs","en":"the wine list","existing":false,"b":3,"start":34.74,"dur":1.36,"clipFile":"m04_3_34.74_1.36.flac"},{"es":"la carta de postres","phon":"lah KAR•tah deh POHS•trehs","en":"the dessert menu","existing":false,"b":3,"start":37.04,"dur":1.36,"clipFile":"m04_3_37.04_1.36.flac"},{"es":"la cuenta","phon":"lah KWEN•tah","en":"the bill","existing":false,"b":3,"start":39.38,"dur":0.84,"clipFile":"m04_3_39.38_0.84.flac"}]},{"id":"ws_028","mod":4,"cefr":"A1","en":"For me, {s}, please.","es":"Para mí, {s}, por favor.","phon":"PAH•rah MEE, {s}, por fah•VOR.","swaps":[{"es":"una cerveza sin alcohol","phon":"OO•nah thehr•VEH•thah seen al•KOHL","en":"a non-alcoholic beer","existing":false,"b":"ex","start":4.15,"dur":2.79,"clipFile":"m04_ex_4.15_2.79.flac"},{"es":"una copa de vino tinto","phon":"OO•nah KOH•pah deh VEE•noh TEEN•toh","en":"a glass of red wine","existing":false,"b":3,"start":41.24,"dur":1.66,"clipFile":"m04_3_41.24_1.66.flac"},{"es":"un café con leche","phon":"oon kah•FEH kon LEH•cheh","en":"a white coffee","existing":false,"b":3,"start":43.92,"dur":1.4,"clipFile":"m04_3_43.92_1.4.flac"},{"es":"un agua con gas","phon":"oon AH•gwah kon gahs","en":"a sparkling water","existing":false,"b":3,"start":46.26,"dur":1.24,"clipFile":"m04_3_46.26_1.24.flac"}]},{"id":"ws_029","mod":4,"cefr":"A2","en":"How would you like {s}?","es":"¿Cómo quiere {s}?","phon":"¿KOH•moh KYEH•reh {s}?","swaps":[{"es":"la carne","phon":"lah KAR•neh","en":"the meat","existing":false,"b":"ex","start":6.94,"dur":1.29,"clipFile":"m04_ex_6.94_1.29.flac"},{"es":"el pescado","phon":"el pes•KAH•doh","en":"the fish","existing":false,"b":3,"start":48.48,"dur":0.92,"clipFile":"m04_3_48.48_0.92.flac"},{"es":"el café","phon":"el kah•FEH","en":"the coffee","existing":false,"b":3,"start":50.42,"dur":0.74,"clipFile":"m04_3_50.42_0.74.flac"},{"es":"el té","phon":"el teh","en":"the tea","existing":false,"b":3,"start":52.24,"dur":0.58,"clipFile":"m04_3_52.24_0.58.flac"}]},{"id":"ws_030","mod":4,"cefr":"A1","en":"Could you bring us a bit more {s}, please?","es":"¿Nos trae un poco más de {s}, por favor?","phon":"¿nohs TRAH•eh oon POH•koh mahs deh {s}, por fah•VOR?","swaps":[{"es":"pan","phon":"pahn","en":"bread","existing":false,"b":"ex","start":8.23,"dur":2.64,"clipFile":"m04_ex_8.23_2.64.flac"},{"es":"agua","phon":"AH•gwah","en":"water","existing":false,"b":3,"start":54.04,"dur":0.56,"clipFile":"m04_3_54.04_0.56.flac"},{"es":"hielo","phon":"YEH•loh","en":"ice","existing":false,"b":3,"start":55.88,"dur":0.54,"clipFile":"m04_3_55.88_0.54.flac"},{"es":"aceite","phon":"ah•THAY•teh","en":"oil","existing":false,"b":3,"start":57.7,"dur":0.74,"clipFile":"m04_3_57.7_0.74.flac"}]},{"id":"ws_031","mod":4,"cefr":"A2","en":"I would like {s}, please.","es":"Quería {s}, por favor.","phon":"keh•REE•ah {s}, por fah•VOR.","swaps":[{"es":"el menú del día","phon":"el meh•NOO del DEE•ah","en":"the daily set menu","existing":false,"b":"ex","start":10.87,"dur":2.13,"clipFile":"m04_ex_10.87_2.13.flac"},{"es":"el plato del día","phon":"el PLAH•toh del DEE•ah","en":"today's special","existing":false,"b":4,"start":0.12,"dur":1.24,"clipFile":"m04_4_0.12_1.24.flac"},{"es":"una media ración","phon":"OO•nah MEH•dyah rrah•THYON","en":"a half portion","existing":false,"b":4,"start":2.32,"dur":1.18,"clipFile":"m04_4_2.32_1.18.flac"},{"es":"una tapa","phon":"OO•nah TAH•pah","en":"a tapa","existing":false,"b":4,"start":4.48,"dur":0.82,"clipFile":"m04_4_4.48_0.82.flac"}]},{"id":"ws_032","mod":4,"cefr":"A2","en":"I have an allergy to {s}.","es":"Tengo alergia a {s}.","phon":"TEN•goh ah•LEHR•hyah ah {s}.","swaps":[{"es":"los frutos secos","phon":"lohs FROO•tohs SEH•kohs","en":"nuts","existing":false,"b":"ex","start":13.0,"dur":2.16,"clipFile":"m04_ex_13.0_2.16.flac"},{"es":"el marisco","phon":"el mah•REES•koh","en":"shellfish","existing":false,"b":4,"start":6.3,"dur":0.9,"clipFile":"m04_4_6.3_0.9.flac"},{"es":"el gluten","phon":"el GLOO•ten","en":"gluten","existing":false,"b":4,"start":8.22,"dur":0.86,"clipFile":"m04_4_8.22_0.86.flac"},{"es":"los lácteos","phon":"lohs LAK•teh•ohs","en":"dairy","existing":false,"b":4,"start":10.02,"dur":1.02,"clipFile":"m04_4_10.02_1.02.flac"}]},{"id":"ws_033","mod":4,"cefr":"A1","en":"Does this dish contain {s}?","es":"¿Este plato lleva {s}?","phon":"¿ES•teh PLAH•toh YEH•vah {s}?","swaps":[{"es":"frutos secos","phon":"FROO•tohs SEH•kohs","en":"nuts","existing":false,"b":"ex","start":15.16,"dur":1.984,"clipFile":"m04_ex_15.16_1.984.flac"},{"es":"gluten","phon":"GLOO•ten","en":"gluten","existing":false,"b":4,"start":12.0,"dur":0.74,"clipFile":"m04_4_12.0_0.74.flac"},{"es":"carne","phon":"KAR•neh","en":"meat","existing":false,"b":4,"start":13.8,"dur":0.56,"clipFile":"m04_4_13.8_0.56.flac"},{"es":"marisco","phon":"mah•REES•koh","en":"shellfish","existing":false,"b":4,"start":15.64,"dur":0.74,"clipFile":"m04_4_15.64_0.74.flac"}]},{"id":"ws_034","mod":4,"cefr":"A1","en":"What time does {s} close?","es":"¿A qué hora cierra {s}?","phon":"¿ah keh OH•rah THYEH•rrah {s}?","swaps":[{"es":"la cocina","phon":"lah koh•THEE•nah","en":"the kitchen","existing":false,"b":"ex","start":17.144,"dur":1.7,"clipFile":"m04_ex_17.144_1.7.flac"},{"es":"la terraza","phon":"lah teh•RRAH•thah","en":"the terrace","existing":false,"b":4,"start":17.44,"dur":0.9,"clipFile":"m04_4_17.44_0.9.flac"},{"es":"el bar","phon":"el bar","en":"the bar","existing":false,"b":4,"start":19.32,"dur":0.6,"clipFile":"m04_4_19.32_0.6.flac"},{"es":"el restaurante","phon":"el rres•tow•RAN•teh","en":"the restaurant","existing":false,"b":4,"start":21.12,"dur":1.12,"clipFile":"m04_4_21.12_1.12.flac"}]},{"id":"ws_035","mod":4,"cefr":"A1","en":"Could you bring us another {s}, please?","es":"¿Nos puede traer otra {s}, por favor?","phon":"¿nohs PWEH•deh trah•EHR OH•trah {s}, por fah•VOR?","swaps":[{"es":"botella de agua","phon":"boh•TEH•yah deh AH•gwah","en":"bottle of water","existing":false,"b":"ex","start":18.844,"dur":2.95,"clipFile":"m04_ex_18.844_2.95.flac"},{"es":"copa de vino","phon":"KOH•pah deh VEE•noh","en":"glass of wine","existing":false,"b":4,"start":23.2,"dur":0.9,"clipFile":"m04_4_23.2_0.9.flac"},{"es":"cerveza","phon":"thehr•VEH•thah","en":"beer","existing":false,"b":4,"start":25.1,"dur":0.78,"clipFile":"m04_4_25.1_0.78.flac"},{"es":"servilleta","phon":"sehr•vee•YEH•tah","en":"napkin","existing":false,"b":4,"start":26.9,"dur":0.92,"clipFile":"m04_4_26.9_0.92.flac"}]},{"id":"ws_036","mod":4,"cefr":"A2","en":"Do you have any {s} options on the menu?","es":"¿Tienen alguna opción {s} en la carta?","phon":"¿TYEH•nen al•GOO•nah op•THYON {s} en lah KAR•tah?","swaps":[{"es":"vegetariana","phon":"veh•heh•tah•RYAH•nah","en":"vegetarian","existing":false,"b":"ex","start":21.794,"dur":2.5,"clipFile":"m04_ex_21.794_2.5.flac"},{"es":"vegana","phon":"veh•GAH•nah","en":"vegan","existing":false,"b":4,"start":28.8,"dur":0.7,"clipFile":"m04_4_28.8_0.7.flac"},{"es":"sin gluten","phon":"seen GLOO•ten","en":"gluten-free","existing":false,"b":4,"start":30.66,"dur":0.98,"clipFile":"m04_4_30.66_0.98.flac"},{"es":"infantil","phon":"een•fan•TEEL","en":"for children","existing":false,"b":4,"start":32.58,"dur":0.86,"clipFile":"m04_4_32.58_0.86.flac"}]},{"id":"ws_037","mod":4,"cefr":"A2","en":"Could you pack {s} to take away, please?","es":"¿Me puede poner {s} para llevar, por favor?","phon":"¿meh PWEH•deh poh•NEHR {s} PAH•rah yeh•VAR, por fah•VOR?","swaps":[{"es":"esto","phon":"ES•toh","en":"this","existing":false,"b":"ex","start":24.294,"dur":2.45,"clipFile":"m04_ex_24.294_2.45.flac"},{"es":"el resto","phon":"el RRES•toh","en":"the rest","existing":false,"b":4,"start":34.42,"dur":0.84,"clipFile":"m04_4_34.42_0.84.flac"},{"es":"el café","phon":"el kah•FEH","en":"the coffee","existing":false,"b":4,"start":36.3,"dur":0.74,"clipFile":"m04_4_36.3_0.74.flac"},{"es":"el postre","phon":"el POHS•treh","en":"the dessert","existing":false,"b":4,"start":38.12,"dur":0.88,"clipFile":"m04_4_38.12_0.88.flac"}]},{"id":"ws_038","mod":5,"cefr":"A1","en":"Where is the nearest {s}, please?","es":"¿Dónde está la {s} más cercana, por favor?","phon":"¿DOHN•deh es•TAH lah {s} mahs thehr•KAH•nah, por fah•VOR?","swaps":[{"es":"playa","phon":"PLAH•yah","en":"beach","existing":false,"b":"ex","start":0.0,"dur":2.81,"clipFile":"m05_ex_0.0_2.81.flac"},{"es":"cala","phon":"KAH•lah","en":"cove","existing":false,"b":4,"start":39.96,"dur":0.52,"clipFile":"m05_4_39.96_0.52.flac"},{"es":"farmacia","phon":"far•MAH•thyah","en":"pharmacy","existing":false,"b":4,"start":41.8,"dur":0.82,"clipFile":"m05_4_41.8_0.82.flac"},{"es":"parada","phon":"pah•RAH•dah","en":"bus stop","existing":false,"b":4,"start":43.64,"dur":0.6,"clipFile":"m05_4_43.64_0.6.flac"}]},{"id":"ws_039","mod":5,"cefr":"A2","en":"Can we rent {s} here?","es":"¿Se puede alquilar {s} aquí?","phon":"¿seh PWEH•deh al•kee•LAR {s} ah•KEE?","swaps":[{"es":"una hamaca","phon":"OO•nah ah•MAH•kah","en":"a sun lounger","existing":false,"b":"ex","start":2.81,"dur":2.68,"clipFile":"m05_ex_2.81_2.68.flac"},{"es":"una sombrilla","phon":"OO•nah som•BREE•yah","en":"a parasol","existing":false,"b":4,"start":45.44,"dur":1.12,"clipFile":"m05_4_45.44_1.12.flac"},{"es":"una tabla de paddle surf","phon":"OO•nah TAH•blah deh PAH•del surf","en":"a paddleboard","existing":false,"b":4,"start":47.52,"dur":1.54,"clipFile":"m05_4_47.52_1.54.flac"},{"es":"un patín de agua","phon":"oon pah•TEEN deh AH•gwah","en":"a pedalo","existing":false,"b":4,"start":50.14,"dur":1.5,"clipFile":"m05_4_50.14_1.5.flac"}]},{"id":"ws_040","mod":5,"cefr":"A1","en":"Are there {s} on this beach?","es":"¿Hay {s} en esta playa?","phon":"¿ah•ee {s} en ES•tah PLAH•yah?","swaps":[{"es":"duchas","phon":"DOO•chas","en":"showers","existing":false,"b":"ex","start":5.49,"dur":2.04,"clipFile":"m05_ex_5.49_2.04.flac"},{"es":"aseos","phon":"ah•SEH•ohs","en":"toilets","existing":false,"b":4,"start":52.62,"dur":0.82,"clipFile":"m05_4_52.62_0.82.flac"},{"es":"socorristas","phon":"soh•koh•RREES•tas","en":"lifeguards","existing":false,"b":4,"start":54.46,"dur":1.14,"clipFile":"m05_4_54.46_1.14.flac"},{"es":"chiringuitos","phon":"chee•reen•GEE•tohs","en":"beach bars","existing":false,"b":4,"start":56.56,"dur":1.04,"clipFile":"m05_4_56.56_1.04.flac"}]},{"id":"ws_041","mod":5,"cefr":"A1","en":"Watch out for {s}!","es":"¡Cuidado con {s}!","phon":"¡kwee•DAH•doh kon {s}!","swaps":[{"es":"las medusas","phon":"lahs meh•DOO•sas","en":"the jellyfish","existing":false,"b":"ex","start":7.53,"dur":1.51,"clipFile":"m05_ex_7.53_1.51.flac"},{"es":"la ola","phon":"lah OH•lah","en":"the wave","existing":false,"b":5,"start":0.12,"dur":0.76,"clipFile":"m05_5_0.12_0.76.flac"},{"es":"el sol","phon":"el sohl","en":"the sun","existing":false,"b":5,"start":1.94,"dur":0.76,"clipFile":"m05_5_1.94_0.76.flac"},{"es":"las rocas","phon":"lahs RROH•kas","en":"the rocks","existing":false,"b":5,"start":3.76,"dur":1.0,"clipFile":"m05_5_3.76_1.0.flac"}]},{"id":"ws_042","mod":5,"cefr":"A2","en":"Can you put {s} on my back, please?","es":"¿Me echas {s} en la espalda, por favor?","phon":"¿meh EH•chas {s} en lah es•PAL•dah, por fah•VOR?","swaps":[{"es":"crema solar","phon":"KREH•mah soh•LAR","en":"sun cream","existing":false,"b":"ex","start":9.04,"dur":4.65,"clipFile":"m05_ex_9.04_4.65.flac"},{"es":"aftersun","phon":"af•ter•SOON","en":"aftersun","existing":false,"b":5,"start":5.72,"dur":0.9,"clipFile":"m05_5_5.72_0.9.flac"},{"es":"agua","phon":"AH•gwah","en":"water","existing":false,"b":5,"start":7.6,"dur":0.6,"clipFile":"m05_5_7.6_0.6.flac"},{"es":"crema hidratante","phon":"KREH•mah ee•drah•TAN•teh","en":"moisturizer","existing":false,"b":5,"start":9.4,"dur":1.1,"clipFile":"m05_5_9.4_1.1.flac"}]},{"id":"ws_043","mod":5,"cefr":"A1","en":"Two {s}, please.","es":"Dos {s}, por favor.","phon":"dohs {s}, por fah•VOR.","swaps":[{"es":"tintos de verano","phon":"TEEN•tohs deh veh•RAH•noh","en":"tintos de verano","existing":false,"b":"ex","start":13.69,"dur":2.81,"clipFile":"m05_ex_13.69_2.81.flac"},{"es":"cervezas frías","phon":"thehr•VEH•thas FREE•as","en":"cold beers","existing":false,"b":5,"start":11.5,"dur":1.32,"clipFile":"m05_5_11.5_1.32.flac"},{"es":"cafés con hielo","phon":"kah•FEHS kon YEH•loh","en":"iced coffees","existing":false,"b":5,"start":13.76,"dur":1.14,"clipFile":"m05_5_13.76_1.14.flac"},{"es":"helados","phon":"eh•LAH•dohs","en":"ice creams","existing":false,"b":5,"start":15.88,"dur":0.76,"clipFile":"m05_5_15.88_0.76.flac"}]},{"id":"ws_044","mod":5,"cefr":"A1","en":"Where are the {s}, please?","es":"¿Dónde están los {s}, por favor?","phon":"¿DOHN•deh es•TAN lohs {s}, por fah•VOR?","swaps":[{"es":"servicios","phon":"sehr•VEE•thyohs","en":"toilets","existing":false,"b":"ex","start":16.5,"dur":1.33,"clipFile":"m05_ex_16.5_1.33.flac"},{"es":"vestuarios","phon":"ves•TWAH•ryohs","en":"changing rooms","existing":false,"b":5,"start":17.64,"dur":1.02,"clipFile":"m05_5_17.64_1.02.flac"},{"es":"lavapiés","phon":"lah•vah•PYES","en":"foot showers","existing":false,"b":5,"start":19.66,"dur":0.94,"clipFile":"m05_5_19.66_0.94.flac"},{"es":"chiringuitos","phon":"chee•reen•GEE•tohs","en":"beach bars","existing":false,"b":5,"start":21.56,"dur":1.04,"clipFile":"m05_5_21.56_1.04.flac"}]},{"id":"ws_045","mod":5,"cefr":"A2","en":"How much is it just for {s}?","es":"¿Cuánto cuesta solo {s}?","phon":"¿KWAN•toh KWES•tah SOH•loh {s}?","swaps":[{"es":"la sombrilla","phon":"lah som•BREE•yah","en":"the parasol","existing":false,"b":"ex","start":17.83,"dur":1.73,"clipFile":"m05_ex_17.83_1.73.flac"},{"es":"la hamaca","phon":"lah ah•MAH•kah","en":"the sun lounger","existing":false,"b":5,"start":23.56,"dur":0.88,"clipFile":"m05_5_23.56_0.88.flac"},{"es":"una hora","phon":"OO•nah OH•rah","en":"one hour","existing":false,"b":5,"start":25.38,"dur":0.9,"clipFile":"m05_5_25.38_0.9.flac"},{"es":"todo el día","phon":"TOH•doh el DEE•ah","en":"the whole day","existing":false,"b":5,"start":27.26,"dur":0.92,"clipFile":"m05_5_27.26_0.92.flac"}]},{"id":"ws_046","mod":5,"cefr":"A1","en":"Do you have a free table {s}?","es":"¿Tienen mesa libre {s}?","phon":"¿TYEH•nen MEH•sah LEE•breh {s}?","swaps":[{"es":"en la terraza","phon":"en lah teh•RRAH•thah","en":"on the terrace","existing":false,"b":"ex","start":19.56,"dur":3.16,"clipFile":"m05_ex_19.56_3.16.flac"},{"es":"dentro","phon":"DEN•troh","en":"inside","existing":false,"b":5,"start":29.12,"dur":0.68,"clipFile":"m05_5_29.12_0.68.flac"},{"es":"a la sombra","phon":"ah lah SOM•brah","en":"in the shade","existing":false,"b":5,"start":31.0,"dur":1.0,"clipFile":"m05_5_31.0_1.0.flac"},{"es":"al sol","phon":"al sohl","en":"in the sun","existing":false,"b":5,"start":33.02,"dur":0.7,"clipFile":"m05_5_33.02_0.7.flac"}]},{"id":"ws_047","mod":5,"cefr":"A2","en":"Do you make {s} for two people?","es":"¿Hacen {s} para dos personas?","phon":"¿AH•then {s} PAH•rah dohs pehr•SOH•nas?","swaps":[{"es":"paella","phon":"pah•EH•yah","en":"paella","existing":false,"b":"ex","start":22.72,"dur":2.05,"clipFile":"m05_ex_22.72_2.05.flac"},{"es":"arroz negro","phon":"ah•RROTH NEH•groh","en":"black rice","existing":false,"b":5,"start":34.84,"dur":1.06,"clipFile":"m05_5_34.84_1.06.flac"},{"es":"fideuá","phon":"fee•deh•WAH","en":"fideuá","existing":false,"b":5,"start":36.92,"dur":0.72,"clipFile":"m05_5_36.92_0.72.flac"},{"es":"parrillada de pescado","phon":"pah•rree•YAH•dah deh pes•KAH•doh","en":"grilled fish platter","existing":false,"b":5,"start":38.7,"dur":1.38,"clipFile":"m05_5_38.7_1.38.flac"}]},{"id":"ws_048","mod":6,"cefr":"A1","en":"How much does {s} cost?","es":"¿Cuánto cuesta {s}?","phon":"¿KWAN•toh KWES•tah {s}?","swaps":[{"es":"esto","phon":"ES•toh","en":"this","existing":false,"b":"ex","start":0.0,"dur":1.38,"clipFile":"m06_ex_0.0_1.38.flac"},{"es":"esta camisa","phon":"ES•tah kah•MEE•sah","en":"this shirt","existing":false,"b":5,"start":41.06,"dur":1.0,"clipFile":"m06_5_41.06_1.0.flac"},{"es":"este bolso","phon":"ES•teh BOHL•soh","en":"this bag","existing":false,"b":5,"start":43.04,"dur":1.04,"clipFile":"m06_5_43.04_1.04.flac"},{"es":"la sombrilla","phon":"lah som•BREE•yah","en":"the parasol","existing":false,"b":5,"start":45.06,"dur":0.9,"clipFile":"m06_5_45.06_0.9.flac"}]},{"id":"ws_049","mod":6,"cefr":"A1","en":"Can I pay by {s}?","es":"¿Se puede pagar con {s}?","phon":"¿seh PWEH•deh pah•GAR kon {s}?","swaps":[{"es":"tarjeta","phon":"tar•HEH•tah","en":"card","existing":false,"b":"ex","start":1.38,"dur":1.67,"clipFile":"m06_ex_1.38_1.67.flac"},{"es":"efectivo","phon":"eh•fek•TEE•voh","en":"cash","existing":false,"b":5,"start":46.92,"dur":0.82,"clipFile":"m06_5_46.92_0.82.flac"},{"es":"el móvil","phon":"el MOH•veel","en":"my phone","existing":false,"b":5,"start":48.74,"dur":0.78,"clipFile":"m06_5_48.74_0.78.flac"},{"es":"tarjeta sin contacto","phon":"tar•HEH•tah seen kon•TAK•toh","en":"contactless","existing":false,"b":5,"start":50.58,"dur":1.6,"clipFile":"m06_5_50.58_1.6.flac"}]},{"id":"ws_050","mod":6,"cefr":"A2","en":"Could you help me find {s}?","es":"¿Me puede ayudar a buscar {s}?","phon":"¿meh PWEH•deh ah•yoo•DAR ah boos•KAR {s}?","swaps":[{"es":"una cosa","phon":"OO•nah KOH•sah","en":"something","existing":false,"b":"ex","start":3.05,"dur":2.07,"clipFile":"m06_ex_3.05_2.07.flac"},{"es":"una talla más","phon":"OO•nah TAH•yah mahs","en":"a size up","existing":false,"b":5,"start":53.14,"dur":1.14,"clipFile":"m06_5_53.14_1.14.flac"},{"es":"otro color","phon":"OH•troh koh•LOR","en":"another colour","existing":false,"b":5,"start":55.26,"dur":1.04,"clipFile":"m06_5_55.26_1.04.flac"},{"es":"el probador","phon":"el proh•bah•DOR","en":"the fitting room","existing":false,"b":5,"start":57.28,"dur":0.82,"clipFile":"m06_5_57.28_0.82.flac"}]},{"id":"ws_051","mod":6,"cefr":"A1","en":"Give me {s}, please.","es":"Póngame {s}, por favor.","phon":"PON•gah•meh {s}, por fah•VOR.","swaps":[{"es":"un kilo y medio","phon":"oon KEE•loh ee MEH•dyoh","en":"a kilo and a half","existing":false,"b":"ex","start":5.12,"dur":2.28,"clipFile":"m06_ex_5.12_2.28.flac"},{"es":"medio kilo","phon":"MEH•dyoh KEE•loh","en":"half a kilo","existing":false,"b":6,"start":0.12,"dur":1.02,"clipFile":"m06_6_0.12_1.02.flac"},{"es":"doscientos gramos","phon":"dohs•THYEN•tohs GRAH•mohs","en":"two hundred grams","existing":false,"b":6,"start":2.08,"dur":1.4,"clipFile":"m06_6_2.08_1.4.flac"},{"es":"una docena","phon":"OO•nah doh•THEH•nah","en":"a dozen","existing":false,"b":6,"start":4.42,"dur":0.96,"clipFile":"m06_6_4.42_0.96.flac"}]},{"id":"ws_052","mod":6,"cefr":"A1","en":"Do you have this in {s}?","es":"¿Tiene esto en {s}?","phon":"¿TYEH•neh ES•toh en {s}?","swaps":[{"es":"una talla más grande","phon":"OO•nah TAH•yah mahs GRAN•deh","en":"a bigger size","existing":false,"b":"ex","start":7.4,"dur":1.97,"clipFile":"m06_ex_7.4_1.97.flac"},{"es":"una talla más pequeña","phon":"OO•nah TAH•yah mahs peh•KEH•nyah","en":"a smaller size","existing":false,"b":6,"start":6.4,"dur":1.72,"clipFile":"m06_6_6.4_1.72.flac"},{"es":"marrón","phon":"mah•RRON","en":"brown","existing":false,"b":6,"start":9.12,"dur":0.68,"clipFile":"m06_6_9.12_0.68.flac"},{"es":"negro","phon":"NEH•groh","en":"black","existing":false,"b":6,"start":10.92,"dur":0.6,"clipFile":"m06_6_10.92_0.6.flac"}]},{"id":"ws_053","mod":6,"cefr":"A2","en":"Do you have {s}?","es":"¿Tienen {s}?","phon":"¿TYEH•nen {s}?","swaps":[{"es":"bolsas reutilizables","phon":"BOHL•sas rreh•oo•tee•lee•THAH•bles","en":"reusable bags","existing":false,"b":"ex","start":9.37,"dur":1.77,"clipFile":"m06_ex_9.37_1.77.flac"},{"es":"tarjetas regalo","phon":"tar•HEH•tas rreh•GAH•loh","en":"gift cards","existing":false,"b":6,"start":12.76,"dur":1.24,"clipFile":"m06_6_12.76_1.24.flac"},{"es":"descuento","phon":"des•KWEN•toh","en":"a discount","existing":false,"b":6,"start":14.96,"dur":0.88,"clipFile":"m06_6_14.96_0.88.flac"},{"es":"devoluciones","phon":"deh•voh•loo•THYOH•nes","en":"returns","existing":false,"b":6,"start":16.88,"dur":1.18,"clipFile":"m06_6_16.88_1.18.flac"}]},{"id":"ws_054","mod":6,"cefr":"A1","en":"Can you change this {s}?","es":"¿Me puede cambiar este {s}?","phon":"¿meh PWEH•deh kam•BYAR ES•teh {s}?","swaps":[{"es":"billete de cincuenta","phon":"bee•YEH•teh deh theen•KWEN•tah","en":"fifty-euro note","existing":false,"b":"ex","start":11.14,"dur":2.35,"clipFile":"m06_ex_11.14_2.35.flac"},{"es":"billete de veinte","phon":"bee•YEH•teh deh BAYN•teh","en":"twenty-euro note","existing":false,"b":6,"start":18.98,"dur":1.26,"clipFile":"m06_6_18.98_1.26.flac"},{"es":"regalo","phon":"rreh•GAH•loh","en":"gift","existing":false,"b":6,"start":21.18,"dur":0.72,"clipFile":"m06_6_21.18_0.72.flac"},{"es":"producto","phon":"proh•DOOK•toh","en":"item","existing":false,"b":6,"start":22.98,"dur":0.7,"clipFile":"m06_6_22.98_0.7.flac"}]},{"id":"ws_055","mod":6,"cefr":"A1","en":"Can I pay with {s}?","es":"¿Puedo pagar con {s}?","phon":"¿PWEH•doh pah•GAR kon {s}?","swaps":[{"es":"un billete de cincuenta euros","phon":"oon bee•YEH•teh deh theen•KWEN•tah EH•oo•rohs","en":"a fifty-euro note","existing":false,"b":"ex","start":13.49,"dur":2.5,"clipFile":"m06_ex_13.49_2.5.flac"},{"es":"un billete de veinte euros","phon":"oon bee•YEH•teh deh BAYN•teh EH•oo•rohs","en":"a twenty-euro note","existing":false,"b":6,"start":24.8,"dur":1.9,"clipFile":"m06_6_24.8_1.9.flac"},{"es":"tarjeta","phon":"tar•HEH•tah","en":"card","existing":false,"b":6,"start":27.62,"dur":0.74,"clipFile":"m06_6_27.62_0.74.flac"},{"es":"efectivo","phon":"eh•fek•TEE•voh","en":"cash","existing":false,"b":6,"start":29.48,"dur":0.8,"clipFile":"m06_6_29.48_0.8.flac"}]},{"id":"ws_056","mod":6,"cefr":"A2","en":"Do you have these shoes in {s}?","es":"¿Tienen estos zapatos en {s}?","phon":"¿TYEH•nen ES•tohs thah•PAH•tohs en {s}?","swaps":[{"es":"marrón","phon":"mah•RRON","en":"brown","existing":false,"b":"ex","start":15.99,"dur":1.82,"clipFile":"m06_ex_15.99_1.82.flac"},{"es":"negro","phon":"NEH•groh","en":"black","existing":false,"b":6,"start":31.26,"dur":0.62,"clipFile":"m06_6_31.26_0.62.flac"},{"es":"blanco","phon":"BLAN•koh","en":"white","existing":false,"b":6,"start":33.14,"dur":0.7,"clipFile":"m06_6_33.14_0.7.flac"},{"es":"azul","phon":"ah•THOOL","en":"blue","existing":false,"b":6,"start":34.92,"dur":0.58,"clipFile":"m06_6_34.92_0.58.flac"}]},{"id":"ws_057","mod":6,"cefr":"A2","en":"Do you offer {s}?","es":"¿Hacen {s}?","phon":"¿AH•then {s}?","swaps":[{"es":"envíos a domicilio","phon":"en•VEE•ohs ah doh•mee•THEE•lyoh","en":"home delivery","existing":false,"b":"ex","start":17.81,"dur":1.6,"clipFile":"m06_ex_17.81_1.6.flac"},{"es":"descuento en efectivo","phon":"des•KWEN•toh en eh•fek•TEE•voh","en":"cash discount","existing":false,"b":6,"start":36.76,"dur":1.52,"clipFile":"m06_6_36.76_1.52.flac"},{"es":"Tax-Free","phon":"taks FREE","en":"tax-free shopping","existing":false,"b":6,"start":39.28,"dur":0.66,"clipFile":"m06_6_39.28_0.66.flac"},{"es":"arreglos","phon":"ah•RREH•glohs","en":"alterations","existing":false,"b":6,"start":41.1,"dur":0.9,"clipFile":"m06_6_41.1_0.9.flac"}]},{"id":"ws_058","mod":6,"cefr":"A2","en":"Can I exchange {s} without a receipt?","es":"¿Puedo cambiar {s} sin ticket?","phon":"¿PWEH•doh kam•BYAR {s} seen TEE•ket?","swaps":[{"es":"este regalo","phon":"ES•teh rreh•GAH•loh","en":"this gift","existing":false,"b":"ex","start":19.41,"dur":1.95,"clipFile":"m06_ex_19.41_1.95.flac"},{"es":"esta prenda","phon":"ES•tah PREN•dah","en":"this garment","existing":false,"b":6,"start":42.96,"dur":0.92,"clipFile":"m06_6_42.96_0.92.flac"},{"es":"estos zapatos","phon":"ES•tohs thah•PAH•tohs","en":"these shoes","existing":false,"b":6,"start":44.88,"dur":1.22,"clipFile":"m06_6_44.88_1.22.flac"},{"es":"este artículo","phon":"ES•teh ar•TEE•koo•loh","en":"this item","existing":false,"b":6,"start":47.06,"dur":1.0,"clipFile":"m06_6_47.06_1.0.flac"}]},{"id":"ws_059","mod":7,"cefr":"A1","en":"I need something for {s}.","es":"Necesito algo para {s}.","phon":"neh•theh•SEE•toh AL•goh PAH•rah {s}.","swaps":[{"es":"el dolor de cabeza","phon":"el doh•LOR deh kah•BEH•thah","en":"a headache","existing":false,"b":"ex","start":0.0,"dur":2.2,"clipFile":"m07_ex_0.0_2.2.flac"},{"es":"el dolor de garganta","phon":"el doh•LOR deh gar•GAN•tah","en":"a sore throat","existing":false,"b":6,"start":49.06,"dur":1.5,"clipFile":"m07_6_49.06_1.5.flac"},{"es":"la tos seca","phon":"lah tohs SEH•kah","en":"a dry cough","existing":false,"b":6,"start":51.52,"dur":1.06,"clipFile":"m07_6_51.52_1.06.flac"},{"es":"la acidez de estómago","phon":"lah ah•thee•DETH deh es•TOH•mah•goh","en":"heartburn","existing":false,"b":6,"start":53.54,"dur":1.52,"clipFile":"m07_6_53.54_1.52.flac"}]},{"id":"ws_060","mod":7,"cefr":"A2","en":"Do you prefer {s}?","es":"¿Prefiere {s}?","phon":"¿preh•FYEH•reh {s}?","swaps":[{"es":"comprimidos o jarabe","phon":"kom•pree•MEE•dohs oh hah•RAH•beh","en":"tablets or syrup","existing":false,"b":"ex","start":2.2,"dur":1.84,"clipFile":"m07_ex_2.2_1.84.flac"},{"es":"cápsulas o sobres","phon":"KAP•soo•las oh SOH•bres","en":"capsules or sachets","existing":false,"b":6,"start":56.04,"dur":1.28,"clipFile":"m07_6_56.04_1.28.flac"},{"es":"crema o gel","phon":"KREH•mah oh hel","en":"cream or gel","existing":false,"b":6,"start":58.32,"dur":1.06,"clipFile":"m07_6_58.32_1.06.flac"},{"es":"genérico o de marca","phon":"heh•NEH•ree•koh oh deh MAR•kah","en":"generic or branded","existing":false,"b":6,"start":60.4,"dur":1.4,"clipFile":"m07_6_60.4_1.4.flac"}]},{"id":"ws_061","mod":7,"cefr":"A1","en":"I have {s}.","es":"Tengo {s}.","phon":"TEN•goh {s}.","swaps":[{"es":"dolor de garganta","phon":"doh•LOR deh gar•GAN•tah","en":"a sore throat","existing":false,"b":"ex","start":4.04,"dur":1.99,"clipFile":"m07_ex_4.04_1.99.flac"},{"es":"fiebre","phon":"FYEH•breh","en":"a temperature","existing":false,"b":7,"start":0.12,"dur":0.6,"clipFile":"m07_7_0.12_0.6.flac"},{"es":"dolor de muelas","phon":"doh•LOR deh MWEH•las","en":"toothache","existing":false,"b":7,"start":1.92,"dur":1.26,"clipFile":"m07_7_1.92_1.26.flac"},{"es":"mareos","phon":"mah•REH•ohs","en":"dizziness","existing":false,"b":7,"start":4.12,"dur":0.8,"clipFile":"m07_7_4.12_0.8.flac"}]},{"id":"ws_062","mod":7,"cefr":"A2","en":"Do you have {s} for a blister?","es":"¿Tiene {s} para una rozadura?","phon":"¿TYEH•neh {s} PAH•rah OO•nah rroh•thah•DOO•rah?","swaps":[{"es":"tiritas","phon":"tee•REE•tas","en":"plasters","existing":false,"b":"ex","start":6.03,"dur":2.03,"clipFile":"m07_ex_6.03_2.03.flac"},{"es":"pomada","phon":"poh•MAH•dah","en":"ointment","existing":false,"b":7,"start":5.94,"dur":0.58,"clipFile":"m07_7_5.94_0.58.flac"},{"es":"gasas","phon":"GAH•sas","en":"gauze","existing":false,"b":7,"start":7.76,"dur":0.8,"clipFile":"m07_7_7.76_0.8.flac"},{"es":"esparadrapo","phon":"es•pah•rah•DRAH•poh","en":"medical tape","existing":false,"b":7,"start":9.58,"dur":0.94,"clipFile":"m07_7_9.58_0.94.flac"}]},{"id":"ws_063","mod":7,"cefr":"A1","en":"I need {s}.","es":"Necesito {s}.","phon":"neh•theh•SEE•toh {s}.","swaps":[{"es":"crema solar de factor alto","phon":"KREH•mah soh•LAR deh fak•TOR AL•toh","en":"high-factor sun cream","existing":false,"b":"ex","start":8.06,"dur":2.39,"clipFile":"m07_ex_8.06_2.39.flac"},{"es":"jarabe para la tos","phon":"hah•RAH•beh PAH•rah lah tohs","en":"cough syrup","existing":false,"b":7,"start":11.54,"dur":1.38,"clipFile":"m07_7_11.54_1.38.flac"},{"es":"gotas para los ojos","phon":"GOH•tas PAH•rah lohs OH•hos","en":"eye drops","existing":false,"b":7,"start":13.86,"dur":1.5,"clipFile":"m07_7_13.86_1.5.flac"},{"es":"una venda elástica","phon":"OO•nah VEN•dah eh•LAS•tee•kah","en":"an elastic bandage","existing":false,"b":7,"start":16.3,"dur":1.44,"clipFile":"m07_7_16.3_1.44.flac"}]},{"id":"ws_064","mod":7,"cefr":"A1","en":"Where is the nearest {s}?","es":"¿Dónde está {s} más cercano?","phon":"¿DOHN•deh es•TAH {s} mahs thehr•KAH•noh?","swaps":[{"es":"el hospital","phon":"el ohs•pee•TAL","en":"the hospital","existing":false,"b":"ex","start":10.45,"dur":2.0,"clipFile":"m07_ex_10.45_2.0.flac"},{"es":"el centro de salud","phon":"el THEN•troh deh sah•LOOD","en":"the health centre","existing":false,"b":7,"start":18.76,"dur":1.2,"clipFile":"m07_7_18.76_1.2.flac"},{"es":"el dentista","phon":"el den•TEES•tah","en":"the dentist","existing":false,"b":7,"start":20.92,"dur":1.02,"clipFile":"m07_7_20.92_1.02.flac"},{"es":"la clínica","phon":"lah KLEE•nee•kah","en":"the clinic","existing":false,"b":7,"start":22.92,"dur":0.88,"clipFile":"m07_7_22.92_0.88.flac"}]},{"id":"ws_065","mod":7,"cefr":"A2","en":"I have lost {s}.","es":"He perdido {s}.","phon":"eh pehr•DEE•doh {s}.","swaps":[{"es":"las gafas","phon":"lahs GAH•fas","en":"my glasses","existing":false,"b":"ex","start":12.45,"dur":1.484,"clipFile":"m07_ex_12.45_1.484.flac"},{"es":"las lentillas","phon":"lahs len•TEE•yas","en":"my contact lenses","existing":false,"b":7,"start":24.78,"dur":1.2,"clipFile":"m07_7_24.78_1.2.flac"},{"es":"la receta","phon":"lah rreh•THEH•tah","en":"my prescription","existing":false,"b":7,"start":26.92,"dur":0.9,"clipFile":"m07_7_26.92_0.9.flac"},{"es":"mi tarjeta sanitaria","phon":"mee tar•HEH•tah sah•nee•TAH•ryah","en":"my health card","existing":false,"b":7,"start":28.82,"dur":1.56,"clipFile":"m07_7_28.82_1.56.flac"}]},{"id":"ws_066","mod":7,"cefr":"A2","en":"Are you allergic to {s}?","es":"¿Es alérgico a {s}?","phon":"¿es ah•LEHR•hee•koh ah {s}?","swaps":[{"es":"algún medicamento","phon":"al•GOON meh•dee•kah•MEN•toh","en":"any medication","existing":false,"b":"ex","start":13.934,"dur":2.06,"clipFile":"m07_ex_13.934_2.06.flac"},{"es":"la penicilina","phon":"lah peh•nee•thee•LEE•nah","en":"penicillin","existing":false,"b":7,"start":31.32,"dur":0.98,"clipFile":"m07_7_31.32_0.98.flac"},{"es":"la aspirina","phon":"lah as•pee•REE•nah","en":"aspirin","existing":false,"b":7,"start":33.3,"dur":1.02,"clipFile":"m07_7_33.3_1.02.flac"},{"es":"el ibuprofeno","phon":"el ee•boo•proh•FEH•noh","en":"ibuprofen","existing":false,"b":7,"start":35.34,"dur":1.02,"clipFile":"m07_7_35.34_1.02.flac"}]},{"id":"ws_067","mod":7,"cefr":"A1","en":"Do you sell {s} here?","es":"¿Venden {s} aquí?","phon":"¿VEN•den {s} ah•KEE?","swaps":[{"es":"pruebas de embarazo","phon":"PRWEH•vas deh em•bah•RAH•thoh","en":"pregnancy tests","existing":false,"b":"ex","start":15.994,"dur":1.87,"clipFile":"m07_ex_15.994_1.87.flac"},{"es":"termómetros digitales","phon":"tehr•MOH•meh•trohs dee•hee•TAH•les","en":"digital thermometers","existing":false,"b":7,"start":37.38,"dur":1.62,"clipFile":"m07_7_37.38_1.62.flac"},{"es":"repelente de mosquitos","phon":"rreh•peh•LEN•teh deh mohs•KEE•tohs","en":"insect repellent","existing":false,"b":7,"start":39.94,"dur":1.58,"clipFile":"m07_7_39.94_1.58.flac"},{"es":"tapones para los oídos","phon":"tah•POH•nes PAH•rah lohs oh•EE•dohs","en":"earplugs","existing":false,"b":7,"start":42.48,"dur":1.62,"clipFile":"m07_7_42.48_1.62.flac"}]},{"id":"ws_068","mod":7,"cefr":"A2","en":"Take {s} every eight hours.","es":"Debe tomar {s} cada ocho horas.","phon":"DEH•beh toh•MAR {s} KAH•dah OH•choh OH•ras.","swaps":[{"es":"una pastilla","phon":"OO•nah pas•TEE•yah","en":"one tablet","existing":false,"b":"ex","start":17.864,"dur":2.634,"clipFile":"m07_ex_17.864_2.634.flac"},{"es":"un sobre","phon":"oon SOH•breh","en":"one sachet","existing":false,"b":7,"start":45.0,"dur":0.86,"clipFile":"m07_7_45.0_0.86.flac"},{"es":"una cucharada","phon":"OO•nah koo•chah•RAH•dah","en":"one spoonful","existing":false,"b":7,"start":46.86,"dur":1.04,"clipFile":"m07_7_46.86_1.04.flac"},{"es":"dos gotas","phon":"dohs GOH•tas","en":"two drops","existing":false,"b":7,"start":48.84,"dur":0.98,"clipFile":"m07_7_48.84_0.98.flac"}]},{"id":"ws_069","mod":7,"cefr":"A1","en":"I have hurt {s}.","es":"Me duele mucho {s}.","phon":"meh DWEH•leh MOO•choh {s}.","swaps":[{"es":"una muela","phon":"OO•nah MWEH•lah","en":"a tooth","existing":false,"b":"ex","start":20.498,"dur":1.619,"clipFile":"m07_ex_20.498_1.619.flac"},{"es":"el tobillo","phon":"el toh•BEE•yoh","en":"my ankle","existing":false,"b":7,"start":50.82,"dur":0.84,"clipFile":"m07_7_50.82_0.84.flac"},{"es":"la espalda","phon":"lah es•PAL•dah","en":"my back","existing":false,"b":7,"start":52.68,"dur":0.9,"clipFile":"m07_7_52.68_0.9.flac"},{"es":"la rodilla","phon":"lah rroh•DEE•yah","en":"my knee","existing":false,"b":7,"start":54.58,"dur":0.92,"clipFile":"m07_7_54.58_0.92.flac"}]},{"id":"ws_070","mod":8,"cefr":"A1","en":"Call {s}, it is an emergency!","es":"¡Llame a {s}, es una emergencia!","phon":"¡YAH•meh ah {s}, es OO•nah eh•mehr•HEN•thyah!","swaps":[{"es":"una ambulancia","phon":"OO•nah am•boo•LAN•thyah","en":"an ambulance","existing":false,"b":"ex","start":0.0,"dur":0.97,"clipFile":"m08_ex_0.0_0.97.flac"},{"es":"la policía","phon":"lah poh•lee•THEE•ah","en":"the police","existing":false,"b":7,"start":56.48,"dur":0.94,"clipFile":"m08_7_56.48_0.94.flac"},{"es":"los bomberos","phon":"lohs bom•BEH•rohs","en":"the fire service","existing":false,"b":7,"start":58.4,"dur":1.1,"clipFile":"m08_7_58.4_1.1.flac"},{"es":"seguridad","phon":"seh•goo•ree•DAD","en":"security","existing":false,"b":7,"start":60.48,"dur":0.8,"clipFile":"m08_7_60.48_0.8.flac"}]},{"id":"ws_071","mod":8,"cefr":"A2","en":"Where is the nearest {s}?","es":"¿Dónde está {s} más cercana?","phon":"¿DOHN•deh es•TAH {s} mahs thehr•KAH•nah?","swaps":[{"es":"la comisaría","phon":"lah koh•mee•sah•REE•ah","en":"the police station","existing":false,"b":"ex","start":0.97,"dur":2.85,"clipFile":"m08_ex_0.97_2.85.flac"},{"es":"la farmacia de guardia","phon":"lah far•MAH•thyah deh GWAR•dyah","en":"the duty pharmacy","existing":false,"b":8,"start":0.12,"dur":1.56,"clipFile":"m08_8_0.12_1.56.flac"},{"es":"la salida de emergencia","phon":"lah sah•LEE•dah deh eh•mehr•HEN•thyah","en":"the emergency exit","existing":false,"b":8,"start":2.64,"dur":1.5,"clipFile":"m08_8_2.64_1.5.flac"},{"es":"la embajada","phon":"lah em•bah•HAH•dah","en":"the embassy","existing":false,"b":8,"start":5.12,"dur":1.02,"clipFile":"m08_8_5.12_1.02.flac"}]},{"id":"ws_072","mod":8,"cefr":"A2","en":"I have lost {s}.","es":"He perdido {s}.","phon":"eh pehr•DEE•doh {s}.","swaps":[{"es":"mi pasaporte","phon":"mee pah•sah•POR•teh","en":"my passport","existing":false,"b":"ex","start":3.82,"dur":1.542,"clipFile":"m08_ex_3.82_1.542.flac"},{"es":"mi cartera","phon":"mee kar•TEH•rah","en":"my wallet","existing":false,"b":8,"start":7.12,"dur":0.9,"clipFile":"m08_8_7.12_0.9.flac"},{"es":"mi documentación","phon":"mee doh•koo•men•tah•THYON","en":"my ID papers","existing":false,"b":8,"start":9.0,"dur":1.28,"clipFile":"m08_8_9.0_1.28.flac"},{"es":"mi maleta","phon":"mee mah•LEH•tah","en":"my suitcase","existing":false,"b":8,"start":11.22,"dur":0.82,"clipFile":"m08_8_11.22_0.82.flac"}]},{"id":"ws_073","mod":8,"cefr":"A2","en":"I left my keys inside {s}.","es":"Me he dejado las llaves dentro de {s}.","phon":"meh eh deh•HAH•doh lahs YAH•ves DEN•troh deh {s}.","swaps":[{"es":"la habitación","phon":"lah ah•bee•tah•THYON","en":"the room","existing":false,"b":"ex","start":5.362,"dur":2.8,"clipFile":"m08_ex_5.362_2.8.flac"},{"es":"el coche","phon":"el KOH•cheh","en":"the car","existing":false,"b":8,"start":13.06,"dur":0.86,"clipFile":"m08_8_13.06_0.86.flac"},{"es":"el apartamento","phon":"el ah•par•tah•MEN•toh","en":"the apartment","existing":false,"b":8,"start":14.92,"dur":1.1,"clipFile":"m08_8_14.92_1.1.flac"},{"es":"la taquilla","phon":"lah tah•KEE•yah","en":"the locker","existing":false,"b":8,"start":17.04,"dur":0.9,"clipFile":"m08_8_17.04_0.9.flac"}]},{"id":"ws_074","mod":8,"cefr":"A1","en":"Where is the nearest {s}?","es":"¿Dónde hay {s} cerca?","phon":"¿DOHN•deh ah•ee {s} THEHR•kah?","swaps":[{"es":"un extintor","phon":"oon eks•teen•TOR","en":"a fire extinguisher","existing":false,"b":"ex","start":8.162,"dur":2.24,"clipFile":"m08_ex_8.162_2.24.flac"},{"es":"un desfibrilador","phon":"oon des•fee•bree•lah•DOR","en":"a defibrillator","existing":false,"b":8,"start":18.9,"dur":1.12,"clipFile":"m08_8_18.9_1.12.flac"},{"es":"una salida","phon":"OO•nah sah•LEE•dah","en":"an exit","existing":false,"b":8,"start":21.02,"dur":0.96,"clipFile":"m08_8_21.02_0.96.flac"},{"es":"un teléfono","phon":"oon teh•LEH•foh•noh","en":"a phone","existing":false,"b":8,"start":22.94,"dur":1.04,"clipFile":"m08_8_22.94_1.04.flac"}]},{"id":"ws_075","mod":8,"cefr":"A2","en":"Someone stole {s}.","es":"Me han robado {s}.","phon":"meh ahn rroh•BAH•doh {s}.","swaps":[{"es":"la cartera","phon":"lah kar•TEH•rah","en":"my wallet","existing":false,"b":"ex","start":10.402,"dur":0.68,"clipFile":"m08_ex_10.402_0.68.flac"},{"es":"el móvil","phon":"el MOH•veel","en":"my phone","existing":false,"b":8,"start":24.98,"dur":0.8,"clipFile":"m08_8_24.98_0.8.flac"},{"es":"el equipaje","phon":"el eh•kee•PAH•heh","en":"my luggage","existing":false,"b":8,"start":26.8,"dur":0.94,"clipFile":"m08_8_26.8_0.94.flac"},{"es":"el bolso","phon":"el BOHL•soh","en":"my bag","existing":false,"b":8,"start":28.72,"dur":0.82,"clipFile":"m08_8_28.72_0.82.flac"}]},{"id":"ws_076","mod":8,"cefr":"A2","en":"I am trapped in {s}.","es":"Estoy atrapado en {s}.","phon":"es•TOY ah•trah•PAH•doh en {s}.","swaps":[{"es":"el ascensor","phon":"el as•then•SOR","en":"the lift","existing":false,"b":"ex","start":11.082,"dur":2.73,"clipFile":"m08_ex_11.082_2.73.flac"},{"es":"el baño","phon":"el BAH•nyoh","en":"the bathroom","existing":false,"b":8,"start":30.56,"dur":0.74,"clipFile":"m08_8_30.56_0.74.flac"},{"es":"el garaje","phon":"el gah•RAH•heh","en":"the garage","existing":false,"b":8,"start":32.4,"dur":0.84,"clipFile":"m08_8_32.4_0.84.flac"},{"es":"el tráfico","phon":"el TRAH•fee•koh","en":"traffic","existing":false,"b":8,"start":34.2,"dur":0.92,"clipFile":"m08_8_34.2_0.92.flac"}]},{"id":"ws_077","mod":8,"cefr":"A2","en":"My {s} broke down.","es":"Se me ha averiado {s}.","phon":"seh meh ah ah•veh•RYAH•doh {s}.","swaps":[{"es":"el coche","phon":"el KOH•cheh","en":"car","existing":false,"b":"ex","start":13.812,"dur":1.778,"clipFile":"m08_ex_13.812_1.778.flac"},{"es":"el móvil","phon":"el MOH•veel","en":"phone","existing":false,"b":8,"start":36.1,"dur":0.74,"clipFile":"m08_8_36.1_0.74.flac"},{"es":"el aire acondicionado","phon":"el AH•ee•reh ah•kon•dee•thyoh•NAH•doh","en":"air conditioning","existing":false,"b":8,"start":37.9,"dur":1.48,"clipFile":"m08_8_37.9_1.48.flac"},{"es":"la calefacción","phon":"lah kah•leh•fak•THYON","en":"heating","existing":false,"b":8,"start":40.38,"dur":1.12,"clipFile":"m08_8_40.38_1.12.flac"}]},{"id":"ws_078","mod":8,"cefr":"A1","en":"Cancel {s} right away.","es":"Anule {s} ahora mismo.","phon":"ah•NOO•leh {s} ah•OH•rah MEES•moh.","swaps":[{"es":"sus tarjetas","phon":"soos tar•HEH•tas","en":"your cards","existing":false,"b":"ex","start":15.59,"dur":2.175,"clipFile":"m08_ex_15.59_2.175.flac"},{"es":"la reserva","phon":"lah rreh•SEHR•vah","en":"the booking","existing":false,"b":8,"start":42.44,"dur":0.88,"clipFile":"m08_8_42.44_0.88.flac"},{"es":"el pedido","phon":"el peh•DEE•doh","en":"the order","existing":false,"b":8,"start":44.32,"dur":0.84,"clipFile":"m08_8_44.32_0.84.flac"},{"es":"el billete","phon":"el bee•YEH•teh","en":"the ticket","existing":false,"b":8,"start":46.16,"dur":0.86,"clipFile":"m08_8_46.16_0.86.flac"}]},{"id":"ws_079","mod":8,"cefr":"A1","en":"Note down {s}.","es":"Apunte {s}.","phon":"ah•POON•teh {s}.","swaps":[{"es":"la matrícula","phon":"lah mah•TREE•koo•lah","en":"the number plate","existing":false,"b":"ex","start":17.765,"dur":1.463,"clipFile":"m08_ex_17.765_1.463.flac"},{"es":"este número","phon":"ES•teh NOO•meh•roh","en":"this number","existing":false,"b":8,"start":48.02,"dur":1.12,"clipFile":"m08_8_48.02_1.12.flac"},{"es":"la dirección","phon":"lah dee•rek•THYON","en":"the address","existing":false,"b":8,"start":50.1,"dur":0.96,"clipFile":"m08_8_50.1_0.96.flac"},{"es":"mi teléfono","phon":"mee teh•LEH•foh•noh","en":"my phone number","existing":false,"b":8,"start":52.06,"dur":1.02,"clipFile":"m08_8_52.06_1.02.flac"}]},{"id":"ws_080","mod":9,"cefr":"A1","en":"Where is there {s} nearby, please?","es":"¿Dónde hay {s} cerca, por favor?","phon":"¿DOHN•deh ah•ee {s} THEHR•kah, por fah•VOR?","swaps":[{"es":"una oficina de correos","phon":"OO•nah oh•fee•THEE•nah deh koh•RREH•ohs","en":"a post office","existing":false,"b":"ex","start":0.0,"dur":3.21,"clipFile":"m09_ex_0.0_3.21.flac"},{"es":"un banco","phon":"oon BAN•koh","en":"a bank","existing":false,"b":8,"start":54.06,"dur":0.9,"clipFile":"m09_8_54.06_0.9.flac"},{"es":"un cajero automático","phon":"oon kah•HEH•roh ow•toh•MAH•tee•koh","en":"a cash machine","existing":false,"b":8,"start":55.94,"dur":1.58,"clipFile":"m09_8_55.94_1.58.flac"},{"es":"una notaría","phon":"OO•nah noh•tah•REE•ah","en":"a notary's office","existing":false,"b":8,"start":58.48,"dur":0.98,"clipFile":"m09_8_58.48_0.98.flac"}]},{"id":"ws_081","mod":9,"cefr":"A2","en":"I would like to buy {s} for Spain.","es":"Quería {s} para España.","phon":"keh•REE•ah {s} PAH•rah es•PAH•nyah.","swaps":[{"es":"un talonario de sellos","phon":"oon tah•loh•NAH•ryoh deh SEH•yohs","en":"a book of stamps","existing":false,"b":"ex","start":3.21,"dur":2.38,"clipFile":"m09_ex_3.21_2.38.flac"},{"es":"una postal","phon":"OO•nah pohs•TAL","en":"a postcard","existing":false,"b":9,"start":0.1,"dur":0.96,"clipFile":"m09_9_0.1_0.96.flac"},{"es":"un sobre","phon":"oon SOH•breh","en":"an envelope","existing":false,"b":9,"start":2.0,"dur":0.86,"clipFile":"m09_9_2.0_0.86.flac"},{"es":"una tarjeta SIM","phon":"OO•nah tar•HEH•tah seem","en":"a SIM card","existing":false,"b":9,"start":3.86,"dur":1.32,"clipFile":"m09_9_3.86_1.32.flac"}]},{"id":"ws_082","mod":9,"cefr":"A2","en":"How much does it cost to send {s} to the UK?","es":"¿Cuánto cuesta enviar {s} al Reino Unido?","phon":"¿KWAN•toh KWES•tah en•VYAR {s} al RRAY•noh oo•NEE•doh?","swaps":[{"es":"una postal","phon":"OO•nah pohs•TAL","en":"a postcard","existing":false,"b":"ex","start":5.59,"dur":2.65,"clipFile":"m09_ex_5.59_2.65.flac"},{"es":"una carta certificada","phon":"OO•nah KAR•tah thehr•tee•fee•KAH•dah","en":"a registered letter","existing":false,"b":9,"start":6.08,"dur":1.48,"clipFile":"m09_9_6.08_1.48.flac"},{"es":"un paquete","phon":"oon pah•KEH•teh","en":"a parcel","existing":false,"b":9,"start":8.54,"dur":0.86,"clipFile":"m09_9_8.54_0.86.flac"},{"es":"un documento","phon":"oon doh•koo•MEN•toh","en":"a document","existing":false,"b":9,"start":10.36,"dur":1.08,"clipFile":"m09_9_10.36_1.08.flac"}]},{"id":"ws_083","mod":9,"cefr":"A2","en":"I am here to collect {s}.","es":"Vengo a recoger {s}.","phon":"VEN•goh ah rreh•koh•HER {s}.","swaps":[{"es":"un paquete certificado","phon":"oon pah•KEH•teh thehr•tee•fee•KAH•doh","en":"a registered parcel","existing":false,"b":"ex","start":8.24,"dur":3.03,"clipFile":"m09_ex_8.24_3.03.flac"},{"es":"una carta","phon":"OO•nah KAR•tah","en":"a letter","existing":false,"b":9,"start":12.44,"dur":0.94,"clipFile":"m09_9_12.44_0.94.flac"},{"es":"mi tarjeta","phon":"mee tar•HEH•tah","en":"my card","existing":false,"b":9,"start":14.34,"dur":0.92,"clipFile":"m09_9_14.34_0.92.flac"},{"es":"un envío","phon":"oon en•VEE•oh","en":"a delivery","existing":false,"b":9,"start":16.24,"dur":1.1,"clipFile":"m09_9_16.24_1.1.flac"}]},{"id":"ws_084","mod":9,"cefr":"A1","en":"Show me {s}, please.","es":"Enséñeme {s}, por favor.","phon":"en•SEH•nyeh•meh {s}, por fah•VOR.","swaps":[{"es":"su DNI","phon":"soo deh-eh-neh-EE","en":"your ID card","existing":false,"b":"ex","start":11.27,"dur":2.278,"clipFile":"m09_ex_11.27_2.278.flac"},{"es":"su pasaporte","phon":"soo pah•sah•POR•teh","en":"your passport","existing":false,"b":9,"start":18.38,"dur":0.98,"clipFile":"m09_9_18.38_0.98.flac"},{"es":"el aviso de llegada","phon":"el ah•VEE•soh deh yeh•GAH•dah","en":"the collection slip","existing":false,"b":9,"start":20.34,"dur":1.36,"clipFile":"m09_9_20.34_1.36.flac"},{"es":"el resguardo","phon":"el rres•GWAR•doh","en":"the receipt","existing":false,"b":9,"start":22.68,"dur":1.02,"clipFile":"m09_9_22.68_1.02.flac"}]},{"id":"ws_085","mod":9,"cefr":"A2","en":"I would like to change {s} into euros.","es":"Quería cambiar {s} a euros.","phon":"keh•REE•ah kam•BYAR {s} ah EH•oo•rohs.","swaps":[{"es":"moneda extranjera","phon":"moh•NEH•dah eks•tran•HEH•rah","en":"foreign currency","existing":false,"b":"ex","start":13.548,"dur":2.15,"clipFile":"m09_ex_13.548_2.15.flac"},{"es":"libras esterlinas","phon":"LEE•bras es•tehr•LEE•nas","en":"pounds sterling","existing":false,"b":9,"start":24.68,"dur":1.46,"clipFile":"m09_9_24.68_1.46.flac"},{"es":"dólares","phon":"DOH•lah•res","en":"dollars","existing":false,"b":9,"start":27.06,"dur":0.86,"clipFile":"m09_9_27.06_0.86.flac"},{"es":"francos suizos","phon":"FRAN•kohs SWEE•thohs","en":"Swiss francs","existing":false,"b":9,"start":28.96,"dur":1.22,"clipFile":"m09_9_28.96_1.22.flac"}]},{"id":"ws_086","mod":9,"cefr":"A2","en":"I need to send {s} to Madrid.","es":"Necesito enviar {s} a Madrid.","phon":"neh•theh•SEE•toh en•VYAR {s} ah mah•DREED.","swaps":[{"es":"esta carta certificada","phon":"ES•tah KAR•tah thehr•tee•fee•KAH•dah","en":"this registered letter","existing":false,"b":"ex","start":15.698,"dur":2.93,"clipFile":"m09_ex_15.698_2.93.flac"},{"es":"este paquete urgente","phon":"ES•teh pah•KEH•teh oor•HEN•teh","en":"this express parcel","existing":false,"b":9,"start":31.14,"dur":1.46,"clipFile":"m09_9_31.14_1.46.flac"},{"es":"estos papeles","phon":"ES•tohs pah•PEH•les","en":"these papers","existing":false,"b":9,"start":33.56,"dur":1.2,"clipFile":"m09_9_33.56_1.2.flac"},{"es":"una transferencia","phon":"OO•nah trans•feh•REN•thyah","en":"a bank transfer","existing":false,"b":9,"start":35.68,"dur":1.26,"clipFile":"m09_9_35.68_1.26.flac"}]},{"id":"ws_087","mod":9,"cefr":"A2","en":"Can I pay {s} at this branch?","es":"¿Puedo pagar {s} en esta sucursal?","phon":"¿PWEH•doh pah•GAR {s} en ES•tah soo•koor•SAL?","swaps":[{"es":"mis recibos","phon":"mees rreh•THEE•bohs","en":"my utility bills","existing":false,"b":"ex","start":18.628,"dur":2.32,"clipFile":"m09_ex_18.628_2.32.flac"},{"es":"una multa","phon":"OO•nah MOOL•tah","en":"a fine","existing":false,"b":9,"start":37.88,"dur":0.92,"clipFile":"m09_9_37.88_0.92.flac"},{"es":"un impuesto local","phon":"oon eem•PWES•toh loh•KAL","en":"a local tax","existing":false,"b":9,"start":39.76,"dur":1.24,"clipFile":"m09_9_39.76_1.24.flac"},{"es":"la fianza","phon":"lah FYAN•thah","en":"the deposit","existing":false,"b":9,"start":41.96,"dur":0.96,"clipFile":"m09_9_41.96_0.96.flac"}]},{"id":"ws_088","mod":9,"cefr":"A2","en":"I need to update {s} in the system.","es":"Necesito actualizar {s} en el sistema.","phon":"neh•theh•SEE•toh ak•twah•lee•THAR {s} en el sees•TEH•mah.","swaps":[{"es":"mi domicilio","phon":"mee doh•mee•THEE•lyoh","en":"my address","existing":false,"b":"ex","start":20.948,"dur":2.74,"clipFile":"m09_ex_20.948_2.74.flac"},{"es":"mi teléfono","phon":"mee teh•LEH•foh•noh","en":"my phone number","existing":false,"b":9,"start":43.88,"dur":1.0,"clipFile":"m09_9_43.88_1.0.flac"},{"es":"mi correo","phon":"mee koh•RREH•oh","en":"my email","existing":false,"b":9,"start":45.88,"dur":0.88,"clipFile":"m09_9_45.88_0.88.flac"},{"es":"mi pasaporte","phon":"mee pah•sah•POR•teh","en":"my passport","existing":false,"b":9,"start":47.72,"dur":1.04,"clipFile":"m09_9_47.72_1.04.flac"}]},{"id":"ws_089","mod":9,"cefr":"A1","en":"I need a certified copy of {s}.","es":"Necesito compulsar una copia de {s}.","phon":"neh•theh•SEE•toh kom•pool•SAR OO•nah KOH•pyah deh {s}.","swaps":[{"es":"mi pasaporte","phon":"mee pah•sah•POR•teh","en":"my passport","existing":false,"b":"ex","start":23.688,"dur":2.73,"clipFile":"m09_ex_23.688_2.73.flac"},{"es":"mi DNI","phon":"mee deh-eh-neh-EE","en":"my ID card","existing":false,"b":9,"start":49.74,"dur":1.08,"clipFile":"m09_9_49.74_1.08.flac"},{"es":"este contrato","phon":"ES•teh kon•TRAH•toh","en":"this contract","existing":false,"b":9,"start":51.82,"dur":1.06,"clipFile":"m09_9_51.82_1.06.flac"},{"es":"mi certificado","phon":"mee thehr•tee•fee•KAH•doh","en":"my certificate","existing":false,"b":9,"start":53.9,"dur":1.14,"clipFile":"m09_9_53.9_1.14.flac"}]},{"id":"ws_090","mod":10,"cefr":"A1","en":"Where is {s}?","es":"¿Dónde está {s}?","phon":"¿DOHN•deh es•TAH {s}?","swaps":[{"es":"el mostrador de facturación","phon":"el mohs•trah•DOR deh fak•too•rah•THYON","en":"the check-in desk","existing":false,"b":"ex","start":0.0,"dur":3.02,"clipFile":"m10_ex_0.0_3.02.flac"},{"es":"el control de seguridad","phon":"el kon•TROL deh seh•goo•ree•DAD","en":"security control","existing":false,"b":9,"start":56.0,"dur":1.44,"clipFile":"m10_9_56.0_1.44.flac"},{"es":"el punto de encuentro","phon":"el POON•toh deh en•KWEN•troh","en":"the meeting point","existing":false,"b":9,"start":58.4,"dur":1.44,"clipFile":"m10_9_58.4_1.44.flac"},{"es":"la sala VIP","phon":"lah SAH•lah veep","en":"the VIP lounge","existing":false,"b":9,"start":60.86,"dur":0.88,"clipFile":"m10_9_60.86_0.88.flac"}]},{"id":"ws_091","mod":10,"cefr":"A2","en":"I need to print {s}, please.","es":"Necesito imprimir {s}, por favor.","phon":"neh•theh•SEE•toh eem•pree•MEER {s}, por fah•VOR.","swaps":[{"es":"mi tarjeta de embarque","phon":"mee tar•HEH•tah deh em•BAR•keh","en":"my boarding pass","existing":false,"b":"ex","start":3.02,"dur":3.01,"clipFile":"m10_ex_3.02_3.01.flac"},{"es":"mi billete","phon":"mee bee•YEH•teh","en":"my ticket","existing":false,"b":10,"start":0.12,"dur":0.86,"clipFile":"m10_10_0.12_0.86.flac"},{"es":"mi reserva","phon":"mee rreh•SEHR•vah","en":"my booking","existing":false,"b":10,"start":1.94,"dur":0.92,"clipFile":"m10_10_1.94_0.92.flac"},{"es":"el formulario","phon":"el for•moo•LAH•ryoh","en":"the form","existing":false,"b":10,"start":3.86,"dur":1.02,"clipFile":"m10_10_3.86_1.02.flac"}]},{"id":"ws_092","mod":10,"cefr":"A2","en":"Can I take {s} on my mobile?","es":"¿Puedo llevar {s} en el móvil?","phon":"¿PWEH•doh yeh•VAR {s} en el MOH•veel?","swaps":[{"es":"la tarjeta de embarque","phon":"lah tar•HEH•tah deh em•BAR•keh","en":"the boarding pass","existing":false,"b":"ex","start":6.03,"dur":2.41,"clipFile":"m10_ex_6.03_2.41.flac"},{"es":"el billete de tren","phon":"el bee•YEH•teh deh tren","en":"the train ticket","existing":false,"b":10,"start":5.9,"dur":1.28,"clipFile":"m10_10_5.9_1.28.flac"},{"es":"la reserva del hotel","phon":"lah rreh•SEHR•vah del oh•TEL","en":"the hotel booking","existing":false,"b":10,"start":8.16,"dur":1.4,"clipFile":"m10_10_8.16_1.4.flac"},{"es":"el seguro","phon":"el seh•GOO•roh","en":"the insurance","existing":false,"b":10,"start":10.5,"dur":0.8,"clipFile":"m10_10_10.5_0.8.flac"}]},{"id":"ws_093","mod":10,"cefr":"A1","en":"Is my flight to {s} on time?","es":"¿Mi vuelo a {s} sale a su hora?","phon":"¿mee VWEH•loh ah {s} SAH•leh ah soo OH•rah?","swaps":[{"es":"Barcelona","phon":"bar•theh•LOH•nah","en":"Barcelona","existing":false,"b":"ex","start":8.44,"dur":3.04,"clipFile":"m10_ex_8.44_3.04.flac"},{"es":"Madrid","phon":"mah•DREED","en":"Madrid","existing":false,"b":10,"start":12.34,"dur":0.58,"clipFile":"m10_10_12.34_0.58.flac"},{"es":"Málaga","phon":"MAH•lah•gah","en":"Málaga","existing":false,"b":10,"start":14.14,"dur":0.72,"clipFile":"m10_10_14.14_0.72.flac"},{"es":"Londres","phon":"LON•dres","en":"London","existing":false,"b":10,"start":15.98,"dur":0.9,"clipFile":"m10_10_15.98_0.9.flac"}]},{"id":"ws_094","mod":10,"cefr":"A2","en":"How do I get to {s} from here?","es":"¿Cómo voy a {s} desde aquí?","phon":"¿KOH•moh voy ah {s} DES•deh ah•KEE?","swaps":[{"es":"la estación de tren","phon":"lah es•tah•THYON deh tren","en":"the train station","existing":false,"b":"ex","start":11.48,"dur":3.1,"clipFile":"m10_ex_11.48_3.1.flac"},{"es":"la parada de taxis","phon":"lah pah•RAH•dah deh TAK•sees","en":"the taxi rank","existing":false,"b":10,"start":17.8,"dur":1.4,"clipFile":"m10_10_17.8_1.4.flac"},{"es":"la Terminal Dos","phon":"lah tehr•mee•NAL dohs","en":"Terminal Two","existing":false,"b":10,"start":20.18,"dur":1.28,"clipFile":"m10_10_20.18_1.28.flac"},{"es":"el aparcamiento","phon":"el ah•par•kah•MYEN•toh","en":"the car park","existing":false,"b":10,"start":22.42,"dur":1.16,"clipFile":"m10_10_22.42_1.16.flac"}]},{"id":"ws_095","mod":10,"cefr":"A2","en":"How much is the fixed-rate taxi to {s}?","es":"¿Cuánto cuesta el taxi tarifa fija a {s}?","phon":"¿KWAN•toh KWES•tah el TAK•see tah•REE•fah FEE•hah ah {s}?","swaps":[{"es":"el centro","phon":"el THEN•troh","en":"the city centre","existing":false,"b":"ex","start":14.58,"dur":3.41,"clipFile":"m10_ex_14.58_3.41.flac"},{"es":"la estación","phon":"lah es•tah•THYON","en":"the station","existing":false,"b":10,"start":24.58,"dur":0.98,"clipFile":"m10_10_24.58_0.98.flac"},{"es":"el puerto","phon":"el PWER•toh","en":"the port","existing":false,"b":10,"start":26.52,"dur":0.82,"clipFile":"m10_10_26.52_0.82.flac"},{"es":"el hotel","phon":"el oh•TEL","en":"the hotel","existing":false,"b":10,"start":28.36,"dur":0.74,"clipFile":"m10_10_28.36_0.74.flac"}]},{"id":"ws_096","mod":10,"cefr":"A1","en":"Do I need to take {s} out of my bag?","es":"¿Tengo que sacar {s} de la mochila?","phon":"¿TEN•goh keh sah•KAR {s} deh lah moh•CHEE•lah?","swaps":[{"es":"el portátil","phon":"el por•TAH•teel","en":"the laptop","existing":false,"b":"ex","start":17.99,"dur":2.25,"clipFile":"m10_ex_17.99_2.25.flac"},{"es":"los líquidos","phon":"lohs LEE•kee•dohs","en":"the liquids","existing":false,"b":10,"start":30.14,"dur":1.12,"clipFile":"m10_10_30.14_1.12.flac"},{"es":"la cámara","phon":"lah KAH•mah•rah","en":"the camera","existing":false,"b":10,"start":32.22,"dur":0.82,"clipFile":"m10_10_32.22_0.82.flac"},{"es":"el cargador","phon":"el kar•gah•DOR","en":"the charger","existing":false,"b":10,"start":34.02,"dur":0.84,"clipFile":"m10_10_34.02_0.84.flac"}]},{"id":"ws_097","mod":10,"cefr":"A2","en":"Where do I collect {s} after landing?","es":"¿Dónde recojo {s} al aterrizar?","phon":"¿DOHN•deh rreh•KOH•hoh {s} al ah•teh•rree•THAR?","swaps":[{"es":"mi equipaje facturado","phon":"mee eh•kee•PAH•heh fak•too•RAH•doh","en":"my checked luggage","existing":false,"b":"ex","start":20.24,"dur":1.98,"clipFile":"m10_ex_20.24_1.98.flac"},{"es":"mi maleta","phon":"mee mah•LEH•tah","en":"my suitcase","existing":false,"b":10,"start":35.9,"dur":0.9,"clipFile":"m10_10_35.9_0.9.flac"},{"es":"el coche de alquiler","phon":"el KOH•cheh deh al•kee•LEHR","en":"the hire car","existing":false,"b":10,"start":37.82,"dur":1.24,"clipFile":"m10_10_37.82_1.24.flac"},{"es":"el carrito","phon":"el kah•RREE•toh","en":"a trolley","existing":false,"b":10,"start":40.12,"dur":0.88,"clipFile":"m10_10_40.12_0.88.flac"}]},{"id":"ws_098","mod":10,"cefr":"A2","en":"Could I change my seat to {s}?","es":"¿Puedo cambiar mi asiento por uno de {s}?","phon":"¿PWEH•doh kam•BYAR mee ah•SYEN•toh por OO•noh deh {s}?","swaps":[{"es":"pasillo","phon":"pah•SEE•yoh","en":"aisle","existing":false,"b":"ex","start":22.22,"dur":3.21,"clipFile":"m10_ex_22.22_3.21.flac"},{"es":"ventanilla","phon":"ven•tah•NEE•yah","en":"window","existing":false,"b":10,"start":41.94,"dur":0.88,"clipFile":"m10_10_41.94_0.88.flac"},{"es":"delante","phon":"deh•LAN•teh","en":"front","existing":false,"b":10,"start":43.82,"dur":0.76,"clipFile":"m10_10_43.82_0.76.flac"},{"es":"salida de emergencia","phon":"sah•LEE•dah deh eh•mehr•HEN•thyah","en":"emergency exit","existing":false,"b":10,"start":45.64,"dur":1.46,"clipFile":"m10_10_45.64_1.46.flac"}]},{"id":"ws_099","mod":10,"cefr":"A2","en":"Where can I hire {s} with full insurance?","es":"¿Dónde puedo alquilar {s} a todo riesgo?","phon":"¿DOHN•deh PWEH•doh al•kee•LAR {s} ah TOH•doh RYES•goh?","swaps":[{"es":"un coche","phon":"oon KOH•cheh","en":"a car","existing":false,"b":"ex","start":25.43,"dur":2.31,"clipFile":"m10_ex_25.43_2.31.flac"},{"es":"una furgoneta","phon":"OO•nah foor•goh•NEH•tah","en":"a van","existing":false,"b":10,"start":48.04,"dur":1.14,"clipFile":"m10_10_48.04_1.14.flac"},{"es":"una moto","phon":"OO•nah MOH•toh","en":"a scooter","existing":false,"b":10,"start":50.16,"dur":0.8,"clipFile":"m10_10_50.16_0.8.flac"},{"es":"una bicicleta","phon":"OO•nah bee•thee•KLEH•tah","en":"a bicycle","existing":false,"b":10,"start":51.96,"dur":1.06,"clipFile":"m10_10_51.96_1.06.flac"}]},{"id":"ws_100","mod":10,"cefr":"A1","en":"Can I bring {s} in the cabin with me?","es":"¿Puedo llevar {s} en cabina conmigo?","phon":"¿PWEH•doh yeh•VAR {s} en kah•BEE•nah kon•MEE•goh?","swaps":[{"es":"a mi mascota","phon":"ah mee mas•KOH•tah","en":"my pet","existing":false,"b":"ex","start":27.74,"dur":2.5,"clipFile":"m10_ex_27.74_2.5.flac"},{"es":"mi bolso personal","phon":"mee BOHL•soh pehr•soh•NAL","en":"my personal bag","existing":false,"b":10,"start":54.02,"dur":1.22,"clipFile":"m10_10_54.02_1.22.flac"},{"es":"una maleta de cabina","phon":"OO•nah mah•LEH•tah deh kah•BEE•nah","en":"a cabin bag","existing":false,"b":10,"start":56.22,"dur":1.48,"clipFile":"m10_10_56.22_1.48.flac"},{"es":"mi instrumento","phon":"mee eens•troo•MEN•toh","en":"my instrument","existing":false,"b":10,"start":58.66,"dur":1.2,"clipFile":"m10_10_58.66_1.2.flac"}]}];
+const WS_MOD_NAMES = {"1":"Module 01 — Greetings","2":"Module 02 — Directions","3":"Module 03 — Hotels","4":"Module 04 — Dining","5":"Module 05 — Beach & Leisure","6":"Module 06 — Shopping","7":"Module 07 — Pharmacy","8":"Module 08 — Emergencies","9":"Module 09 — Errands","10":"Module 10 — Airport"};
+let wsStemIdx = 0;
+let wsSwapIdx = 0;
+let wsSpeed = 1.00;
+let wsAudio = null;
+
+function wsPlayClip(clipFile) {
+  if (wsAudio) { try { wsAudio.pause(); wsAudio.currentTime = 0; } catch (e) {} }
+  if (!clipFile) return;
+  const p = new Audio('./audio/ws/' + clipFile);
+  wsAudio = p;
+  p.preservesPitch = true;
+  p.defaultPlaybackRate = wsSpeed;
+  p.playbackRate = wsSpeed;
+  p.play().catch(() => {});
+}
+
+function wsRenderTemplate(tpl, val, wrapSpan) {
+  const parts = tpl.split('{s}');
+  if (!wrapSpan) return parts[0] + val + (parts[1] || '');
+  const frag = document.createDocumentFragment();
+  frag.appendChild(document.createTextNode(parts[0]));
+  const span = document.createElement('span');
+  span.className = 'swap-hl';
+  span.textContent = val;
+  frag.appendChild(span);
+  if (parts[1]) frag.appendChild(document.createTextNode(parts[1]));
+  return frag;
+}
+
+function wsRenderCard(autoPlay) {
+  const s = WS_STEMS[wsStemIdx];
+  const w = s.swaps[wsSwapIdx];
+  document.getElementById('wsCounter').textContent = (wsStemIdx + 1) + ' / ' + WS_STEMS.length;
+  document.getElementById('wsModSelect').value = String(s.mod);
+  document.getElementById('wsMeaningLine').textContent = wsRenderTemplate(s.en, w.en, false);
+  const esEl = document.getElementById('wsPhraseEs');
+  esEl.textContent = '';
+  esEl.appendChild(wsRenderTemplate(s.es, w.es, true));
+  const phEl = document.getElementById('wsPhoneticLine');
+  phEl.textContent = '';
+  phEl.appendChild(wsRenderTemplate(s.phon, w.phon, true));
+  const grid = document.getElementById('wsSwapGrid');
+  grid.innerHTML = '';
+  s.swaps.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'swap-btn' + (i === wsSwapIdx ? ' active' : '');
+    btn.textContent = opt.es;
+    btn.onclick = () => {
+      wsSwapIdx = i;
+      wsRenderCard(true);
+    };
+    grid.appendChild(btn);
+  });
+  document.getElementById('wsPrevBtn').disabled = (wsStemIdx === 0);
+  document.getElementById('wsNextBtn').disabled = (wsStemIdx === WS_STEMS.length - 1);
+  if (autoPlay && w && w.clipFile) wsPlayClip(w.clipFile);
+}
+
+async function openWordSwapping() {
+  const prog = await Progression.getState();
+  if (!prog.wordSwappingUnlocked && !isPreviewMode()) {
+    const mt = document.getElementById('modalTitle');
+    const mb = document.getElementById('modalBody');
+    const ov = document.getElementById('modalOverlay');
+    if (mt && mb && ov) {
+      mt.textContent = 'Word Swapping (Locked)';
+      mb.innerHTML = '<p>Pass the Final Milestone Check at the end of Module 10 (15/20) to unlock Word Swapping, or turn on <strong>Preview Mode</strong> in the Menu to inspect it now.</p>';
+      ov.classList.remove('hidden');
+    }
+    return;
+  }
+  const mainVp = document.querySelector('.viewport-container');
+  const wsVp = document.getElementById('wsContainer');
+  if (mainVp) mainVp.classList.add('hidden');
+  if (wsVp) wsVp.classList.remove('hidden');
+  wsRenderCard(false);
+}
+
+function closeWordSwapping() {
+  if (wsAudio) { try { wsAudio.pause(); } catch (e) {} }
+  const mainVp = document.querySelector('.viewport-container');
+  const wsVp = document.getElementById('wsContainer');
+  if (wsVp) wsVp.classList.add('hidden');
+  if (mainVp) mainVp.classList.remove('hidden');
+}
+
+(function initWsEvents() {
+  const sel = document.getElementById('wsModSelect');
+  if (sel) {
+    Object.keys(WS_MOD_NAMES).forEach((m) => {
+      const opt = document.createElement('option');
+      opt.value = m;
+      opt.textContent = WS_MOD_NAMES[m];
+      sel.appendChild(opt);
+    });
+    sel.onchange = () => {
+      const m = Number(sel.value);
+      const idx = WS_STEMS.findIndex((x) => x.mod === m);
+      if (idx >= 0) { wsStemIdx = idx; wsSwapIdx = 0; wsRenderCard(false); }
+    };
+  }
+  const backBtn = document.getElementById('wsBackAlphaBtn');
+  if (backBtn) backBtn.onclick = closeWordSwapping;
+  const playBtn = document.getElementById('wsPlayBtn');
+  if (playBtn) playBtn.onclick = () => {
+    const w = WS_STEMS[wsStemIdx].swaps[wsSwapIdx];
+    if (w && w.clipFile) wsPlayClip(w.clipFile);
+  };
+  const sl = document.getElementById('wsSpeedSlider');
+  if (sl) sl.oninput = (e) => {
+    wsSpeed = Math.min(1.50, Math.max(0.50, Number(e.target.value) || 1.0));
+    if (playBtn) playBtn.textContent = '▶ Listen (' + wsSpeed.toFixed(2) + 'x)';
+  };
+  const prevBtn = document.getElementById('wsPrevBtn');
+  if (prevBtn) prevBtn.onclick = () => { if (wsStemIdx > 0) { wsStemIdx--; wsSwapIdx = 0; wsRenderCard(false); } };
+  const nextBtn = document.getElementById('wsNextBtn');
+  if (nextBtn) nextBtn.onclick = () => { if (wsStemIdx < WS_STEMS.length - 1) { wsStemIdx++; wsSwapIdx = 0; wsRenderCard(false); } };
+})();
+</script>
 
 </body>
 </html>
