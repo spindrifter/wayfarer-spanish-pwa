@@ -2403,53 +2403,111 @@ class AudioControllerEngine {
   constructor() {
     this.audioCtx = null;
     this.loadedModule = 1;
-    this.htmlAudio = null;
+    this.htmlAudio = new Audio();
+    this.htmlAudio.preload = 'auto';
+    this.htmlAudio.setAttribute('playsinline', '');
     this._playToken = 0;
+    this._activeEndPos = 0;
+    this._unlocked = false;
+    this._preferModFallback = false;
     this.stopTimer = null;
     this.isLoaded = true;
+    this.htmlAudio.addEventListener('timeupdate', () => {
+      if (this._activeEndPos > 0 && this.htmlAudio.currentTime >= this._activeEndPos) {
+        this.stopAll();
+      }
+    });
   }
-  init() {}
+  init() {
+    if (this._unlocked) return;
+    const p = this.htmlAudio;
+    const pad = String(Number(this.loadedModule) || 1).padStart(2, '0');
+    if (!p.getAttribute('data-mod')) {
+      p.setAttribute('data-mod', pad);
+      p.src = `./mod_${pad}.flac`;
+    }
+    try {
+      p.muted = true;
+      const pr = p.play();
+      if (pr && typeof pr.then === 'function') {
+        pr.then(() => {
+          this._unlocked = true;
+          if (this._playToken === 0) {
+            try { p.pause(); } catch (e) {}
+            p.muted = false;
+          }
+        }).catch(() => {
+          p.muted = false;
+        });
+      } else {
+        this._unlocked = true;
+        p.muted = false;
+      }
+    } catch (e) {
+      p.muted = false;
+    }
+  }
   async ensureReady() {}
   async loadModule(modNum = 1) {
     this.loadedModule = Number(modNum) || 1;
     this.isLoaded = true;
+    const pad = String(this.loadedModule).padStart(2, '0');
+    if (this._preferModFallback && this.htmlAudio.getAttribute('data-mod') !== pad) {
+      this.htmlAudio.setAttribute('data-mod', pad);
+      this.htmlAudio.src = `./mod_${pad}.flac`;
+    }
     return true;
   }
   stopAll() {
     this._playToken++;
+    this._activeEndPos = 0;
     if (this.stopTimer) { clearTimeout(this.stopTimer); this.stopTimer = null; }
-    if (this.htmlAudio) {
-      try { this.htmlAudio.pause(); this.htmlAudio.currentTime = 0; } catch (e) {}
-    }
+    try { this.htmlAudio.pause(); } catch (e) {}
   }
-  _playUrl(url, myToken, startOffset, clipDur, clamped, isFallback, onClipError) {
+  _playSharedUrl(url, modPad, myToken, startOffset, clipDur, clamped, isFallback, onAudioStart, onClipError) {
     if (myToken !== this._playToken) return;
+    const p = this.htmlAudio;
     if (window.__wayfarerDiag) {
       window.__wayfarerDiag.lastAudioUrl = url;
       window.__wayfarerDiag.lastAudioStatus = 'loading';
     }
-    const p = new Audio(url);
-    this.htmlAudio = p;
+    const targetKey = isFallback ? ('mod_' + modPad) : url;
+    const needNewSrc = p.getAttribute('data-src-key') !== targetKey;
+    if (needNewSrc) {
+      p.setAttribute('data-src-key', targetKey);
+      if (isFallback) p.setAttribute('data-mod', modPad);
+      p.src = url;
+    }
+    p.muted = false;
     p.preservesPitch = true;
     p.mozPreservesPitch = true;
     p.webkitPreservesPitch = true;
     p.defaultPlaybackRate = clamped;
     p.playbackRate = clamped;
+
     let started = false;
     const startPlayback = () => {
       if (myToken !== this._playToken || started) return;
       started = true;
       p.playbackRate = clamped;
+      if (isFallback && startOffset > 0 && Math.abs(p.currentTime - startOffset) > 0.15) {
+        try { p.currentTime = startOffset; } catch (e) {}
+      } else if (isFallback && startOffset === 0 && p.currentTime > 0.05) {
+        try { p.currentTime = 0; } catch (e) {}
+      }
+      this._activeEndPos = isFallback ? (startOffset + clipDur) : 0;
       p.play().then(() => {
+        if (myToken !== this._playToken) { try { p.pause(); } catch (e) {} return; }
+        this._unlocked = true;
+        if (isFallback && startOffset > 0 && Math.abs(p.currentTime - startOffset) > 0.6) {
+          try { p.currentTime = startOffset; } catch (e) {}
+        }
         if (window.__wayfarerDiag) window.__wayfarerDiag.lastAudioStatus = 'playing';
+        if (onAudioStart) onAudioStart();
         if (isFallback && clipDur > 0) {
-          const endPos = startOffset + clipDur;
           this.stopTimer = setTimeout(() => {
             if (myToken === this._playToken) this.stopAll();
           }, Math.max(250, (clipDur / clamped) * 1000 + 220));
-          p.addEventListener('timeupdate', () => {
-            if (myToken === this._playToken && p.currentTime >= endPos) this.stopAll();
-          });
         }
       }).catch((err) => {
         if (window.__wayfarerDiag) {
@@ -2458,26 +2516,28 @@ class AudioControllerEngine {
         }
       });
     };
-    const onMeta = () => {
+
+    const onErr = () => {
       if (myToken !== this._playToken) return;
-      if (isFallback && startOffset > 0) {
-        p.addEventListener('seeked', startPlayback, { once: true });
-        try { p.currentTime = startOffset; } catch (e) { startPlayback(); }
-      } else {
-        startPlayback();
-      }
-    };
-    p.addEventListener('error', () => {
-      if (myToken !== this._playToken) return;
+      p.removeEventListener('loadedmetadata', startPlayback);
       if (onClipError) onClipError();
-    }, { once: true });
-    p.addEventListener('play', () => {
-      if (myToken === this._playToken) p.playbackRate = clamped;
-    });
-    if (p.readyState >= 1) onMeta();
-    else p.addEventListener('loadedmetadata', onMeta, { once: true });
+    };
+    p.addEventListener('error', onErr, { once: true });
+
+    if (!needNewSrc && p.readyState >= 1) {
+      p.removeEventListener('error', onErr);
+      startPlayback();
+    } else if (p.readyState >= 1) {
+      p.removeEventListener('error', onErr);
+      startPlayback();
+    } else {
+      p.addEventListener('loadedmetadata', () => {
+        p.removeEventListener('error', onErr);
+        startPlayback();
+      }, { once: true });
+    }
   }
-  async playSnippet(startTime = 0, duration = 3.0, playbackRate = 1.0) {
+  async playSnippet(startTime = 0, duration = 3.0, playbackRate = 1.0, onAudioStart = null) {
     this.stopAll();
     const myToken = this._playToken;
     const mod = Number(this.loadedModule) || 1;
@@ -2488,7 +2548,7 @@ class AudioControllerEngine {
     const clipUrl = `./audio/alpha/m${pad}_${startTime}_${duration}.flac`;
     const modUrl = `./mod_${pad}.flac`;
     const playFallback = () => {
-      this._playUrl(modUrl, myToken, startOffset, clipDur, clamped, true, () => {
+      this._playSharedUrl(modUrl, pad, myToken, startOffset, clipDur, clamped, true, onAudioStart, () => {
         if (window.__wayfarerDiag) {
           window.__wayfarerDiag.lastAudioStatus = 'error';
           window.__wayfarerDiag.lastError = 'Audio failed to load: ' + modUrl;
@@ -2499,7 +2559,7 @@ class AudioControllerEngine {
     if (this._preferModFallback) {
       playFallback();
     } else {
-      this._playUrl(clipUrl, myToken, 0, clipDur, clamped, false, () => {
+      this._playSharedUrl(clipUrl, pad, myToken, 0, clipDur, clamped, false, onAudioStart, () => {
         this._preferModFallback = true;
         playFallback();
       });
@@ -2960,9 +3020,11 @@ async function playTextOrSlice(text, start, duration, modNum = activeModule) {
       await AudioEngine.loadModule(targetMod);
     }
     if (AudioEngine.isLoaded && AudioEngine.loadedModule === targetMod) {
-      AudioEngine.playSnippet(start, duration, currentSpeed);
       const curCard = activeCards[currentIndex];
-      if (curCard && text === curCard.spanish) startPhoneticSweep(duration, currentSpeed);
+      const onStart = (curCard && text === curCard.spanish)
+        ? () => startPhoneticSweep(duration, currentSpeed)
+        : null;
+      AudioEngine.playSnippet(start, duration, currentSpeed, onStart);
       Storage.logUsageEvent('audio_play', { module: targetMod, speed: currentSpeed });
       return;
     }
@@ -3297,6 +3359,7 @@ function initEvents() {
           renderReplyPhonetics(phonEl, b.phonetic || '');
           item.addEventListener('click', (ev) => {
             ev.stopPropagation();
+            AudioEngine.init();
             playTextOrSlice(b.text, b.audioStart, b.audioDuration, card.module);
             startReplyPhoneticSweep(phonEl, b.audioDuration, currentSpeed);
           });
@@ -3328,6 +3391,7 @@ function initEvents() {
   }
 
   prevBtn.addEventListener('click', () => {
+    AudioEngine.init();
     if (currentIndex > 0) {
       currentIndex--;
       renderCard(currentIndex);
@@ -3337,6 +3401,7 @@ function initEvents() {
   });
 
   nextBtn.addEventListener('click', () => {
+    AudioEngine.init();
     if (currentIndex < activeCards.length - 1) {
       currentIndex++;
       renderCard(currentIndex);
