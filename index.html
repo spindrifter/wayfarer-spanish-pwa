@@ -2404,53 +2404,72 @@ class AudioControllerEngine {
     this.audioCtx = null;
     this.loadedModule = 1;
     this.htmlAudio = null;
+    this._modAudios = {};
     this._playToken = 0;
+    this._activeEndPos = 0;
     this.stopTimer = null;
     this.isLoaded = true;
+    this._preferModFallback = false;
   }
   init() {}
   async ensureReady() {}
   async loadModule(modNum = 1) {
     this.loadedModule = Number(modNum) || 1;
     this.isLoaded = true;
+    if (this._preferModFallback) {
+      this._getOrCreateModAudio(String(this.loadedModule).padStart(2, '0'));
+    }
     return true;
   }
   stopAll() {
     this._playToken++;
+    this._activeEndPos = 0;
     if (this.stopTimer) { clearTimeout(this.stopTimer); this.stopTimer = null; }
     if (this.htmlAudio) {
-      try { this.htmlAudio.pause(); this.htmlAudio.currentTime = 0; } catch (e) {}
+      try { this.htmlAudio.pause(); } catch (e) {}
     }
   }
-  _playUrl(url, myToken, startOffset, clipDur, clamped, isFallback, onClipError) {
+  _getOrCreateModAudio(pad) {
+    if (this._modAudios[pad]) return this._modAudios[pad];
+    const p = new Audio(`./mod_${pad}.flac`);
+    p.preload = 'auto';
+    p.addEventListener('timeupdate', () => {
+      if (p === this.htmlAudio && this._activeEndPos > 0 && p.currentTime >= this._activeEndPos) {
+        this.stopAll();
+      }
+    });
+    this._modAudios[pad] = p;
+    return p;
+  }
+  _playModFile(pad, myToken, startOffset, clipDur, clamped) {
     if (myToken !== this._playToken) return;
+    const modUrl = `./mod_${pad}.flac`;
+    const p = this._getOrCreateModAudio(pad);
+    this.htmlAudio = p;
     if (window.__wayfarerDiag) {
-      window.__wayfarerDiag.lastAudioUrl = url;
+      window.__wayfarerDiag.lastAudioUrl = modUrl;
       window.__wayfarerDiag.lastAudioStatus = 'loading';
     }
-    const p = new Audio(url);
-    this.htmlAudio = p;
     p.preservesPitch = true;
     p.mozPreservesPitch = true;
     p.webkitPreservesPitch = true;
     p.defaultPlaybackRate = clamped;
     p.playbackRate = clamped;
     let started = false;
-    const startPlayback = () => {
+    const beginPlay = () => {
       if (myToken !== this._playToken || started) return;
       started = true;
       p.playbackRate = clamped;
+      this._activeEndPos = startOffset + clipDur;
       p.play().then(() => {
-        if (window.__wayfarerDiag) window.__wayfarerDiag.lastAudioStatus = 'playing';
-        if (isFallback && clipDur > 0) {
-          const endPos = startOffset + clipDur;
-          this.stopTimer = setTimeout(() => {
-            if (myToken === this._playToken) this.stopAll();
-          }, Math.max(250, (clipDur / clamped) * 1000 + 220));
-          p.addEventListener('timeupdate', () => {
-            if (myToken === this._playToken && p.currentTime >= endPos) this.stopAll();
-          });
+        if (myToken !== this._playToken) { try { p.pause(); } catch (e) {} return; }
+        if (startOffset > 0 && Math.abs(p.currentTime - startOffset) > 0.6) {
+          try { p.currentTime = startOffset; } catch (e) {}
         }
+        if (window.__wayfarerDiag) window.__wayfarerDiag.lastAudioStatus = 'playing';
+        this.stopTimer = setTimeout(() => {
+          if (myToken === this._playToken) this.stopAll();
+        }, Math.max(250, (clipDur / clamped) * 1000 + 250));
       }).catch((err) => {
         if (window.__wayfarerDiag) {
           window.__wayfarerDiag.lastAudioStatus = 'blocked';
@@ -2458,24 +2477,41 @@ class AudioControllerEngine {
         }
       });
     };
-    const onMeta = () => {
+    const seekAndPlay = () => {
       if (myToken !== this._playToken) return;
-      if (isFallback && startOffset > 0) {
-        p.addEventListener('seeked', startPlayback, { once: true });
-        try { p.currentTime = startOffset; } catch (e) { startPlayback(); }
+      if (startOffset > 0) {
+        if (Math.abs(p.currentTime - startOffset) < 0.08) {
+          beginPlay();
+        } else {
+          let fallbackTimer = setTimeout(beginPlay, 350);
+          p.addEventListener('seeked', () => {
+            clearTimeout(fallbackTimer);
+            beginPlay();
+          }, { once: true });
+          try { p.currentTime = startOffset; } catch (e) { clearTimeout(fallbackTimer); beginPlay(); }
+        }
       } else {
-        startPlayback();
+        if (p.currentTime > 0.05) {
+          try { p.currentTime = 0; } catch (e) {}
+        }
+        beginPlay();
       }
     };
-    p.addEventListener('error', () => {
+    const onErr = () => {
       if (myToken !== this._playToken) return;
-      if (onClipError) onClipError();
-    }, { once: true });
-    p.addEventListener('play', () => {
-      if (myToken === this._playToken) p.playbackRate = clamped;
-    });
-    if (p.readyState >= 1) onMeta();
-    else p.addEventListener('loadedmetadata', onMeta, { once: true });
+      if (window.__wayfarerDiag) {
+        window.__wayfarerDiag.lastAudioStatus = 'error';
+        window.__wayfarerDiag.lastError = 'Audio failed to load: ' + modUrl;
+      }
+      showWayfarerErrorNotice('Could not load audio (' + modUrl + '). Check offline cache or copy a diagnostic report for support.');
+    };
+    p.addEventListener('error', onErr, { once: true });
+    if (p.readyState >= 3) {
+      seekAndPlay();
+    } else {
+      p.addEventListener('canplay', seekAndPlay, { once: true });
+      try { p.load(); } catch (e) {}
+    }
   }
   async playSnippet(startTime = 0, duration = 3.0, playbackRate = 1.0) {
     this.stopAll();
@@ -2485,25 +2521,41 @@ class AudioControllerEngine {
     const startOffset = Math.max(0, Number(startTime) || 0);
     const clipDur = Math.max(0.2, Number(duration) || 3.0);
     const clamped = Math.min(1.5, Math.max(0.5, Number(playbackRate) || 1.0));
+    if (this._preferModFallback) {
+      this._playModFile(pad, myToken, startOffset, clipDur, clamped);
+      return;
+    }
     const clipUrl = `./audio/alpha/m${pad}_${startTime}_${duration}.flac`;
-    const modUrl = `./mod_${pad}.flac`;
-    const playFallback = () => {
-      this._playUrl(modUrl, myToken, startOffset, clipDur, clamped, true, () => {
+    if (window.__wayfarerDiag) {
+      window.__wayfarerDiag.lastAudioUrl = clipUrl;
+      window.__wayfarerDiag.lastAudioStatus = 'loading';
+    }
+    const p = new Audio(clipUrl);
+    this.htmlAudio = p;
+    p.preservesPitch = true;
+    p.mozPreservesPitch = true;
+    p.webkitPreservesPitch = true;
+    p.defaultPlaybackRate = clamped;
+    p.playbackRate = clamped;
+    const startClip = () => {
+      if (myToken !== this._playToken) return;
+      p.playbackRate = clamped;
+      p.play().then(() => {
+        if (window.__wayfarerDiag) window.__wayfarerDiag.lastAudioStatus = 'playing';
+      }).catch((err) => {
         if (window.__wayfarerDiag) {
-          window.__wayfarerDiag.lastAudioStatus = 'error';
-          window.__wayfarerDiag.lastError = 'Audio failed to load: ' + modUrl;
+          window.__wayfarerDiag.lastAudioStatus = 'blocked';
+          window.__wayfarerDiag.lastError = 'Audio play blocked: ' + (err && err.message ? err.message : String(err));
         }
-        if (myToken === this._playToken) showWayfarerErrorNotice('Could not load audio (' + modUrl + '). Check offline cache or copy a diagnostic report for support.');
       });
     };
-    if (this._preferModFallback) {
-      playFallback();
-    } else {
-      this._playUrl(clipUrl, myToken, 0, clipDur, clamped, false, () => {
-        this._preferModFallback = true;
-        playFallback();
-      });
-    }
+    p.addEventListener('error', () => {
+      if (myToken !== this._playToken) return;
+      this._preferModFallback = true;
+      this._playModFile(pad, myToken, startOffset, clipDur, clamped);
+    }, { once: true });
+    if (p.readyState >= 1) startClip();
+    else p.addEventListener('loadedmetadata', startClip, { once: true });
   }
 }
 const AudioEngine = new AudioControllerEngine();
