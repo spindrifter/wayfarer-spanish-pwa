@@ -2410,13 +2410,47 @@ class AudioControllerEngine {
     this._activeEndPos = 0;
     this._unlocked = false;
     this._preferModFallback = false;
+    this._pendingToken = 0;
+    this._pendingStartOffset = 0;
+    this._pendingClipDur = 0;
+    this._pendingRate = 1.0;
+    this._pendingIsFallback = false;
+    this._pendingStartCb = null;
+    this._startedSweep = false;
     this.stopTimer = null;
     this.isLoaded = true;
+    const checkStart = () => {
+      if (!this._startedSweep && this._pendingToken === this._playToken && this._pendingToken > 0) {
+        const threshold = this._pendingIsFallback ? Math.max(0, this._pendingStartOffset - 0.25) : 0;
+        if (this.htmlAudio.currentTime >= threshold && !this.htmlAudio.paused) {
+          this._triggerPendingStart();
+        }
+      }
+    };
     this.htmlAudio.addEventListener('timeupdate', () => {
-      if (this._activeEndPos > 0 && this.htmlAudio.currentTime >= this._activeEndPos) {
+      checkStart();
+      if (this._activeEndPos > 0 && this._startedSweep && this.htmlAudio.currentTime >= this._activeEndPos) {
         this.stopAll();
       }
     });
+    this.htmlAudio.addEventListener('seeked', checkStart);
+    this.htmlAudio.addEventListener('playing', checkStart);
+  }
+  _triggerPendingStart() {
+    if (this._startedSweep || this._pendingToken !== this._playToken) return;
+    this._startedSweep = true;
+    const cb = this._pendingStartCb;
+    this._pendingStartCb = null;
+    const myToken = this._pendingToken;
+    if (window.__wayfarerDiag) window.__wayfarerDiag.lastAudioStatus = 'playing';
+    if (cb) cb();
+    if (this._pendingIsFallback && this._pendingClipDur > 0) {
+      if (this.stopTimer) { clearTimeout(this.stopTimer); this.stopTimer = null; }
+      const ms = Math.max(250, (this._pendingClipDur / this._pendingRate) * 1000 + 380);
+      this.stopTimer = setTimeout(() => {
+        if (myToken === this._playToken) this.stopAll();
+      }, ms);
+    }
   }
   init() {
     if (this._unlocked) return;
@@ -2461,6 +2495,9 @@ class AudioControllerEngine {
   stopAll() {
     this._playToken++;
     this._activeEndPos = 0;
+    this._pendingToken = 0;
+    this._pendingStartCb = null;
+    this._startedSweep = false;
     if (this.stopTimer) { clearTimeout(this.stopTimer); this.stopTimer = null; }
     try { this.htmlAudio.pause(); } catch (e) {}
   }
@@ -2495,19 +2532,23 @@ class AudioControllerEngine {
       } else if (isFallback && startOffset === 0 && p.currentTime > 0.05) {
         try { p.currentTime = 0; } catch (e) {}
       }
-      this._activeEndPos = isFallback ? (startOffset + clipDur) : 0;
+      this._pendingToken = myToken;
+      this._pendingStartOffset = isFallback ? startOffset : 0;
+      this._pendingClipDur = clipDur;
+      this._pendingRate = clamped;
+      this._pendingIsFallback = isFallback;
+      this._pendingStartCb = onAudioStart;
+      this._startedSweep = false;
+      this._activeEndPos = isFallback ? (startOffset + clipDur + 0.28) : 0;
       p.play().then(() => {
         if (myToken !== this._playToken) { try { p.pause(); } catch (e) {} return; }
         this._unlocked = true;
         if (isFallback && startOffset > 0 && Math.abs(p.currentTime - startOffset) > 0.6) {
           try { p.currentTime = startOffset; } catch (e) {}
         }
-        if (window.__wayfarerDiag) window.__wayfarerDiag.lastAudioStatus = 'playing';
-        if (onAudioStart) onAudioStart();
-        if (isFallback && clipDur > 0) {
-          this.stopTimer = setTimeout(() => {
-            if (myToken === this._playToken) this.stopAll();
-          }, Math.max(250, (clipDur / clamped) * 1000 + 220));
+        const threshold = isFallback ? Math.max(0, startOffset - 0.25) : 0;
+        if (!isFallback || startOffset === 0 || p.currentTime >= threshold) {
+          this._triggerPendingStart();
         }
       }).catch((err) => {
         if (window.__wayfarerDiag) {
