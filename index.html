@@ -2422,36 +2422,35 @@ class AudioControllerEngine {
       try { this.htmlAudio.pause(); this.htmlAudio.currentTime = 0; } catch (e) {}
     }
   }
-  async playSnippet(startTime = 0, duration = 3.0, playbackRate = 1.0) {
-    this.stopAll();
-    const myToken = this._playToken;
-    const mod = Number(this.loadedModule) || 1;
-    const pad = String(mod).padStart(2, '0');
-    const url = `./audio/alpha/m${pad}_${startTime}_${duration}.flac`;
-    const clamped = Math.min(1.5, Math.max(0.5, Number(playbackRate) || 1.0));
+  _playUrl(url, myToken, startOffset, clipDur, clamped, isFallback, onClipError) {
+    if (myToken !== this._playToken) return;
     if (window.__wayfarerDiag) {
       window.__wayfarerDiag.lastAudioUrl = url;
       window.__wayfarerDiag.lastAudioStatus = 'loading';
     }
     const p = new Audio(url);
     this.htmlAudio = p;
-    p.addEventListener('error', () => {
-      if (window.__wayfarerDiag) {
-        window.__wayfarerDiag.lastAudioStatus = 'error';
-        window.__wayfarerDiag.lastError = 'Audio failed to load: ' + url;
-      }
-      if (myToken === this._playToken) showWayfarerErrorNotice('Could not load audio clip (' + url + '). Check offline cache or copy a diagnostic report for support.');
-    });
     p.preservesPitch = true;
     p.mozPreservesPitch = true;
     p.webkitPreservesPitch = true;
     p.defaultPlaybackRate = clamped;
     p.playbackRate = clamped;
-    const startClip = () => {
-      if (myToken !== this._playToken) return;
+    let started = false;
+    const startPlayback = () => {
+      if (myToken !== this._playToken || started) return;
+      started = true;
       p.playbackRate = clamped;
       p.play().then(() => {
         if (window.__wayfarerDiag) window.__wayfarerDiag.lastAudioStatus = 'playing';
+        if (isFallback && clipDur > 0) {
+          const endPos = startOffset + clipDur;
+          this.stopTimer = setTimeout(() => {
+            if (myToken === this._playToken) this.stopAll();
+          }, Math.max(250, (clipDur / clamped) * 1000 + 220));
+          p.addEventListener('timeupdate', () => {
+            if (myToken === this._playToken && p.currentTime >= endPos) this.stopAll();
+          });
+        }
       }).catch((err) => {
         if (window.__wayfarerDiag) {
           window.__wayfarerDiag.lastAudioStatus = 'blocked';
@@ -2459,11 +2458,52 @@ class AudioControllerEngine {
         }
       });
     };
+    const onMeta = () => {
+      if (myToken !== this._playToken) return;
+      if (isFallback && startOffset > 0) {
+        p.addEventListener('seeked', startPlayback, { once: true });
+        try { p.currentTime = startOffset; } catch (e) { startPlayback(); }
+      } else {
+        startPlayback();
+      }
+    };
+    p.addEventListener('error', () => {
+      if (myToken !== this._playToken) return;
+      if (onClipError) onClipError();
+    }, { once: true });
     p.addEventListener('play', () => {
       if (myToken === this._playToken) p.playbackRate = clamped;
     });
-    if (p.readyState >= 1) startClip();
-    else p.addEventListener('loadedmetadata', startClip, { once: true });
+    if (p.readyState >= 1) onMeta();
+    else p.addEventListener('loadedmetadata', onMeta, { once: true });
+  }
+  async playSnippet(startTime = 0, duration = 3.0, playbackRate = 1.0) {
+    this.stopAll();
+    const myToken = this._playToken;
+    const mod = Number(this.loadedModule) || 1;
+    const pad = String(mod).padStart(2, '0');
+    const startOffset = Math.max(0, Number(startTime) || 0);
+    const clipDur = Math.max(0.2, Number(duration) || 3.0);
+    const clamped = Math.min(1.5, Math.max(0.5, Number(playbackRate) || 1.0));
+    const clipUrl = `./audio/alpha/m${pad}_${startTime}_${duration}.flac`;
+    const modUrl = `./mod_${pad}.flac`;
+    const playFallback = () => {
+      this._playUrl(modUrl, myToken, startOffset, clipDur, clamped, true, () => {
+        if (window.__wayfarerDiag) {
+          window.__wayfarerDiag.lastAudioStatus = 'error';
+          window.__wayfarerDiag.lastError = 'Audio failed to load: ' + modUrl;
+        }
+        if (myToken === this._playToken) showWayfarerErrorNotice('Could not load audio (' + modUrl + '). Check offline cache or copy a diagnostic report for support.');
+      });
+    };
+    if (this._preferModFallback) {
+      playFallback();
+    } else {
+      this._playUrl(clipUrl, myToken, 0, clipDur, clamped, false, () => {
+        this._preferModFallback = true;
+        playFallback();
+      });
+    }
   }
 }
 const AudioEngine = new AudioControllerEngine();
