@@ -1835,15 +1835,7 @@ body.dark-mode .wf-audio-scrubber { accent-color: #FBBF24; }
         <div id="obStep0" class="ob-step">
           <h1 class="doorway-title">Welcome to Wayfarer</h1>
           <div class="doorway-note">An offline, modular Castilian Spanish course built for real travel &mdash; study anywhere with no internet needed. Go online for purchase receipts, support or diagnostics, new add-on packs, and updates (chargeable; bug fixes are free for 12 months). Tap <strong>Quick Tour (Next &rarr;)</strong> to see how it works, or tap <strong>Printable PDF Manual</strong>.</div>
-          <div class="doorway-note"><strong>Course Modes:</strong> Short of time? Start with <strong>Core (100 essential phrases)</strong> and finish the rest later. Ready for the complete course? Pick <strong>Full Path (all 250 phrases)</strong>. All 10 modules and Word Swapping are open from the start.</div>
-          <div class="tier-box">
-            <div class="tier-label"><span>Course Mode</span><span id="tierBadge">Full Path (250)</span></div>
-            <div class="tier-pills" role="group" aria-label="Course Mode">
-              <button class="tier-pill" type="button" data-tier="100">Core (100)</button>
-              <button class="tier-pill active" type="button" data-tier="250">Full Path (250)</button>
-            </div>
-            <div id="tierSubline" class="tier-sub">All 250 phrases (25/mod), 100 Word Swapping stems, and optional Test Yourself (20Q).</div>
-          </div>
+          <div class="doorway-note"><strong>Course Overview:</strong> 250 Castilian Spanish phrases across 10 modules, 100 Word Swapping stems (400 combinations), and optional Test Yourself checks &mdash; all open from the start.</div>
           <button id="obNext0" class="doorway-btn" type="button">Quick Tour (Next &rarr;)</button>
           <div class="ob-actions">
             <button id="obPaperBtn" class="ob-sec-btn" type="button">Printable PDF Manual</button>
@@ -1882,7 +1874,7 @@ body.dark-mode .wf-audio-scrubber { accent-color: #FBBF24; }
           <h1 class="doorway-title" style="margin-bottom:8px;">Practice, Modes &amp; Test Yourself</h1>
           <div class="doorway-note"><strong>Smart Review &amp; Bookmarks:</strong> Tap <strong>Needs Practice</strong> to keep listening right on the card, <strong>Got It</strong> to move on, or <strong>&#9733; Bookmark</strong> to save personal favorites. Smart Review tracks every card in the background and brings it back when due.</div>
           <div class="doorway-note"><strong>Local Replies:</strong> Tap <strong>Play Local Replies</strong> on any card to hear what Spaniards actually say back in real conversation.</div>
-          <div class="doorway-note"><strong>Word Swapping &amp; Test Yourself:</strong> Word Swapping is open from the start (50 stems / 200 combinations in Quick Start; 100 stems / 400 combinations in Full Expedition). Take the optional <strong>Test Yourself</strong> check anytime (10 questions in Quick Start, 20 in Full Expedition).</div>
+          <div class="doorway-note"><strong>Word Swapping &amp; Test Yourself:</strong> Word Swapping is open from the start (100 stems / 400 combinations). Take the optional <strong>Test Yourself</strong> check anytime (20 questions).</div>
           <div class="doorway-note" style="text-align:center;">
             <div style="font-weight:700;margin-bottom:4px;">Word Swap Sample: Disculpe, tengo <span id="obWsSlot" style="text-decoration:underline;">una pregunta</span>.</div>
             <div id="obWsEng" style="font-size:12px;opacity:0.85;margin-bottom:6px;">Excuse me, I have a question.</div>
@@ -3513,14 +3505,11 @@ const TEASER_CARD_11_BY_MOD = {
 };
 let _memTier = 250;
 function getStudyTier() {
-  try {
-    const v = parseInt(localStorage.getItem('wf_study_tier') || '', 10);
-    if (v === 100 || v === 250) return v;
-  } catch (_) {}
-  return _memTier;
+  _memTier = 250;
+  return 250;
 }
 function isCardInActiveTier(cardId) {
-  return getStudyTier() === 100 ? QUICK_START_100_IDS.has(cardId) : true;
+  return true;
 }
 function updateTierUI() {
   const t = getStudyTier();
@@ -3529,7 +3518,7 @@ function updateTierUI() {
   });
   const badge = document.getElementById('tierBadge');
   const sub = document.getElementById('tierSubline');
-  if (badge) badge.textContent = t === 100 ? 'Core (100)' : 'Full Path (250)';
+  if (badge) badge.textContent = 'Full Path (250)';
   if (sub) {
     sub.textContent = t === 100
       ? '10 phrases/module + Card 11 preview, 50 Word Swapping stems, and optional Test Yourself (10Q).'
@@ -3537,9 +3526,8 @@ function updateTierUI() {
   }
 }
 function setStudyTier(tier) {
-  const valid = tier === 100 ? 100 : 250;
-  _memTier = valid;
-  try { localStorage.setItem('wf_study_tier', String(valid)); } catch (_) {}
+  _memTier = 250;
+  try { localStorage.setItem('wf_study_tier', '250'); } catch (_) {}
   updateTierUI();
 }
 
@@ -3744,14 +3732,14 @@ async function refreshStatusPills() {
   }
   if (openCheckBtn) {
     if (tier === 100) {
-      openCheckBtn.textContent = prog.quickStartSwapsUnlocked ? 'Test Yourself ✓' : 'Test Yourself (10Q)';
+      openCheckBtn.textContent = prog.wordSwappingUnlocked ? 'Test Yourself ✓' : 'Test Yourself (20Q)';
     } else {
       openCheckBtn.textContent = prog.wordSwappingUnlocked ? 'Test Yourself ✓' : 'Test Yourself (20Q)';
     }
   }
   if (milestoneStatus) {
     if (tier === 100) {
-      milestoneStatus.textContent = 'Core (100) | 50 Swappables Open | Test Yourself (10Q)';
+      milestoneStatus.textContent = 'Full Path (250) | 100 Swappables Open | Test Yourself (20Q)';
     } else {
       milestoneStatus.textContent = 'Full Path (250) | 100 Swappables Open | Test Yourself (20Q)';
     }
@@ -4551,10 +4539,6 @@ if ('serviceWorker' in navigator) {
       if (body) {
         body.innerHTML = `
           <div class="menu-list">
-            <button id="mTierBtn" class="menu-item-btn" type="button">
-              <span>🎯 Mode: ${getStudyTier() === 100 ? 'Core (100)' : 'Full Path (250)'}</span>
-              <span class="menu-item-sub">Switch Quick Start / Full Expedition</span>
-            </button>
             <button id="mThemeBtn" class="menu-item-btn" type="button">
               <span>${isDark ? '☀️ Switch to Day Mode' : '🌙 Switch to Night Mode'}</span>
               <span class="menu-item-sub">${isDark ? 'Now: Night Mode' : 'Now: Day Mode'}</span>
@@ -4634,26 +4618,6 @@ if ('serviceWorker' in navigator) {
           try { cur = localStorage.getItem('wayfarer_hints') === '1'; } catch (e) {}
           try { localStorage.setItem('wayfarer_hints', cur ? '0' : '1'); } catch (e) {}
           applyLiveHintsState();
-        };
-        const mTier = document.getElementById('mTierBtn');
-        if (mTier) mTier.onclick = () => {
-          if (title) title.textContent = '🎯 Course Mode';
-          if (body) {
-            const cur = getStudyTier();
-            body.innerHTML = `
-              <p style="margin-bottom:10px;font-size:13px;">Quick Start gives 100 phrases, 50 Word Swapping stems, and optional Test Yourself (10Q). Full Expedition unlocks the remaining 150 phrases, all 100 stems, and optional Test Yourself (20Q).</p>
-              <div class="menu-list">
-                <button class="menu-item-btn tier-menu-pick" data-tier="100" type="button"><span>Quick Start (100 + 50 Swappables)</span><span class="menu-item-sub">${cur===100?'Active':''}</span></button>
-                <button class="menu-item-btn tier-menu-pick" data-tier="250" type="button"><span>Full Expedition (250 + 100 Swappables)</span><span class="menu-item-sub">${cur===250?'Active':''}</span></button>
-              </div>`;
-            body.querySelectorAll('.tier-menu-pick').forEach((b) => {
-              b.addEventListener('click', async () => {
-                setStudyTier(parseInt(b.getAttribute('data-tier'), 10));
-                if (overlay) overlay.classList.add('hidden');
-                await loadModuleCards(activeModule || 1);
-              });
-            });
-          }
         };
         document.getElementById('mThemeBtn').onclick = () => {
           document.body.classList.toggle('dark-mode');
@@ -5005,15 +4969,9 @@ function closeWordSwapping() {
       why: "Shows the exact study order (Phrases, then Self-Tests, then Word Swap) so you never feel lost."
     },
     {
-      id: "coreSwitch",
-      title: "All / Core Switch",
-      what: "Switches between the Full Path (all 250 phrases and 100 Word Swapping stems) and Core mode (100 essential phrases and 40 Core stems).",
-      why: "Helps busy travellers focus on the highest-value phrases fast, and unlocks the next module after 10 Core Got Its when Core mode is on."
-    },
-    {
       id: "softLockPeek",
       title: "Soft Lock & Read-Only Peek",
-      what: "Keeps the next module locked until the current module is complete (25 Full Path, or 10 Core in Core mode). Locked modules still offer Peek.",
+      what: "Keeps the next module locked until you mark all 25 phrases in the current module Got It. Locked modules still offer Peek.",
       why: "Guides steady progress while letting you check an urgent locked phrase anytime with zero saved progress, results, bookmarks, or grading."
     },
     {
@@ -5144,7 +5102,6 @@ function closeWordSwapping() {
     strip.className = "wf-unified-strip";
     strip.innerHTML = `
       <button id="wfTocBtn" class="wf-strip-btn" type="button">&#9737; Contents</button>
-      <button id="wfCoreBtn" class="wf-strip-btn" type="button">Path: Full (250)</button>
       <button id="wfProgBtn" class="wf-strip-btn" type="button">Progress</button>
     `;
     header.insertAdjacentElement("afterend", strip);
@@ -5160,11 +5117,7 @@ function closeWordSwapping() {
   }
 
   function updateStripUI() {
-    const coreBtn = document.getElementById("wfCoreBtn");
-    if (coreBtn) {
-      coreBtn.textContent = wfState.coreMode ? "★ Core (100)" : "Path: Full (250)";
-      coreBtn.classList.toggle("active", wfState.coreMode);
-    }
+    wfState.coreMode = false;
   }
 
   function setPeekMode(modNum) {
@@ -5331,7 +5284,7 @@ function closeWordSwapping() {
         </div>
         <p style="margin-top:4px;">${unlockRule}</p>
         <p style="margin-top:4px;"><strong>Local Replies (2 ways to study):</strong> Learn all phrases first and then their Local Replies, or open Local Replies together on each card. Both are required before each Self-Test unlocks.</p>
-        <p style="margin-top:4px;"><strong>Core shortcut:</strong> 100 starred Core phrases (10/module) and 40 Core Word Swapping stems (4/module). Locked modules allow read-only <strong>Peek</strong> with zero saved progress or bookmarks.</p>
+        <p style="margin-top:4px;"><strong>Locked modules:</strong> Use read-only <strong>Peek</strong> anytime to view a phrase with zero saved progress or bookmarks.</p>
       </div>
       ${sectionsHtml}
       <div class="wf-sec-card">
@@ -5342,7 +5295,7 @@ function closeWordSwapping() {
         <div class="wf-mod-row">
           <div class="wf-mod-meta">
             <div class="wf-mod-name">100 Stems &middot; 400 Spoken Swaps</div>
-            <div class="wf-mod-sub">40 Core stems (4/module) &middot; Lossless FLAC audio</div>
+            <div class="wf-mod-sub">Full set &middot; Lossless FLAC audio</div>
           </div>
           <button class="wf-pill-btn primary" type="button" id="wfTocOpenWsBtn">Open</button>
         </div>
@@ -5511,16 +5464,10 @@ function closeWordSwapping() {
 
   // Hook strip buttons
   const tocBtn = document.getElementById("wfTocBtn");
-  const coreBtn = document.getElementById("wfCoreBtn");
   const progBtn = document.getElementById("wfProgBtn");
   const peekExit = document.getElementById("wfPeekExitBtn");
 
   if (tocBtn) tocBtn.onclick = openTOC;
-  if (coreBtn) coreBtn.onclick = () => {
-    wfState.coreMode = !wfState.coreMode;
-    saveWfState();
-    updateStripUI();
-  };
   if (progBtn) progBtn.onclick = openUnifiedProgress;
   if (peekExit) peekExit.onclick = () => {
     setPeekMode(null);
@@ -5775,21 +5722,23 @@ function closeWordSwapping() {
   }
 
 
-  // === Mount DS Visual-Matched Top Instruction Strip + Built-In Guided Tour Bar ===
-  const peekAnchor = document.getElementById("wfPeekBanner") || document.getElementById("wfUnifiedStrip");
-  if (peekAnchor && !document.getElementById("wfAudioBar")) {
+  // === Mount Instruction Strip + Guided Tour Bar BELOW main content so opening message stands clear ===
+  const vpContainer = document.querySelector(".viewport-container");
+  if (vpContainer && !document.getElementById("wfAudioBar")) {
     const intro = document.createElement("div");
     intro.id = "wfHelpIntroTop";
     intro.className = "wf-help-intro";
+    intro.style.margin = "8px 12px 4px";
     intro.innerHTML = `
       <span class="wf-info-dot" aria-hidden="true">i</span>
       <span><strong style="display:block;font-size:13.5px;margin-bottom:2px;">Read these instructions first:</strong>Tap any <strong>i</strong> icon to see what it does and why it helps. Tap outside a card to close it, or press <strong>Play</strong> below for a guided tour.</span>
     `;
-    peekAnchor.insertAdjacentElement("afterend", intro);
+    vpContainer.appendChild(intro);
 
     const bar = document.createElement("div");
     bar.id = "wfAudioBar";
     bar.className = "wf-audio-bar";
+    bar.style.margin = "4px 12px 12px";
     bar.innerHTML = `
       <button id="wfAudioPlayBtn" class="wf-audio-play-btn" type="button" aria-label="Play guided tour">&#9654;</button>
       <div class="wf-audio-meta">
@@ -5797,12 +5746,12 @@ function closeWordSwapping() {
           <span>Wayfarer Guided Tour &middot; What / Why</span>
           <span class="wf-audio-sub" id="wfAudioTime">0:00 / 4:16</span>
         </div>
-        <div class="wf-tour-status" id="wfTourStatus">Tap Play for the 12-stop guided audio tour.</div>
+        <div class="wf-tour-status" id="wfTourStatus">Tap Play for the guided tour preview (expanded script pending).</div>
         <input id="wfAudioScrub" class="wf-audio-scrubber" type="range" min="0" max="100" value="0" step="0.1" aria-label="Tour progress" />
       </div>
       <audio id="wfWalkthroughAudio" preload="none" src="wayfarer_walkthrough.mp4"></audio>
     `;
-    intro.insertAdjacentElement("afterend", bar);
+    vpContainer.appendChild(bar);
   }
 
   // Synced Guided Tour Controller (works with real wayfarer_walkthrough.mp4 OR silent timed preview)
@@ -5874,7 +5823,7 @@ function closeWordSwapping() {
     const WF_TOUR_CUES = [
       { t: 0.00,   label: "1. Welcome · Single-File App & Walkthrough", run: () => { showCardView(); clearSpots(); closeAllSingleInlinePops(); } },
       { t: 22.91,  label: "2. Table of Contents · Sections 1–4", run: () => { showCardView(); spotAndPop("#wfTocBtn", null); } },
-      { t: 40.17,  label: "3. Full Path / Core Switch · 250 or 100", run: () => { showCardView(); spotAndPop("#wfCoreBtn", null); } },
+      { t: 40.17,  label: "3. Full Path · 250 Phrases & 100 Stems", run: () => { showCardView(); spotAndPop("#wfTocBtn", null); } },
       { t: 64.77,  label: "4. Soft Lock & Read-Only Peek", run: () => { showCardView(); spotAndPop("#wfTocBtn", null); } },
       { t: 87.82,  label: "5. Day / Night Mode · Opposite-Theme Help", run: () => { showCardView(); setThemeDark(false); spotAndPop("#menuBtn", null); } },
       { t: 108.05, label: "6. Module Selector & Inline i-Icons", run: () => { showCardView(); setThemeDark(true); spotAndPop("#moduleSelect", null); } },

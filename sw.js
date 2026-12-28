@@ -1,5 +1,5 @@
-const CACHE_NAME = 'wayfarer-pwa-v6';
-const CORE_ASSETS = ['./index.html', './manifest.json', './icon-192.png', './icon-512.png'];
+const CACHE_NAME = 'wayfarer-pwa-v8';
+const CORE_ASSETS = ['./index.html', './manifest.json', './privacy.html', './terms.html', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(
@@ -17,7 +17,7 @@ self.addEventListener('activate', (e) => {
 
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
-  if (e.request.headers.get('range') || e.request.url.endsWith('.flac')) return;
+  if (e.request.headers.get('range') || e.request.url.endsWith('.flac') || e.request.url.endsWith('.mp4')) return;
 
   const isDoc = e.request.mode === 'navigate' || e.request.url.endsWith('/index.html') || e.request.url.endsWith('/');
   if (isDoc) {
