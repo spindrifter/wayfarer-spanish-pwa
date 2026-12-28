@@ -105,17 +105,13 @@
 
   // Exact required format:
   // App Name | Screen | Location ID | Theme (Day or Night) | Comment
-  function formatNotes(notes, screenFilter) {
-    var filtered = screenFilter
-      ? notes.filter(function (n) { return n.screen === screenFilter; })
-      : notes;
-
-    if (!filtered.length) return '';
+  function formatNotes(notes) {
+    if (!notes.length) return '';
 
     var groups = {};
     var order = [];
-    for (var i = 0; i < filtered.length; i++) {
-      var item = filtered[i];
+    for (var i = 0; i < notes.length; i++) {
+      var item = notes[i];
       if (!groups[item.screen]) {
         groups[item.screen] = [];
         order.push(item.screen);
@@ -283,10 +279,14 @@
     '  padding: 7px 9px;',
     '  font: 14px/1.35 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;',
     '  color: #111827;',
-    '  background: #ffffff;',
+    '  background: #f9fafb;',
     '  height: 62px;',
     '  resize: vertical;',
     '  margin-bottom: 6px;',
+    '}',
+    '.' + PREFIX + 'textarea.editable {',
+    '  background: #ffffff;',
+    '  border-color: #1d4ed8;',
     '}',
     '.' + PREFIX + 'row {',
     '  display: flex;',
@@ -302,6 +302,9 @@
     '  cursor: pointer;',
     '  white-space: nowrap;',
     '}',
+    '.' + PREFIX + 'btn-talk { background: #047857; color: #ffffff; flex: 1.6 1 0; }',
+    '.' + PREFIX + 'btn-recording { background: #dc2626; color: #ffffff; flex: 1.6 1 0; }',
+    '.' + PREFIX + 'btn-type { background: #e5e7eb; color: #111827; flex: 0.7 1 0; }',
     '.' + PREFIX + 'btn-primary { background: #1d4ed8; color: #ffffff; }',
     '.' + PREFIX + 'btn-amber { background: #f59e0b; color: #111827; }',
     '.' + PREFIX + 'btn-neutral { background: #e5e7eb; color: #111827; }',
@@ -345,7 +348,7 @@
   var fab = document.createElement('button');
   fab.type = 'button';
   fab.className = PREFIX + 'fab';
-  fab.setAttribute('aria-label', 'Open Review Microphone');
+  fab.setAttribute('aria-label', 'Open Review Notes');
   fab.innerHTML = '<span aria-hidden="true">&#127908;</span><span>Review</span><span class="' + PREFIX + 'badge" id="' + PREFIX + 'badge">0</span>';
 
   var panel = document.createElement('div');
@@ -359,11 +362,14 @@
     '</div>',
     '<div class="' + PREFIX + 'body">',
     '  <div class="' + PREFIX + 'context" id="' + PREFIX + 'context"></div>',
-    '  <textarea class="' + PREFIX + 'textarea" id="' + PREFIX + 'text" placeholder="Tap mic on keyboard to dictate, or type..."></textarea>',
+    '  <textarea class="' + PREFIX + 'textarea" id="' + PREFIX + 'text" readonly placeholder="Tap Talk to dictate without keyboard, or Type to edit..."></textarea>',
+    '  <div class="' + PREFIX + 'row">',
+    '    <button type="button" class="' + PREFIX + 'btn ' + PREFIX + 'btn-talk" id="' + PREFIX + 'talk">Talk</button>',
+    '    <button type="button" class="' + PREFIX + 'btn ' + PREFIX + 'btn-type" id="' + PREFIX + 'type">Type</button>',
+    '  </div>',
     '  <div class="' + PREFIX + 'row">',
     '    <button type="button" class="' + PREFIX + 'btn ' + PREFIX + 'btn-primary" id="' + PREFIX + 'save">Save</button>',
-    '    <button type="button" class="' + PREFIX + 'btn ' + PREFIX + 'btn-amber" id="' + PREFIX + 'copy-all">Copy All</button>',
-    '    <button type="button" class="' + PREFIX + 'btn ' + PREFIX + 'btn-neutral" id="' + PREFIX + 'copy-screen">Screen</button>',
+    '    <button type="button" class="' + PREFIX + 'btn ' + PREFIX + 'btn-amber" id="' + PREFIX + 'copy-all">Copy Page / All</button>',
     '  </div>',
     '  <div class="' + PREFIX + 'row">',
     '    <button type="button" class="' + PREFIX + 'btn ' + PREFIX + 'btn-neutral" id="' + PREFIX + 'toggle-list">Notes (0)</button>',
@@ -387,9 +393,10 @@
     var closeBtn = document.getElementById(PREFIX + 'close');
     var contextEl = document.getElementById(PREFIX + 'context');
     var textArea = document.getElementById(PREFIX + 'text');
+    var talkBtn = document.getElementById(PREFIX + 'talk');
+    var typeBtn = document.getElementById(PREFIX + 'type');
     var saveBtn = document.getElementById(PREFIX + 'save');
     var copyAllBtn = document.getElementById(PREFIX + 'copy-all');
-    var copyScreenBtn = document.getElementById(PREFIX + 'copy-screen');
     var toggleListBtn = document.getElementById(PREFIX + 'toggle-list');
     var clearAllBtn = document.getElementById(PREFIX + 'clear-all');
     var statusEl = document.getElementById(PREFIX + 'status');
@@ -399,8 +406,171 @@
     var currentCtx = getContext();
     var savedTopPx = null;
 
+    var SpeechRecognitionCtor = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+    var recognition = null;
+    var isListening = false;
+    var committedText = '';
+    var restartTimer = null;
+    var fatalSpeechError = false;
+    var isManualTyping = false;
+
     function setStatus(msg) {
       statusEl.textContent = msg;
+    }
+
+    function setManualTyping(enabled, shouldFocus) {
+      isManualTyping = !!enabled;
+      if (isManualTyping) {
+        stopListening(true);
+        textArea.removeAttribute('readonly');
+        textArea.classList.add('editable');
+        typeBtn.textContent = 'Lock';
+        if (shouldFocus) {
+          textArea.focus();
+        }
+      } else {
+        textArea.setAttribute('readonly', 'readonly');
+        textArea.classList.remove('editable');
+        textArea.blur();
+        typeBtn.textContent = 'Type';
+      }
+    }
+
+    function updateTalkUi() {
+      if (isListening) {
+        talkBtn.textContent = 'Stop';
+        talkBtn.classList.remove(PREFIX + 'btn-talk');
+        talkBtn.classList.add(PREFIX + 'btn-recording');
+      } else {
+        talkBtn.textContent = 'Talk';
+        talkBtn.classList.remove(PREFIX + 'btn-recording');
+        talkBtn.classList.add(PREFIX + 'btn-talk');
+      }
+    }
+
+    function joinText(a, b) {
+      var left = String(a || '').trim();
+      var right = String(b || '').trim();
+      if (!left) return right;
+      if (!right) return left;
+      return left + ' ' + right;
+    }
+
+    function clearRestartTimer() {
+      if (restartTimer !== null) {
+        clearTimeout(restartTimer);
+        restartTimer = null;
+      }
+    }
+
+    function initRecognition() {
+      if (!SpeechRecognitionCtor || recognition) return;
+      try {
+        recognition = new SpeechRecognitionCtor();
+        recognition.continuous = true;
+        recognition.interimResults = true;
+        recognition.lang = 'en-GB';
+      } catch (e) {
+        recognition = null;
+        return;
+      }
+
+      recognition.onresult = function (event) {
+        var sessionFinal = '';
+        var interim = '';
+        for (var i = 0; i < event.results.length; i++) {
+          var transcript = event.results[i][0] ? event.results[i][0].transcript : '';
+          if (event.results[i].isFinal) {
+            sessionFinal += transcript + ' ';
+          } else {
+            interim += transcript;
+          }
+        }
+        var combined = joinText(committedText, joinText(sessionFinal, interim));
+        textArea.value = combined;
+        textArea.scrollTop = textArea.scrollHeight;
+      };
+
+      recognition.onerror = function (event) {
+        var err = event && event.error ? String(event.error) : '';
+        if (err === 'not-allowed' || err === 'service-not-allowed' || err === 'audio-capture') {
+          fatalSpeechError = true;
+          isListening = false;
+          clearRestartTimer();
+          updateTalkUi();
+          setStatus('Microphone blocked. Tap Type to use the keyboard.');
+        }
+      };
+
+      recognition.onend = function () {
+        if (isListening && !fatalSpeechError) {
+          // Commit current text before restarting so pauses never drop or duplicate words
+          committedText = textArea.value.trim();
+          clearRestartTimer();
+          restartTimer = setTimeout(function () {
+            if (!isListening || fatalSpeechError) return;
+            try {
+              recognition.start();
+            } catch (e) {
+              // Retry once after short delay if engine is still releasing audio session
+              restartTimer = setTimeout(function () {
+                if (!isListening || fatalSpeechError) return;
+                try {
+                  recognition.start();
+                } catch (err2) {
+                  isListening = false;
+                  updateTalkUi();
+                  setStatus('Voice stopped. Tap Talk to resume.');
+                }
+              }, 350);
+            }
+          }, 120);
+        } else {
+          updateTalkUi();
+        }
+      };
+    }
+
+    function startListening() {
+      if (!SpeechRecognitionCtor) {
+        setStatus('Voice dictation unavailable in this viewer. Tap Type to use the keyboard.');
+        return;
+      }
+      initRecognition();
+      if (!recognition) {
+        setStatus('Voice dictation unavailable in this viewer. Tap Type to use the keyboard.');
+        return;
+      }
+      if (isManualTyping) {
+        setManualTyping(false, false);
+      }
+      fatalSpeechError = false;
+      committedText = textArea.value.trim();
+      isListening = true;
+      updateTalkUi();
+      setStatus('Listening. Tap Stop when done.');
+      try {
+        recognition.start();
+      } catch (e) {
+        // Ignore invalid-state error if already starting
+      }
+    }
+
+    function stopListening(silent) {
+      isListening = false;
+      clearRestartTimer();
+      committedText = textArea.value.trim();
+      if (recognition) {
+        try {
+          recognition.stop();
+        } catch (e) {
+          // Ignore stop errors when idle
+        }
+      }
+      updateTalkUi();
+      if (!silent) {
+        setStatus('Stopped listening.');
+      }
     }
 
     function clampTop(topPx) {
@@ -520,6 +690,7 @@
         currentCtx.theme
       ].join(' | ');
       setStatus('');
+      setManualTyping(false, false);
       renderList();
       panel.classList.add('open');
       if (savedTopPx !== null) {
@@ -529,11 +700,31 @@
     }
 
     function closePanel() {
+      stopListening(true);
+      setManualTyping(false, false);
       panel.classList.remove('open');
     }
 
     fab.addEventListener('click', openPanel);
     closeBtn.addEventListener('click', closePanel);
+
+    talkBtn.addEventListener('click', function () {
+      if (isListening) {
+        stopListening(false);
+      } else {
+        startListening();
+      }
+    });
+
+    typeBtn.addEventListener('click', function () {
+      if (isManualTyping) {
+        setManualTyping(false, false);
+        setStatus('Keyboard locked.');
+      } else {
+        setManualTyping(true, true);
+        setStatus('Keyboard unlocked.');
+      }
+    });
 
     toggleListBtn.addEventListener('click', function () {
       listWrap.classList.toggle('open');
@@ -543,9 +734,10 @@
     });
 
     saveBtn.addEventListener('click', function () {
+      stopListening(true);
       var comment = textArea.value.trim();
       if (!comment) {
-        setStatus('Dictate or type a note first.');
+        setStatus('Tap Talk to dictate a note first.');
         return;
       }
       var fresh = getContext();
@@ -559,29 +751,20 @@
       });
       saveNotes(notes);
       textArea.value = '';
+      committedText = '';
+      setManualTyping(false, false);
       setStatus('Saved under ' + fresh.screen + '.');
       renderList();
     });
 
     copyAllBtn.addEventListener('click', function () {
-      var text = formatNotes(loadNotes(), null);
+      var text = formatNotes(loadNotes());
       if (!text) {
         setStatus('No notes to copy yet.');
         return;
       }
       copyText(text, function (ok) {
         setStatus(ok ? 'Copied all notes.' : 'Copy failed. Select lines manually.');
-      });
-    });
-
-    copyScreenBtn.addEventListener('click', function () {
-      var text = formatNotes(loadNotes(), currentCtx.screen);
-      if (!text) {
-        setStatus('No notes saved for ' + currentCtx.screen + '.');
-        return;
-      }
-      copyText(text, function (ok) {
-        setStatus(ok ? 'Copied notes for ' + currentCtx.screen + '.' : 'Copy failed. Select lines manually.');
       });
     });
 
