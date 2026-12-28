@@ -181,12 +181,12 @@
     '  color: #111827;',
     '  border: 2px solid #111827;',
     '  border-radius: 999px;',
-    '  padding: 11px 15px;',
+    '  padding: 10px 14px;',
     '  font: 700 14px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;',
     '  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);',
     '  display: inline-flex;',
     '  align-items: center;',
-    '  gap: 7px;',
+    '  gap: 6px;',
     '  cursor: pointer;',
     '  -webkit-tap-highlight-color: transparent;',
     '}',
@@ -202,104 +202,137 @@
     '  align-items: center;',
     '  justify-content: center;',
     '}',
-    '.' + PREFIX + 'backdrop {',
+    '.' + PREFIX + 'panel {',
     '  position: fixed;',
-    '  inset: 0;',
-    '  background: rgba(0, 0, 0, 0.55);',
-    '  z-index: 100000;',
-    '  display: none;',
-    '  align-items: flex-end;',
-    '  justify-content: center;',
-    '}',
-    '.' + PREFIX + 'backdrop.open { display: flex; }',
-    '.' + PREFIX + 'sheet {',
-    '  width: 100%;',
-    '  max-width: 440px;',
+    '  left: 50%;',
+    '  transform: translateX(-50%);',
+    '  bottom: calc(12px + env(safe-area-inset-bottom, 0px));',
+    '  width: calc(100% - 16px);',
+    '  max-width: 420px;',
+    '  max-height: 46vh;',
     '  background: #ffffff;',
     '  color: #111827;',
-    '  border-radius: 18px 18px 0 0;',
-    '  padding: 16px 16px calc(18px + env(safe-area-inset-bottom, 0px));',
+    '  border: 2px solid #111827;',
+    '  border-radius: 14px;',
+    '  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.38);',
+    '  z-index: 100000;',
+    '  display: none;',
+    '  flex-direction: column;',
+    '  overflow: hidden;',
     '  box-sizing: border-box;',
-    '  max-height: 85vh;',
-    '  overflow-y: auto;',
-    '  font: 15px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;',
+    '  font: 14px/1.35 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;',
     '}',
-    '.' + PREFIX + 'header {',
+    '.' + PREFIX + 'panel.open { display: flex; }',
+    '.' + PREFIX + 'dragbar {',
     '  display: flex;',
     '  align-items: center;',
     '  justify-content: space-between;',
-    '  margin-bottom: 8px;',
+    '  padding: 7px 10px;',
+    '  background: #f3f4f6;',
+    '  border-bottom: 1px solid #d1d5db;',
+    '  cursor: grab;',
+    '  touch-action: none;',
+    '  user-select: none;',
+    '  -webkit-user-select: none;',
+    '  flex: 0 0 auto;',
     '}',
-    '.' + PREFIX + 'title { font-weight: 700; font-size: 16px; margin: 0; }',
+    '.' + PREFIX + 'dragbar:active { cursor: grabbing; }',
+    '.' + PREFIX + 'grip {',
+    '  display: inline-flex;',
+    '  align-items: center;',
+    '  gap: 6px;',
+    '  font-weight: 700;',
+    '  font-size: 13px;',
+    '  color: #111827;',
+    '}',
+    '.' + PREFIX + 'grip-pill {',
+    '  width: 28px;',
+    '  height: 4px;',
+    '  border-radius: 999px;',
+    '  background: #6b7280;',
+    '  display: inline-block;',
+    '}',
     '.' + PREFIX + 'close {',
     '  background: #e5e7eb;',
     '  color: #111827;',
     '  border: none;',
-    '  border-radius: 8px;',
-    '  padding: 8px 12px;',
-    '  font-weight: 600;',
+    '  border-radius: 7px;',
+    '  padding: 5px 10px;',
+    '  font-size: 12px;',
+    '  font-weight: 700;',
     '  cursor: pointer;',
     '}',
+    '.' + PREFIX + 'body {',
+    '  padding: 8px 10px 10px;',
+    '  overflow-y: auto;',
+    '  flex: 1 1 auto;',
+    '}',
     '.' + PREFIX + 'context {',
-    '  font-size: 13px;',
-    '  color: #1f2937;',
-    '  background: #f3f4f6;',
-    '  border-radius: 8px;',
-    '  padding: 8px 10px;',
-    '  margin-bottom: 10px;',
-    '  word-break: break-word;',
+    '  font-size: 11px;',
+    '  color: #374151;',
+    '  margin-bottom: 6px;',
+    '  white-space: nowrap;',
+    '  overflow: hidden;',
+    '  text-overflow: ellipsis;',
     '}',
     '.' + PREFIX + 'textarea {',
     '  width: 100%;',
     '  box-sizing: border-box;',
     '  border: 1.5px solid #9ca3af;',
-    '  border-radius: 10px;',
-    '  padding: 10px 12px;',
-    '  font: 15px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;',
+    '  border-radius: 8px;',
+    '  padding: 7px 9px;',
+    '  font: 14px/1.35 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;',
     '  color: #111827;',
     '  background: #ffffff;',
-    '  min-height: 92px;',
+    '  height: 62px;',
     '  resize: vertical;',
-    '  margin-bottom: 10px;',
+    '  margin-bottom: 6px;',
     '}',
     '.' + PREFIX + 'row {',
     '  display: flex;',
-    '  gap: 8px;',
-    '  flex-wrap: wrap;',
-    '  margin-bottom: 8px;',
+    '  gap: 6px;',
+    '  margin-bottom: 5px;',
     '}',
     '.' + PREFIX + 'btn {',
-    '  flex: 1 1 auto;',
+    '  flex: 1 1 0;',
     '  border: none;',
-    '  border-radius: 10px;',
-    '  padding: 11px 12px;',
-    '  font: 700 14px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;',
+    '  border-radius: 8px;',
+    '  padding: 8px 6px;',
+    '  font: 700 12px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;',
     '  cursor: pointer;',
+    '  white-space: nowrap;',
     '}',
     '.' + PREFIX + 'btn-primary { background: #1d4ed8; color: #ffffff; }',
     '.' + PREFIX + 'btn-amber { background: #f59e0b; color: #111827; }',
     '.' + PREFIX + 'btn-neutral { background: #e5e7eb; color: #111827; }',
     '.' + PREFIX + 'btn-danger { background: #fee2e2; color: #991b1b; }',
     '.' + PREFIX + 'status {',
-    '  font-size: 13px;',
-    '  color: #065f46;',
-    '  min-height: 18px;',
-    '  margin-bottom: 6px;',
-    '  font-weight: 600;',
-    '}',
-    '.' + PREFIX + 'list { list-style: none; padding: 0; margin: 6px 0 0; }',
-    '.' + PREFIX + 'group-head {',
     '  font-size: 12px;',
+    '  color: #065f46;',
+    '  min-height: 15px;',
+    '  font-weight: 600;',
+    '  margin-top: 2px;',
+    '}',
+    '.' + PREFIX + 'list-wrap {',
+    '  display: none;',
+    '  margin-top: 6px;',
+    '  border-top: 1px solid #e5e7eb;',
+    '  padding-top: 6px;',
+    '}',
+    '.' + PREFIX + 'list-wrap.open { display: block; }',
+    '.' + PREFIX + 'list { list-style: none; padding: 0; margin: 0; }',
+    '.' + PREFIX + 'group-head {',
+    '  font-size: 11px;',
     '  font-weight: 700;',
     '  color: #1d4ed8;',
-    '  margin: 10px 0 4px;',
+    '  margin: 6px 0 3px;',
     '}',
     '.' + PREFIX + 'item {',
     '  border: 1px solid #e5e7eb;',
-    '  border-radius: 8px;',
-    '  padding: 8px 10px;',
-    '  margin-bottom: 6px;',
-    '  font-size: 13px;',
+    '  border-radius: 7px;',
+    '  padding: 6px 8px;',
+    '  margin-bottom: 4px;',
+    '  font-size: 12px;',
     '  background: #f9fafb;',
     '  word-break: break-word;',
     '}'
@@ -315,58 +348,124 @@
   fab.setAttribute('aria-label', 'Open Review Microphone');
   fab.innerHTML = '<span aria-hidden="true">&#127908;</span><span>Review</span><span class="' + PREFIX + 'badge" id="' + PREFIX + 'badge">0</span>';
 
-  var backdrop = document.createElement('div');
-  backdrop.className = PREFIX + 'backdrop';
+  var panel = document.createElement('div');
+  panel.className = PREFIX + 'panel';
+  panel.id = PREFIX + 'panel';
 
-  var sheet = document.createElement('div');
-  sheet.className = PREFIX + 'sheet';
-
-  sheet.innerHTML = [
-    '<div class="' + PREFIX + 'header">',
-    '  <h3 class="' + PREFIX + 'title">Review Note (Temporary)</h3>',
+  panel.innerHTML = [
+    '<div class="' + PREFIX + 'dragbar" id="' + PREFIX + 'dragbar">',
+    '  <span class="' + PREFIX + 'grip"><span class="' + PREFIX + 'grip-pill"></span><span>Drag to move</span></span>',
     '  <button type="button" class="' + PREFIX + 'close" id="' + PREFIX + 'close">Close</button>',
     '</div>',
-    '<div class="' + PREFIX + 'context" id="' + PREFIX + 'context"></div>',
-    '<textarea class="' + PREFIX + 'textarea" id="' + PREFIX + 'text" placeholder="Tap the iPhone keyboard microphone to dictate your note, or type here."></textarea>',
-    '<div class="' + PREFIX + 'row">',
-    '  <button type="button" class="' + PREFIX + 'btn ' + PREFIX + 'btn-primary" id="' + PREFIX + 'save">Save Note</button>',
-    '  <button type="button" class="' + PREFIX + 'btn ' + PREFIX + 'btn-amber" id="' + PREFIX + 'copy-all">Copy All</button>',
-    '</div>',
-    '<div class="' + PREFIX + 'row">',
-    '  <button type="button" class="' + PREFIX + 'btn ' + PREFIX + 'btn-neutral" id="' + PREFIX + 'copy-screen">Copy This Screen</button>',
-    '  <button type="button" class="' + PREFIX + 'btn ' + PREFIX + 'btn-danger" id="' + PREFIX + 'clear-all">Clear All</button>',
-    '</div>',
-    '<div class="' + PREFIX + 'status" id="' + PREFIX + 'status"></div>',
-    '<ul class="' + PREFIX + 'list" id="' + PREFIX + 'list"></ul>'
+    '<div class="' + PREFIX + 'body">',
+    '  <div class="' + PREFIX + 'context" id="' + PREFIX + 'context"></div>',
+    '  <textarea class="' + PREFIX + 'textarea" id="' + PREFIX + 'text" placeholder="Tap mic on keyboard to dictate, or type..."></textarea>',
+    '  <div class="' + PREFIX + 'row">',
+    '    <button type="button" class="' + PREFIX + 'btn ' + PREFIX + 'btn-primary" id="' + PREFIX + 'save">Save</button>',
+    '    <button type="button" class="' + PREFIX + 'btn ' + PREFIX + 'btn-amber" id="' + PREFIX + 'copy-all">Copy All</button>',
+    '    <button type="button" class="' + PREFIX + 'btn ' + PREFIX + 'btn-neutral" id="' + PREFIX + 'copy-screen">Screen</button>',
+    '  </div>',
+    '  <div class="' + PREFIX + 'row">',
+    '    <button type="button" class="' + PREFIX + 'btn ' + PREFIX + 'btn-neutral" id="' + PREFIX + 'toggle-list">Notes (0)</button>',
+    '    <button type="button" class="' + PREFIX + 'btn ' + PREFIX + 'btn-danger" id="' + PREFIX + 'clear-all">Clear All</button>',
+    '  </div>',
+    '  <div class="' + PREFIX + 'status" id="' + PREFIX + 'status"></div>',
+    '  <div class="' + PREFIX + 'list-wrap" id="' + PREFIX + 'list-wrap">',
+    '    <ul class="' + PREFIX + 'list" id="' + PREFIX + 'list"></ul>',
+    '  </div>',
+    '</div>'
   ].join('\n');
 
-  backdrop.appendChild(sheet);
   root.appendChild(fab);
-  root.appendChild(backdrop);
+  root.appendChild(panel);
 
   function mount() {
     document.body.appendChild(root);
 
     var badge = document.getElementById(PREFIX + 'badge');
+    var dragbar = document.getElementById(PREFIX + 'dragbar');
     var closeBtn = document.getElementById(PREFIX + 'close');
     var contextEl = document.getElementById(PREFIX + 'context');
     var textArea = document.getElementById(PREFIX + 'text');
     var saveBtn = document.getElementById(PREFIX + 'save');
     var copyAllBtn = document.getElementById(PREFIX + 'copy-all');
     var copyScreenBtn = document.getElementById(PREFIX + 'copy-screen');
+    var toggleListBtn = document.getElementById(PREFIX + 'toggle-list');
     var clearAllBtn = document.getElementById(PREFIX + 'clear-all');
     var statusEl = document.getElementById(PREFIX + 'status');
+    var listWrap = document.getElementById(PREFIX + 'list-wrap');
     var listEl = document.getElementById(PREFIX + 'list');
 
     var currentCtx = getContext();
+    var savedTopPx = null;
 
     function setStatus(msg) {
       statusEl.textContent = msg;
     }
 
+    function clampTop(topPx) {
+      var rect = panel.getBoundingClientRect();
+      var minTop = 8;
+      var maxTop = Math.max(minTop, window.innerHeight - rect.height - 8);
+      return Math.min(maxTop, Math.max(minTop, topPx));
+    }
+
+    // Touch and mouse vertical dragging
+    var dragging = false;
+    var startY = 0;
+    var startTop = 0;
+
+    function startDrag(clientY) {
+      var rect = panel.getBoundingClientRect();
+      dragging = true;
+      startY = clientY;
+      startTop = rect.top;
+      panel.style.bottom = 'auto';
+      panel.style.top = startTop + 'px';
+    }
+
+    function moveDrag(clientY) {
+      if (!dragging) return;
+      var nextTop = clampTop(startTop + (clientY - startY));
+      panel.style.top = nextTop + 'px';
+      savedTopPx = nextTop;
+    }
+
+    function endDrag() {
+      dragging = false;
+    }
+
+    dragbar.addEventListener('touchstart', function (e) {
+      if (e.target === closeBtn) return;
+      if (e.touches && e.touches.length) {
+        startDrag(e.touches[0].clientY);
+      }
+    }, { passive: true });
+
+    dragbar.addEventListener('touchmove', function (e) {
+      if (!dragging) return;
+      if (e.touches && e.touches.length) {
+        e.preventDefault();
+        moveDrag(e.touches[0].clientY);
+      }
+    }, { passive: false });
+
+    dragbar.addEventListener('touchend', endDrag);
+    dragbar.addEventListener('touchcancel', endDrag);
+
+    dragbar.addEventListener('mousedown', function (e) {
+      if (e.target === closeBtn) return;
+      startDrag(e.clientY);
+    });
+    window.addEventListener('mousemove', function (e) {
+      if (dragging) moveDrag(e.clientY);
+    });
+    window.addEventListener('mouseup', endDrag);
+
     function renderList() {
       var notes = loadNotes();
       badge.textContent = String(notes.length);
+      toggleListBtn.textContent = 'Notes (' + notes.length + ')';
       listEl.innerHTML = '';
 
       if (!notes.length) {
@@ -412,7 +511,7 @@
       }
     }
 
-    function openSheet() {
+    function openPanel() {
       currentCtx = getContext();
       contextEl.textContent = [
         currentCtx.app,
@@ -422,20 +521,25 @@
       ].join(' | ');
       setStatus('');
       renderList();
-      backdrop.classList.add('open');
-      setTimeout(function () {
-        try { textArea.focus(); } catch (e) {}
-      }, 120);
+      panel.classList.add('open');
+      if (savedTopPx !== null) {
+        panel.style.bottom = 'auto';
+        panel.style.top = clampTop(savedTopPx) + 'px';
+      }
     }
 
-    function closeSheet() {
-      backdrop.classList.remove('open');
+    function closePanel() {
+      panel.classList.remove('open');
     }
 
-    fab.addEventListener('click', openSheet);
-    closeBtn.addEventListener('click', closeSheet);
-    backdrop.addEventListener('click', function (e) {
-      if (e.target === backdrop) closeSheet();
+    fab.addEventListener('click', openPanel);
+    closeBtn.addEventListener('click', closePanel);
+
+    toggleListBtn.addEventListener('click', function () {
+      listWrap.classList.toggle('open');
+      if (savedTopPx !== null) {
+        panel.style.top = clampTop(savedTopPx) + 'px';
+      }
     });
 
     saveBtn.addEventListener('click', function () {

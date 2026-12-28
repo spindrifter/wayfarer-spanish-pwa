@@ -1790,6 +1790,20 @@ body.dark-mode .wf-audio-scrubber { accent-color: #FBBF24; }
   transition: box-shadow 0.25s ease;
 }
 
+
+/* Calm Onboarding Chrome: hide study controls while on Pages 1-3 */
+body.wf-in-onboarding #moduleSelect,
+body.wf-in-onboarding #cardCounter,
+body.wf-in-onboarding #wfUnifiedStrip,
+body.wf-in-onboarding #wfPeekBanner,
+body.wf-in-onboarding #wfHelpIntroTop,
+body.wf-in-onboarding #wfAudioBar {
+  display: none !important;
+}
+body.wf-in-onboarding .app-header {
+  justify-content: flex-end !important;
+  gap: 8px !important;
+}
 </style>
 </head>
 <body>
@@ -1837,9 +1851,8 @@ body.dark-mode .wf-audio-scrubber { accent-color: #FBBF24; }
           <div class="doorway-note">An offline, modular Castilian Spanish course built for real travel &mdash; study anywhere with no internet needed. Go online for purchase receipts, support or diagnostics, new add-on packs, and updates (chargeable; bug fixes are free for 12 months). Tap <strong>Quick Tour (Next &rarr;)</strong> to see how it works, or tap <strong>Printable PDF Manual</strong>.</div>
           <div class="doorway-note"><strong>Course Overview:</strong> 250 Castilian Spanish phrases across 10 modules, 100 Word Swapping stems (400 combinations), and optional Test Yourself checks &mdash; all open from the start.</div>
           <button id="obNext0" class="doorway-btn" type="button">Quick Tour (Next &rarr;)</button>
-          <div class="ob-actions">
+          <div class="ob-actions" style="grid-template-columns: 1fr;">
             <button id="obPaperBtn" class="ob-sec-btn" type="button">Printable PDF Manual</button>
-            <button id="obSkip0" class="ob-sec-btn" type="button">Skip to Phrases</button>
           </div>
         </div>
 
@@ -1855,9 +1868,8 @@ body.dark-mode .wf-audio-scrubber { accent-color: #FBBF24; }
           </div>
           <div class="doorway-note"><strong>&#10022; Note (Astrolabe):</strong> Tap the <strong>Note</strong> button at the top right of any card for fast, practical tips on Spanish manners and everyday use.</div>
           <button id="obNext1" class="doorway-btn" type="button">Next: Practice &amp; Test Yourself &rarr;</button>
-          <div class="ob-actions">
+          <div class="ob-actions" style="grid-template-columns: 1fr;">
             <button id="obBack1" class="ob-sec-btn" type="button">&larr; Back</button>
-            <button id="obSkip1" class="ob-sec-btn" type="button">Skip</button>
           </div>
         </div>
 
@@ -5997,6 +6009,18 @@ window.JW_REVIEW_CONTEXT = function () {
   return { app: 'Wayfarer Spanish PWA', screen: screen, locationId: locationId, theme: theme };
 };
 </script>
-<script src="./review_mode.js"></script>
+<script>
+(function () {
+  var dw = document.getElementById('doorwayView');
+  if (!dw) return;
+  function syncObChrome() {
+    var visible = !dw.classList.contains('hidden');
+    document.body.classList.toggle('wf-in-onboarding', visible);
+  }
+  syncObChrome();
+  new MutationObserver(syncObChrome).observe(dw, { attributes: true, attributeFilter: ['class'] });
+})();
+</script>
+<script src="./review_mode.js?v=2"></script>
 </body>
 </html>
