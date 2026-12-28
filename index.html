@@ -5949,5 +5949,54 @@ function closeWordSwapping() {
 })();
 </script>
 
+<script>
+window.JW_REVIEW_MODE_ENABLED = true;
+window.JW_REVIEW_CONTEXT = function () {
+  var theme = document.body.classList.contains('dark-mode') ? 'Night' : 'Day';
+  var screen = 'Phrase Card';
+  var locationId = 'Mod ' + (typeof activeModule !== 'undefined' ? activeModule : 1);
+
+  var wsEl = document.getElementById('wsContainer');
+  var dwEl = document.getElementById('doorwayView');
+  var menuEl = document.getElementById('menuOverlay');
+  var sheetEl = document.getElementById('wfSheetOverlay');
+
+  if (menuEl && !menuEl.classList.contains('hidden')) {
+    var mt = document.getElementById('menuTitle');
+    screen = (mt && mt.textContent ? mt.textContent.replace(/[^a-zA-Z0-9 /&-]/g, '').trim() : 'Menu');
+    locationId = 'Menu';
+  } else if (sheetEl && !sheetEl.classList.contains('hidden')) {
+    var st = document.getElementById('wfSheetTitle');
+    screen = (st && st.textContent ? st.textContent.replace(/[^a-zA-Z0-9 /&-]/g, '').trim() : 'Sheet');
+    locationId = 'Overlay';
+  } else if (wsEl && !wsEl.classList.contains('hidden')) {
+    screen = 'Word Swap';
+    var wsId = document.querySelector('#wsContainer .ws-stem-id');
+    locationId = (wsId && wsId.textContent) ? wsId.textContent.trim() : 'Word Swap';
+  } else if (dwEl && !dwEl.classList.contains('hidden')) {
+    if (!document.getElementById('obStep0').classList.contains('hidden')) {
+      screen = 'Onboarding'; locationId = 'Page 1';
+    } else if (!document.getElementById('obStep1').classList.contains('hidden')) {
+      screen = 'Onboarding'; locationId = 'Page 2';
+    } else if (!document.getElementById('obStep2').classList.contains('hidden')) {
+      screen = 'Onboarding'; locationId = 'Page 3';
+    } else if (!document.getElementById('obStepPhonetics').classList.contains('hidden')) {
+      screen = 'Onboarding'; locationId = 'Phonetics Guide';
+    } else {
+      screen = 'Onboarding'; locationId = 'Intro';
+    }
+  } else {
+    var cardNum = (typeof currentIndex !== 'undefined' ? currentIndex + 1 : 1);
+    var ctr = document.getElementById('cardCounter');
+    locationId = 'Mod ' + (typeof activeModule !== 'undefined' ? activeModule : 1) + ' Card ' + cardNum + (ctr && ctr.textContent ? ' (' + ctr.textContent.trim() + ')' : '');
+    if (typeof repliesOpen !== 'undefined' && repliesOpen) {
+      screen = 'Local Replies';
+    }
+  }
+
+  return { app: 'Wayfarer Spanish PWA', screen: screen, locationId: locationId, theme: theme };
+};
+</script>
+<script src="./review_mode.js"></script>
 </body>
 </html>
