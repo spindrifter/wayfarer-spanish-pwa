@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
-  <title>Wayfarer Spanish PWA</title>
+  <title>PWA Unified Build (25-12-2026)</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Wayfarer">
@@ -69,15 +69,17 @@ body {
   width: 100vw;
   max-width: 480px;
   margin: 0 auto;
+  padding-top: env(safe-area-inset-top);
 }
 
 .app-header {
-  flex: 0 0 48px;
+  flex: 0 0 auto;
+  min-height: 56px;
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 6px;
-  padding: 0 12px;
+  padding: 6px 12px;
   font-size: 12px;
   font-weight: 600;
   color: var(--text-muted);
@@ -85,16 +87,16 @@ body {
 }
 
 .mod-select {
-  flex: 1;
-  min-width: 0;
-  height: 32px;
+  flex: 1 1 135px;
+  min-width: 135px;
+  height: 44px;
   border-radius: 8px;
   border: 1px solid var(--border-color);
   background: var(--card-bg);
   color: var(--text-main);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
-  padding: 0 6px;
+  padding: 0 12px;
 }
 
 .milestone-bar {
@@ -427,7 +429,8 @@ html, body {
   align-items: center;
   justify-content: space-between;
   gap: 6px !important;
-  padding: 6px 0 !important;
+  padding: 8px 0 !important;
+  min-height: 56px !important;
   flex-wrap: nowrap !important;
   width: 100%;
 }
@@ -444,7 +447,10 @@ html, body {
 }
 
 .mod-select {
-  max-width: 132px;
+  height: 44px !important;
+  padding: 0 12px !important;
+  min-width: 135px !important;
+  max-width: 165px !important;
   overflow: hidden;
   text-overflow: ellipsis;
 }
@@ -1305,6 +1311,485 @@ body.dark-mode #gotItBtn {
   padding: 4px 0 6px;
 }
 
+
+/* === Wayfarer Unified Draft Layer (22-12-2026) === */
+/* Safe-area top bar & 44px minimum tap targets */
+.app-header {
+  padding-top: max(12px, env(safe-area-inset-top)) !important;
+  gap: 6px !important;
+}
+.mod-select, #menuBtn, #wsBackAlphaBtn, .mini-btn, .theme-btn {
+  min-height: 44px !important;
+}
+#mPreviewBtn, #mHintsBtn {
+  display: none !important;
+}
+
+/* Unified Toolbar Strip (Contents + Help toggle) */
+.wf-unified-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 6px 10px;
+  background: rgba(255, 248, 244, 0.45);
+  border-bottom: 1px solid rgba(95, 45, 34, 0.2);
+  flex-shrink: 0;
+}
+body.dark-mode .wf-unified-strip {
+  background: rgba(8, 35, 45, 0.72);
+  border-bottom: 1px solid rgba(120, 200, 218, 0.25);
+}
+.wf-strip-btn {
+  min-height: 36px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1.5px solid var(--border-color);
+  background: var(--card-bg);
+  color: var(--text-main);
+  font-size: 12.5px;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+.wf-strip-btn.active {
+  background: #1F1412;
+  color: #FBBF24;
+  border-color: #FBBF24;
+}
+body.dark-mode .wf-strip-btn.active {
+  background: #051B24;
+  color: #FBBF24;
+  border-color: #FBBF24;
+}
+
+/* Read-Only Peek Banner */
+.wf-peek-banner {
+  background: #FEF3C7;
+  color: #78350F;
+  border-bottom: 2px solid #D97706;
+  padding: 7px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-shrink: 0;
+}
+body.dark-mode .wf-peek-banner {
+  background: #451A03;
+  color: #FDE68A;
+  border-bottom-color: #FBBF24;
+}
+.wf-peek-exit {
+  border: 1.5px solid currentColor;
+  background: transparent;
+  color: inherit;
+  border-radius: 999px;
+  padding: 3px 9px;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+/* Inline i-icon dot with ~44px invisible thumb hit target */
+.wf-info-dot {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1.5px solid #8C2D19;
+  background: rgba(140, 45, 25, 0.14);
+  color: #8C2D19;
+  font-size: 11px;
+  font-weight: 800;
+  font-style: italic;
+  font-family: Georgia, serif;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+  user-select: none;
+  vertical-align: middle;
+  transition: transform 0.12s ease, background 0.15s ease;
+}
+body.dark-mode .wf-info-dot {
+  border-color: #FBBF24;
+  background: rgba(251, 191, 36, 0.16);
+  color: #FBBF24;
+}
+.wf-info-dot::before {
+  content: "";
+  position: absolute;
+  inset: -12px;
+  border-radius: 50%;
+}
+.wf-info-dot.open,
+.wf-info-dot:hover {
+  background: #8C2D19;
+  color: #FFF9F6;
+  transform: scale(1.08);
+}
+body.dark-mode .wf-info-dot.open,
+body.dark-mode .wf-info-dot:hover {
+  background: #FBBF24;
+  color: #051B24;
+}
+
+/* Opposite-Theme What It Does / Why It Helps Pop-Down (Locked DS Visual Standard) */
+.wf-help-pop {
+  margin-top: 8px;
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #051B24 0%, #144B5E 55%, #3690AA 100%);
+  color: #FFFFFF;
+  border: 2px solid #5BAEC4;
+  border-left: 6px solid #FBBF24;
+  font-size: 16.5px;
+  line-height: 1.48;
+  text-align: left;
+  box-shadow: 0 12px 28px rgba(5, 27, 36, 0.42);
+  user-select: text;
+}
+
+.wf-inline-ctrl { display:inline-flex; align-items:center; gap:6px; }
+.wf-help-wrap { position:relative; }
+.wf-inline-host { display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+.wf-inline-host .wf-help-pop { width:100%; margin-top:6px; }
+
+.wf-help-pop.hidden { display: none !important; }
+.wf-help-pop p { margin: 0 0 8px 0; color: #FFFFFF; }
+.wf-help-pop p:last-child { margin-bottom: 0; }
+.wf-help-pop strong {
+  color: #FDE68A;
+  font-weight: 800;
+  display: block;
+  font-size: 12.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 2px;
+}
+body.dark-mode .wf-help-pop {
+  background: linear-gradient(135deg, #FFEDD5 0%, #FDBA74 100%);
+  color: #1F1412;
+  border: 2px solid #FB923C;
+  border-left: 6px solid #EA580C;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.62);
+}
+body.dark-mode .wf-help-pop p { color: #1F1412; }
+body.dark-mode .wf-help-pop strong { color: #9A3412; }
+
+/* Unified Drawer / Modal for Table of Contents, Pre-Test Transition, Progress & All-Help */
+.wf-sheet-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  background: rgba(5, 27, 36, 0.62);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: env(safe-area-inset-top) 0 0 0;
+}
+.wf-sheet-overlay.hidden { display: none !important; }
+.wf-sheet {
+  width: 100%;
+  max-width: 480px;
+  max-height: 92dvh;
+  background: var(--card-bg);
+  color: var(--text-main);
+  border-radius: 20px 20px 0 0;
+  border-top: 2px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  user-select: text;
+}
+.wf-sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border-color);
+  flex-shrink: 0;
+}
+.wf-sheet-title {
+  font-size: 17px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.wf-sheet-close {
+  min-height: 40px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: none;
+  background: #EA580C;
+  color: #FFFFFF;
+  font-size: 13.5px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.wf-sheet-body {
+  padding: 14px 16px max(24px, env(safe-area-inset-bottom)) 16px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* TOC Cards & Banners */
+.wf-note-box {
+  background: rgba(140, 45, 25, 0.08);
+  border-left: 4px solid #8C2D19;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+body.dark-mode .wf-note-box {
+  background: rgba(251, 191, 36, 0.12);
+  border-left-color: #FBBF24;
+}
+.wf-sec-card {
+  border: 1.5px solid var(--border-color);
+  border-radius: 14px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: rgba(255,255,255,0.45);
+}
+body.dark-mode .wf-sec-card {
+  background: rgba(8, 35, 45, 0.55);
+}
+.wf-sec-head {
+  font-size: 14px;
+  font-weight: 800;
+  color: #8C2D19;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+body.dark-mode .wf-sec-head { color: #FBBF24; }
+.wf-mod-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border-color);
+  background: var(--card-bg);
+}
+.wf-mod-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.wf-mod-name { font-size: 13.5px; font-weight: 800; }
+.wf-mod-sub { font-size: 11.5px; color: var(--text-muted); }
+.wf-mod-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.wf-pill-btn {
+  min-height: 36px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1.5px solid var(--border-color);
+  background: var(--card-bg);
+  color: var(--text-main);
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.wf-pill-btn.primary {
+  background: #1F1412;
+  color: #FBBF24;
+  border-color: #FBBF24;
+}
+body.dark-mode .wf-pill-btn.primary {
+  background: #051B24;
+  color: #FBBF24;
+  border-color: #FBBF24;
+}
+.wf-test-banner {
+  border-radius: 10px;
+  padding: 10px 12px;
+  border: 1.5px dashed #8C2D19;
+  background: rgba(140, 45, 25, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+body.dark-mode .wf-test-banner {
+  border-color: #FBBF24;
+  background: rgba(251, 191, 36, 0.11);
+}
+.wf-prog-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-top: 6px;
+}
+.wf-prog-stat {
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 8px;
+  text-align: center;
+  background: var(--card-bg);
+}
+.wf-prog-num { font-size: 17px; font-weight: 900; color: #8C2D19; }
+body.dark-mode .wf-prog-num { color: #FBBF24; }
+.wf-prog-lbl { font-size: 11px; color: var(--text-muted); font-weight: 700; }
+
+/* Inline Help Row helper */
+.wf-inline-help-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.wf-help-all-item {
+  border-radius: 14px;
+  overflow: hidden;
+}
+.wf-help-all-title {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--text-main);
+  margin-bottom: 4px;
+}
+
+
+/* === Wayfarer Synced Guided Tour (Mirrored from DS Visual Standard) === */
+.wf-help-intro {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 9px 12px;
+  margin: 0 10px 6px 10px;
+  border-radius: 11px;
+  background: rgba(140, 45, 25, 0.12);
+  border: 1.5px solid #8C2D19;
+  border-left: 5px solid #8C2D19;
+  color: var(--text-main);
+  font-size: 12.5px;
+  line-height: 1.38;
+  font-weight: 500;
+}
+body.dark-mode .wf-help-intro {
+  background: rgba(251, 191, 36, 0.14);
+  border-color: #FBBF24;
+  border-left-color: #FBBF24;
+}
+.wf-help-intro .wf-info-dot {
+  pointer-events: none;
+  width: 18px;
+  height: 18px;
+  font-size: 10px;
+  margin-top: 1px;
+}
+.wf-help-intro .wf-info-dot::before { content: none; }
+
+.wf-audio-bar {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 11px;
+  margin: 0 10px 6px 10px;
+  border-radius: 12px;
+  background: var(--glass-strong, rgba(255, 250, 246, 0.62));
+  border: 1px solid #8C2D19;
+  color: var(--text-main);
+}
+body.dark-mode .wf-audio-bar {
+  background: rgba(17, 69, 87, 0.85);
+  border-color: #FBBF24;
+}
+.wf-audio-play-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1.5px solid #8C2D19;
+  background: #8C2D19;
+  color: #FBBF24;
+  font-size: 13px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  line-height: 1;
+  padding-left: 2px;
+}
+body.dark-mode .wf-audio-play-btn {
+  border-color: #FBBF24;
+  background: #FBBF24;
+  color: #051B24;
+}
+.wf-audio-play-btn.playing { padding-left: 0; }
+.wf-audio-meta {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.wf-audio-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--text-main);
+}
+.wf-audio-sub {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+.wf-tour-status {
+  font-size: 10.5px;
+  color: #8C2D19;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+body.dark-mode .wf-tour-status { color: #FBBF24; }
+.wf-audio-scrubber {
+  width: 100%;
+  height: 5px;
+  accent-color: #8C2D19;
+  cursor: pointer;
+}
+body.dark-mode .wf-audio-scrubber { accent-color: #FBBF24; }
+
+.wf-tour-spot {
+  position: relative;
+  z-index: 6;
+  box-shadow: 0 0 0 2.5px #FBBF24, 0 0 18px rgba(251, 191, 36, 0.55) !important;
+  border-radius: 12px;
+  transition: box-shadow 0.25s ease;
+}
+
 </style>
 </head>
 <body>
@@ -1340,6 +1825,7 @@ body.dark-mode #gotItBtn {
     <section id="doorwayView" class="doorway">
       <div class="doorway-card">
         <div class="doorway-logo">&#9737; WAYFARER &bull; CASTILIAN SPANISH</div>
+        <div style="font-size:12px;font-weight:700;letter-spacing:0.04em;color:var(--text-muted);margin:-4px 0 8px 0;">part of juswundering</div>
         <div class="ob-dots">
           <span class="ob-dot active" data-ob-dot="0"></span>
           <span class="ob-dot" data-ob-dot="1"></span>
@@ -1348,13 +1834,13 @@ body.dark-mode #gotItBtn {
 
         <div id="obStep0" class="ob-step">
           <h1 class="doorway-title">Welcome to Wayfarer</h1>
-          <div class="doorway-note">An offline Castilian Spanish course built for real travel &mdash; study anywhere with no internet needed. Go online only for updates, purchase receipts, support, or diagnostics. Tap <strong>Quick Tour (Next &rarr;)</strong> to see how it works, or tap <strong>Printable PDF Manual</strong>.</div>
-          <div class="doorway-note"><strong>Course Modes:</strong> Pick <strong>Quick Start (100 curated phrases)</strong> for a fast start, or <strong>Full Expedition (all 250 phrases)</strong> for complete mastery. All 10 modules and Word Swapping are open from the start.</div>
+          <div class="doorway-note">An offline, modular Castilian Spanish course built for real travel &mdash; study anywhere with no internet needed. Go online for purchase receipts, support or diagnostics, new add-on packs, and updates (chargeable; bug fixes are free for 12 months). Tap <strong>Quick Tour (Next &rarr;)</strong> to see how it works, or tap <strong>Printable PDF Manual</strong>.</div>
+          <div class="doorway-note"><strong>Course Modes:</strong> Short of time? Start with <strong>Core (100 essential phrases)</strong> and finish the rest later. Ready for the complete course? Pick <strong>Full Path (all 250 phrases)</strong>. All 10 modules and Word Swapping are open from the start.</div>
           <div class="tier-box">
-            <div class="tier-label"><span>Course Mode</span><span id="tierBadge">Full Expedition (250)</span></div>
+            <div class="tier-label"><span>Course Mode</span><span id="tierBadge">Full Path (250)</span></div>
             <div class="tier-pills" role="group" aria-label="Course Mode">
-              <button class="tier-pill" type="button" data-tier="100">Quick Start (100)</button>
-              <button class="tier-pill active" type="button" data-tier="250">Full Expedition (250)</button>
+              <button class="tier-pill" type="button" data-tier="100">Core (100)</button>
+              <button class="tier-pill active" type="button" data-tier="250">Full Path (250)</button>
             </div>
             <div id="tierSubline" class="tier-sub">All 250 phrases (25/mod), 100 Word Swapping stems, and optional Test Yourself (20Q).</div>
           </div>
@@ -1367,7 +1853,7 @@ body.dark-mode #gotItBtn {
 
         <div id="obStep1" class="ob-step hidden">
           <h1 class="doorway-title">How to Read &amp; Listen</h1>
-          <div class="doorway-note"><strong>See It, Hear It, Speak It:</strong> Read the English first, watch the Spanish and its phonetic guide sweep in, then follow the gold highlight across each syllable with studio Castilian audio. Slide the speed from 0.50x to 1.50x anytime &mdash; slow down to hear every syllable, or speed up for natural pace.</div>
+          <div class="doorway-note"><strong>See It, Hear It, Speak It:</strong> Every card shows the English first and pauses so you can recall the phrase yourself. Then the Spanish and timed phonetics sweep in, syllable by syllable, with gold highlights and studio Castilian audio. Slide the speed from 0.50x to 1.50x anytime.</div>
           <div class="doorway-note" style="text-align:center;">
             <div style="font-weight:700;margin-bottom:5px;">Sample: Buenos d&iacute;as. &mdash; <span id="obSamplePhon" style="font-family:monospace;"><span class="ob-syl phon-syl">BWEH</span>&bull;<span class="ob-syl phon-syl">nos</span> <span class="ob-syl phon-syl">DEE</span>&bull;<span class="ob-syl phon-syl">as.</span></span></div>
             <div style="display:flex;gap:8px;margin-top:6px;">
@@ -1397,6 +1883,14 @@ body.dark-mode #gotItBtn {
           <div class="doorway-note"><strong>Smart Review &amp; Bookmarks:</strong> Tap <strong>Needs Practice</strong> to keep listening right on the card, <strong>Got It</strong> to move on, or <strong>&#9733; Bookmark</strong> to save personal favorites. Smart Review tracks every card in the background and brings it back when due.</div>
           <div class="doorway-note"><strong>Local Replies:</strong> Tap <strong>Play Local Replies</strong> on any card to hear what Spaniards actually say back in real conversation.</div>
           <div class="doorway-note"><strong>Word Swapping &amp; Test Yourself:</strong> Word Swapping is open from the start (50 stems / 200 combinations in Quick Start; 100 stems / 400 combinations in Full Expedition). Take the optional <strong>Test Yourself</strong> check anytime (10 questions in Quick Start, 20 in Full Expedition).</div>
+          <div class="doorway-note" style="text-align:center;">
+            <div style="font-weight:700;margin-bottom:4px;">Word Swap Sample: Disculpe, tengo <span id="obWsSlot" style="text-decoration:underline;">una pregunta</span>.</div>
+            <div id="obWsEng" style="font-size:12px;opacity:0.85;margin-bottom:6px;">Excuse me, I have a question.</div>
+            <div style="display:flex;gap:8px;">
+              <button id="obWsSampleBtn0" class="ob-sec-btn" style="flex:1;font-weight:700;min-height:40px;" type="button">&#9654; una pregunta</button>
+              <button id="obWsSampleBtn1" class="ob-sec-btn" style="flex:1;font-weight:700;min-height:40px;" type="button">&#9654; un problema</button>
+            </div>
+          </div>
           <button id="startModBtn" class="doorway-btn" type="button">Start Learning &rarr;</button>
           <div class="ob-actions">
             <button id="obBack2" class="ob-sec-btn" type="button">&larr; Back</button>
@@ -1486,7 +1980,8 @@ body.dark-mode #gotItBtn {
         <span style="font-size:12px;font-weight:700;color:var(--text-muted);">Speed</span>
         <input id="wsSpeedSlider" type="range" min="0.50" max="1.50" step="0.10" value="1.00" style="flex:1;">
       </div>
-      <button id="wsPlayBtn" class="doorway-btn" type="button">&#9654; Listen (1.00x)</button>
+      <div id="wsAudioStatus" style="font-size:12px;color:var(--text-muted);text-align:center;min-height:16px;margin-bottom:4px;"></div>
+        <button id="wsPlayBtn" class="doorway-btn" type="button">&#9654; Listen (1.00x)</button>
       <div class="ws-nav-row">
         <button id="wsPrevBtn" class="nav-btn" type="button">&larr;</button>
         <button id="wsNextBtn" class="nav-btn" type="button">&rarr;</button>
@@ -3034,7 +3529,7 @@ function updateTierUI() {
   });
   const badge = document.getElementById('tierBadge');
   const sub = document.getElementById('tierSubline');
-  if (badge) badge.textContent = t === 100 ? 'Quick Start (100)' : 'Full Expedition (250)';
+  if (badge) badge.textContent = t === 100 ? 'Core (100)' : 'Full Path (250)';
   if (sub) {
     sub.textContent = t === 100
       ? '10 phrases/module + Card 11 preview, 50 Word Swapping stems, and optional Test Yourself (10Q).'
@@ -3256,9 +3751,9 @@ async function refreshStatusPills() {
   }
   if (milestoneStatus) {
     if (tier === 100) {
-      milestoneStatus.textContent = 'Quick Start (100) | 50 Swappables Open | Test Yourself (10Q)';
+      milestoneStatus.textContent = 'Core (100) | 50 Swappables Open | Test Yourself (10Q)';
     } else {
-      milestoneStatus.textContent = 'Full Expedition (250) | 100 Swappables Open | Test Yourself (20Q)';
+      milestoneStatus.textContent = 'Full Path (250) | 100 Swappables Open | Test Yourself (20Q)';
     }
   }
 }
@@ -3326,7 +3821,7 @@ function renderCard(index) {
     const b = document.createElement('div');
     b.id = 'teaserBanner';
     b.className = 'teaser-banner';
-    b.innerHTML = '<strong>Card 11 Preview (Locked)</strong><br>Upgrade to Full Expedition (250) to unlock this and 14 more phrases in this module, plus 50 more Word Swapping stems.<button id="teaserUpgradeBtn" class="teaser-upgrade-btn" type="button">Upgrade to Full Expedition (250)</button>';
+    b.innerHTML = '<strong>Card 11 Preview (Locked)</strong><br>Upgrade to Full Path (250) to unlock this and 14 more phrases in this module, plus 50 more Word Swapping stems.<button id="teaserUpgradeBtn" class="teaser-upgrade-btn" type="button">Upgrade to Full Path (250)</button>';
     stageInner.appendChild(b);
     const ub = document.getElementById('teaserUpgradeBtn');
     if (ub) ub.onclick = async () => {
@@ -3687,7 +4182,9 @@ function buildMcqPool(checkId) {
 
 async function launchMilestoneCheck(forcedCheckId) {
   const tier = getStudyTier();
-  const checkId = tier === 100 ? 'quickstart' : 'final';
+  const checkId = (forcedCheckId && MILESTONE_CHECKS[forcedCheckId])
+    ? forcedCheckId
+    : (tier === 100 ? 'quickstart' : 'final');
   const cfg = MILESTONE_CHECKS[checkId];
   const gateMod = cfg.afterModule;
   const unlocked = true;
@@ -3768,7 +4265,7 @@ async function openReadinessModal() {
     <div class="stat-line"><span>Mastered Phrases</span><strong>${r.graduatedCount}</strong></div>
     <div class="stat-line"><span>Needs Practice</span><strong>${r.needsPracticeCount}</strong></div>
     <div class="stat-line"><span>★ Bookmarks</span><strong>${r.bookmarkCount}</strong></div>
-    <div class="stat-line"><span>Bonus Word Swapping</span><button id="openWsFromReadiness" class="mini-btn" type="button">Open Word Swapping</button></div>
+    <div class="stat-line"><span>Word Swapping</span><button id="openWsFromReadiness" class="mini-btn" type="button">Open Word Swapping</button></div>
     <button id="reviseKnownBtn" class="ob-sec-btn" style="width:100%;margin-top:12px;" type="button">Review Cards I Already Know</button>
     <button id="printReadinessBtn" class="doorway-btn" style="margin-top:10px;" type="button">Save / Print Progress PDF</button>
   `;
@@ -3886,6 +4383,25 @@ if (closeModalBtn) closeModalBtn.addEventListener('click', () => {
       }
     }
   });
+  function bindObWsSample(btnId, swapIdx) {
+    const btn = document.getElementById(btnId);
+    if (!btn) return;
+    btn.addEventListener('click', async () => {
+      if (typeof WS_STEMS === 'undefined' || !WS_STEMS[0]) return;
+      const stem = WS_STEMS[0];
+      const swap = stem.swaps && stem.swaps[swapIdx];
+      if (!swap) return;
+      const slotEl = document.getElementById('obWsSlot');
+      const engEl = document.getElementById('obWsEng');
+      if (slotEl) slotEl.textContent = swap.es;
+      if (engEl) engEl.textContent = stem.en.replace('{s}', swap.en);
+      if (typeof wsPlaySwap === 'function') {
+        await wsPlaySwap(swap, stem);
+      }
+    });
+  }
+  bindObWsSample('obWsSampleBtn0', 0);
+  bindObWsSample('obWsSampleBtn1', 2);
   const pb = document.getElementById('obPaperBtn');
   if (pb) pb.addEventListener('click', () => {
     modalTitle.textContent = 'Printable PDF Field Manual';
@@ -4036,7 +4552,7 @@ if ('serviceWorker' in navigator) {
         body.innerHTML = `
           <div class="menu-list">
             <button id="mTierBtn" class="menu-item-btn" type="button">
-              <span>🎯 Mode: ${getStudyTier() === 100 ? 'Quick Start (100)' : 'Full Expedition (250)'}</span>
+              <span>🎯 Mode: ${getStudyTier() === 100 ? 'Core (100)' : 'Full Path (250)'}</span>
               <span class="menu-item-sub">Switch Quick Start / Full Expedition</span>
             </button>
             <button id="mThemeBtn" class="menu-item-btn" type="button">
@@ -4079,6 +4595,7 @@ if ('serviceWorker' in navigator) {
         applyLiveHintsState();
         const mReset = document.getElementById('mResetBtn');
         if (mReset) mReset.onclick = async () => {
+          if (!confirm('Reset all saved Wayfarer progress, stars, and test results? This cannot be undone.')) return;
           try { localStorage.clear(); } catch (e) {}
           try {
             if (typeof Storage !== 'undefined' && Storage.db) {
@@ -4191,15 +4708,134 @@ let wsSwapIdx = 0;
 let wsSpeed = 1.00;
 let wsAudio = null;
 
-function wsPlayClip(clipFile) {
+const wsBufferCache = {};
+const wsWavUrlCache = {};
+let wsAudioCtx = null;
+
+function wsBlockToFile(b, modNum) {
+  if (b === 's009') return './ws_stem_009.flac';
+  if (b === 'ex') {
+    const m = Number(modNum);
+    if (m === 1 || m === 2) return './ws_ex_m1_2.flac';
+    if (Number.isFinite(m) && m >= 3 && m <= 10) return './ws_ex_m' + m + '.flac';
+    return null;
+  }
+  const n = Number(b);
+  if (Number.isFinite(n) && n >= 1 && n <= 10) {
+    return './ws_block_' + String(n).padStart(2, '0') + '.flac';
+  }
+  return null;
+}
+
+function wsSliceToWavUrl(audioBuf, startSec, durSec) {
+  const sr = audioBuf.sampleRate;
+  const startIdx = Math.max(0, Math.floor((startSec || 0) * sr));
+  const len = Math.max(1, Math.min(audioBuf.length - startIdx, Math.floor((durSec || 1.5) * sr)));
+  const numCh = audioBuf.numberOfChannels;
+  const bytesPerSample = 2;
+  const dataSize = len * numCh * bytesPerSample;
+  const buf = new ArrayBuffer(44 + dataSize);
+  const view = new DataView(buf);
+  const writeStr = (off, s) => { for (let i = 0; i < s.length; i++) view.setUint8(off + i, s.charCodeAt(i)); };
+  writeStr(0, 'RIFF');
+  view.setUint32(4, 36 + dataSize, true);
+  writeStr(8, 'WAVE');
+  writeStr(12, 'fmt ');
+  view.setUint32(16, 16, true);
+  view.setUint16(20, 1, true);
+  view.setUint16(22, numCh, true);
+  view.setUint32(24, sr, true);
+  view.setUint32(28, sr * numCh * bytesPerSample, true);
+  view.setUint16(32, numCh * bytesPerSample, true);
+  view.setUint16(34, 16, true);
+  writeStr(36, 'data');
+  view.setUint32(40, dataSize, true);
+  let pos = 44;
+  for (let i = 0; i < len; i++) {
+    for (let ch = 0; ch < numCh; ch++) {
+      let s = audioBuf.getChannelData(ch)[startIdx + i] || 0;
+      if (s > 1) s = 1; else if (s < -1) s = -1;
+      view.setInt16(pos, s < 0 ? s * 0x8000 : s * 0x7FFF, true);
+      pos += 2;
+    }
+  }
+  return URL.createObjectURL(new Blob([buf], { type: 'audio/wav' }));
+}
+
+function wsStopAllAudio() {
   if (wsAudio) { try { wsAudio.pause(); wsAudio.currentTime = 0; } catch (e) {} }
-  if (!clipFile) return;
-  const p = new Audio('./audio/ws/' + clipFile);
-  wsAudio = p;
-  p.preservesPitch = true;
-  p.defaultPlaybackRate = wsSpeed;
-  p.playbackRate = wsSpeed;
-  p.play().catch(() => {});
+  if ('speechSynthesis' in window) { try { window.speechSynthesis.cancel(); } catch (e) {} }
+}
+
+function wsSpeakFallback(text) {
+  if (!('speechSynthesis' in window) || !text) return;
+  try {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'es-ES';
+    u.rate = Math.min(1.5, Math.max(0.5, wsSpeed));
+    window.speechSynthesis.speak(u);
+  } catch (e) {}
+}
+
+function wsSetStatus(msg) {
+  const el = document.getElementById('wsAudioStatus');
+  if (el) el.textContent = msg || '';
+}
+
+async function wsLoadBlockBuffer(url) {
+  if (wsBufferCache[url]) return wsBufferCache[url];
+  if (!wsAudioCtx) {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) throw new Error('No AudioContext');
+    wsAudioCtx = new AC();
+  }
+  if (wsAudioCtx.state === 'suspended') {
+    try { await wsAudioCtx.resume(); } catch (e) {}
+  }
+  const res = await fetch(url);
+  if (!res.ok) throw new Error('FLAC not found: ' + url);
+  const ab = await res.arrayBuffer();
+  const decoded = await wsAudioCtx.decodeAudioData(ab.slice(0));
+  wsBufferCache[url] = decoded;
+  return decoded;
+}
+
+async function wsPlaySwap(swap, stem) {
+  wsStopAllAudio();
+  if (!swap || !stem) return;
+  const fullEs = wsRenderTemplate(stem.es, swap.es, false);
+  const file = wsBlockToFile(swap.b, stem.mod);
+  if (!file) {
+    wsSetStatus('Spoken preview (device voice)');
+    wsSpeakFallback(fullEs);
+    return;
+  }
+  const cacheKey = file + '|' + swap.start + '|' + swap.dur;
+  try {
+    let wavUrl = wsWavUrlCache[cacheKey];
+    if (!wavUrl) {
+      const buf = await wsLoadBlockBuffer(file);
+      wavUrl = wsSliceToWavUrl(buf, swap.start, swap.dur);
+      wsWavUrlCache[cacheKey] = wavUrl;
+    }
+    if (!wsAudio) {
+      wsAudio = new Audio();
+    }
+    wsAudio.src = wavUrl;
+    wsAudio.preservesPitch = true;
+    wsAudio.mozPreservesPitch = true;
+    wsAudio.webkitPreservesPitch = true;
+    wsAudio.defaultPlaybackRate = wsSpeed;
+    wsAudio.playbackRate = wsSpeed;
+    wsSetStatus(swap.b === 'ex' ? 'Playing base example FLAC (' + wsSpeed.toFixed(2) + 'x)' : 'Playing FLAC ' + file.replace('./', '') + ' (' + wsSpeed.toFixed(2) + 'x)');
+    await wsAudio.play();
+  } catch (e) {
+    wsSetStatus(swap.b === 'ex'
+      ? 'Base example FLAC stays embedded in Drive WS builds until final assembly — using device voice preview.'
+      : 'FLAC file not alongside preview — using device voice preview.');
+    wsSpeakFallback(fullEs);
+  }
 }
 
 function wsRenderTemplate(tpl, val, wrapSpan) {
@@ -4217,11 +4853,12 @@ function wsRenderTemplate(tpl, val, wrapSpan) {
 
 
 function getActiveWsStems() {
-  if (getStudyTier() === 100) {
+  const isCore = (window.wfState && window.wfState.coreMode) || (typeof getStudyTier === 'function' && getStudyTier() === 100);
+  if (isCore) {
     const counts = {};
     return WS_STEMS.filter((s) => {
       counts[s.mod] = (counts[s.mod] || 0) + 1;
-      return counts[s.mod] <= 5;
+      return counts[s.mod] <= 4;
     });
   }
   return WS_STEMS;
@@ -4256,11 +4893,11 @@ function wsRenderCard(autoPlay) {
   });
   document.getElementById('wsPrevBtn').disabled = (wsStemIdx === 0);
   document.getElementById('wsNextBtn').disabled = (wsStemIdx === getActiveWsStems().length - 1);
-  if (autoPlay && w && w.clipFile) wsPlayClip(w.clipFile);
+  if (autoPlay && w && s) { wsPlaySwap(w, s); if (typeof window.wfRecordWordSwap === 'function') window.wfRecordWordSwap(s.mod, s.id); }
 }
 
 async function openWordSwapping() {
-  // Word Swapping is open from the start in both Quick Start (50 stems) and Full Expedition (100 stems).
+  // Word Swapping is open from the start in both Core Mode (40 stems) and Full Expedition (100 stems).
   const mainVp = document.querySelector('.viewport-container');
   const wsVp = document.getElementById('wsContainer');
   if (mainVp) mainVp.classList.add('hidden');
@@ -4287,7 +4924,8 @@ function closeWordSwapping() {
     });
     sel.onchange = () => {
       const m = Number(sel.value);
-      const idx = WS_STEMS.findIndex((x) => x.mod === m);
+      const stems = getActiveWsStems();
+      const idx = stems.findIndex((x) => x.mod === m);
       if (idx >= 0) { wsStemIdx = idx; wsSwapIdx = 0; wsRenderCard(false); }
     };
   }
@@ -4295,8 +4933,13 @@ function closeWordSwapping() {
   if (backBtn) backBtn.onclick = closeWordSwapping;
   const playBtn = document.getElementById('wsPlayBtn');
   if (playBtn) playBtn.onclick = () => {
-    const w = WS_STEMS[wsStemIdx].swaps[wsSwapIdx];
-    if (w && w.clipFile) wsPlayClip(w.clipFile);
+    const stems = getActiveWsStems();
+    const s = stems[wsStemIdx] || stems[0];
+    const w = s && s.swaps[wsSwapIdx];
+    if (w && s) {
+      wsPlaySwap(w, s);
+      if (typeof window.wfRecordWordSwap === 'function') window.wfRecordWordSwap(s.mod, s.id);
+    }
   };
   const sl = document.getElementById('wsSpeedSlider');
   if (sl) sl.oninput = (e) => {
@@ -4307,6 +4950,1053 @@ function closeWordSwapping() {
   if (prevBtn) prevBtn.onclick = () => { if (wsStemIdx > 0) { wsStemIdx--; wsSwapIdx = 0; wsRenderCard(false); } };
   const nextBtn = document.getElementById('wsNextBtn');
   if (nextBtn) nextBtn.onclick = () => { if (wsStemIdx < getActiveWsStems().length - 1) { wsStemIdx++; wsSwapIdx = 0; wsRenderCard(false); } };
+})();
+</script>
+
+
+  <!-- Wayfarer Unified Sheet Overlay (Contents / Pre-Test / Unified Progress / Help Guide) -->
+  <div id="wfSheetOverlay" class="wf-sheet-overlay hidden" role="dialog" aria-modal="true">
+    <div class="wf-sheet">
+      <div class="wf-sheet-head">
+        <div class="wf-sheet-title" id="wfSheetTitle">&#9737; Table of Contents</div>
+        <button id="wfSheetCloseBtn" class="wf-sheet-close" type="button">Close</button>
+      </div>
+      <div id="wfSheetBody" class="wf-sheet-body"></div>
+    </div>
+  </div>
+
+
+<script>
+/* === Wayfarer Unified Draft Layer (22-12-2026) ===
+   Implements:
+   - Front Table of Contents (Sections 1-4, Self-Test banners, Word Swap after Section 4)
+   - Controlled Soft Lock + Read-Only Peek (zero progress/results/bookmarks/grading while peeking)
+   - Pre-Test Transition Screen (Phrases + Local Replies required before Self-Test unlocks)
+   - Unified My Progress (Phrases + Self-Tests + Word Swap per module, unique cards max 250)
+   - Single-tap opposite-theme inline i-icon Help pop-downs (Help: All Open removed)
+*/
+(function() {
+  const MOD_TITLES = {
+    1: "Greetings & Polite Essentials",
+    2: "Getting Around & Directions",
+    3: "Food, Cafes & Ordering",
+    4: "Hotels & Accommodation",
+    5: "Shopping & Payments",
+    6: "Emergencies & Health",
+    7: "Numbers, Time & Dates",
+    8: "Everyday Social Chat",
+    9: "Transport & Tickets",
+    10: "Making Plans & Local Life"
+  };
+
+  const SECTIONS = [
+    { id: 1, title: "Section 1 · Modules 1–3", mods: [1, 2, 3], testLabel: "Section 1 Self-Test (After Module 3)" },
+    { id: 2, title: "Section 2 · Modules 4–6", mods: [4, 5, 6], testLabel: "Section 2 Self-Test (After Module 6)" },
+    { id: 3, title: "Section 3 · Modules 7–9", mods: [7, 8, 9], testLabel: "Section 3 Self-Test (After Module 9)" },
+    { id: 4, title: "Section 4 · Module 10",     mods: [10],      testLabel: "Section 4 Final Self-Test (After Module 10)" }
+  ];
+
+  // Every control location mapped to What it does / Why it helps (single source for App + Walkthrough)
+  const HELP_ITEMS = [
+    {
+      id: "toc",
+      title: "Table of Contents",
+      what: "Opens Sections 1–4 (Modules 1–10), Self-Test checkpoints, and Word Swap Practice in one clear map.",
+      why: "Shows the exact study order (Phrases, then Self-Tests, then Word Swap) so you never feel lost."
+    },
+    {
+      id: "coreSwitch",
+      title: "All / Core Switch",
+      what: "Switches between the Full Path (all 250 phrases and 100 Word Swapping stems) and Core mode (100 essential phrases and 40 Core stems).",
+      why: "Helps busy travellers focus on the highest-value phrases fast, and unlocks the next module after 10 Core Got Its when Core mode is on."
+    },
+    {
+      id: "softLockPeek",
+      title: "Soft Lock & Read-Only Peek",
+      what: "Keeps the next module locked until the current module is complete (25 Full Path, or 10 Core in Core mode). Locked modules still offer Peek.",
+      why: "Guides steady progress while letting you check an urgent locked phrase anytime with zero saved progress, results, bookmarks, or grading."
+    },
+    {
+      id: "moduleSelect",
+      title: "Module Selector",
+      what: "Lists Modules 01 through 10 at the top bar.",
+      why: "Shows where you are immediately and makes jumping between unlocked modules one tap."
+    },
+    {
+      id: "bookmarks",
+      title: "Bookmarks",
+      what: "Saves personal favourite phrases with a star. Counts only your stars — never mixes with Needs Practice.",
+      why: "Keeps tricky or high-value phrases easy to find again right before a real conversation."
+    },
+    {
+      id: "audioSpeed",
+      title: "Listen & Pitch-Locked Speed Slider",
+      what: "Plays native Castilian FLAC audio with moving gold syllable highlights. Slide from 0.50x to 1.50x anytime.",
+      why: "Lets you slow down tricky syllables without robotic or distorted voices."
+    },
+    {
+      id: "localReplies",
+      title: "Local Replies (Responses)",
+      what: "Opens realistic replies locals may say back, with spoken audio on dark slate cards and an orange Close button.",
+      why: "Prepares you for both sides of a real conversation. Both phrases and Local Replies must be marked Got It before a section Self-Test unlocks."
+    },
+    {
+      id: "astrolabeNote",
+      title: "Note (Astrolabe Icon)",
+      what: "Opens a short practical note on Spanish etiquette and everyday use inside each card.",
+      why: "Helps you sound polite and natural in Spain. The Astrolabe stays your in-app Wayfarer icon while the Bonsai stays the juswundering logo."
+    },
+    {
+      id: "grading",
+      title: "Got It / Needs Practice",
+      what: "Marks whether you know the phrase. Needs Practice keeps you on the card to listen again; Got It saves unique progress and advances.",
+      why: "Repeated practice never double-counts above 250 unique phrases."
+    },
+    {
+      id: "selfTest",
+      title: "Section Self-Tests",
+      what: "Short checkpoint quizzes placed after Modules 3, 6, 9, and 10, always before Word Swap.",
+      why: "Confirms real two-way readiness before moving forward. Once unlocked, you can retake any Self-Test anytime."
+    },
+    {
+      id: "wordSwap",
+      title: "Word Swapping (100 Stems / 400 Swaps)",
+      what: "Lets you swap words inside useful phrase patterns and hear each spoken sentence aloud. 40 stems are marked Core (4 per module).",
+      why: "Multiplies what you can say immediately for cafes, hotels, shops, and transport."
+    },
+    {
+      id: "progress",
+      title: "Unified My Progress",
+      what: "Shows Phrases, Self-Tests, and Word Swap together for every module, counting unique cards only.",
+      why: "Gives one honest picture of your readiness across the entire course."
+    },
+    {
+      id: "helpToggle",
+      title: "Single-Tap Inline Help (i Icons)",
+      what: "Tap any small circled i icon next to a control to open its What it does / Why it helps note. Tap outside to close it.",
+      why: "Every box flips to the opposite theme (Deep Teal in Day Mode, warm Apricot in Night Mode) so it clearly stands out."
+    },
+    {
+      id: "themeReset",
+      title: "Day / Night Mode & Reset Protection",
+      what: "Switches between soft Apricot Day Mode and Deep Teal Night Mode. Reset Progress asks for confirmation before clearing saved work.",
+      why: "Comfortable in bright daylight or low light, and protects your progress from accidental taps."
+    }
+  ];
+
+  // Unified state persisted gently in localStorage (safe fallback if blocked)
+  const WF_KEY = "wayfarer_unified_state_v1";
+  let wfState = {
+    peekModule: null,
+    coreMode: false,
+    // Example structure storing unique got-it counts per module for preview verification
+    modPhrasesGotIt: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0, 8: 0, 9: 0, 10: 0 },
+    modRepliesGotIt: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0, 8: 0, 9: 0, 10: 0 },
+    modWordSwapDone: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0, 8: 0, 9: 0, 10: 0 },
+    sectionTestPassed: { 1: false, 2: false, 3: false, 4: false }
+  };
+
+  try {
+    const saved = JSON.parse(localStorage.getItem(WF_KEY) || "null");
+    if (saved && typeof saved === "object") {
+      wfState = Object.assign(wfState, saved);
+    }
+  } catch (e) {}
+
+  function saveWfState() {
+    try { localStorage.setItem(WF_KEY, JSON.stringify(wfState)); } catch (e) {}
+  }
+
+  function isModuleUnlocked(modNum) {
+    if (modNum === 1) return true;
+    const prev = modNum - 1;
+    const req = wfState.coreMode ? 10 : 25;
+    return (wfState.modPhrasesGotIt[prev] || 0) >= req;
+  }
+
+  function isSectionTestUnlocked(sec) {
+    return sec.mods.every((m) => {
+      const pReq = wfState.coreMode ? 10 : 25;
+      const pOk = (wfState.modPhrasesGotIt[m] || 0) >= pReq;
+      const rOk = (wfState.modRepliesGotIt[m] || 0) >= 1;
+      return pOk && rOk;
+    });
+  }
+
+  function helpCardHtml(item) {
+    return `
+      <div class="wf-help-pop">
+        <p><strong>What it does:</strong> ${item.what}</p>
+        <p><strong>Why it helps:</strong> ${item.why}</p>
+      </div>
+    `;
+  }
+
+  function iDot(id, label) {
+    return `<span class="wf-info-dot" role="button" tabindex="0" data-wf-help="${id}" aria-label="About ${label}">i</span>`;
+  }
+
+  // Insert unified top strip cleanly below app-header
+  const header = document.querySelector(".app-header");
+  if (header && !document.getElementById("wfUnifiedStrip")) {
+    const strip = document.createElement("div");
+    strip.id = "wfUnifiedStrip";
+    strip.className = "wf-unified-strip";
+    strip.innerHTML = `
+      <button id="wfTocBtn" class="wf-strip-btn" type="button">&#9737; Contents</button>
+      <button id="wfCoreBtn" class="wf-strip-btn" type="button">Path: Full (250)</button>
+      <button id="wfProgBtn" class="wf-strip-btn" type="button">Progress</button>
+    `;
+    header.insertAdjacentElement("afterend", strip);
+
+    const peekBar = document.createElement("div");
+    peekBar.id = "wfPeekBanner";
+    peekBar.className = "wf-peek-banner hidden";
+    peekBar.innerHTML = `
+      <span id="wfPeekText">Read-Only Peek: Zero progress, results, or bookmarks saved.</span>
+      <button id="wfPeekExitBtn" class="wf-peek-exit" type="button">Exit Peek</button>
+    `;
+    strip.insertAdjacentElement("afterend", peekBar);
+  }
+
+  function updateStripUI() {
+    const coreBtn = document.getElementById("wfCoreBtn");
+    if (coreBtn) {
+      coreBtn.textContent = wfState.coreMode ? "★ Core (100)" : "Path: Full (250)";
+      coreBtn.classList.toggle("active", wfState.coreMode);
+    }
+  }
+
+  function setPeekMode(modNum) {
+    wfState.peekModule = modNum;
+    const bar = document.getElementById("wfPeekBanner");
+    const txt = document.getElementById("wfPeekText");
+    const gotBtn = document.getElementById("gotItBtn");
+    const hesBtn = document.getElementById("hesitatedBtn");
+    const bmBtn = document.getElementById("cardBookmarkBtn");
+
+    if (modNum) {
+      if (bar) bar.classList.remove("hidden");
+      if (txt) txt.textContent = `Read-Only Peek (Module ${String(modNum).padStart(2, "0")}): Zero progress or bookmarks saved.`;
+      if (gotBtn) { gotBtn.disabled = true; gotBtn.style.opacity = "0.4"; }
+      if (hesBtn) { hesBtn.disabled = true; hesBtn.style.opacity = "0.4"; }
+      if (bmBtn) { bmBtn.disabled = true; bmBtn.style.opacity = "0.4"; }
+    } else {
+      if (bar) bar.classList.add("hidden");
+      if (gotBtn) { gotBtn.disabled = false; gotBtn.style.opacity = "1"; }
+      if (hesBtn) { hesBtn.disabled = false; hesBtn.style.opacity = "1"; }
+      if (bmBtn) { bmBtn.disabled = false; bmBtn.style.opacity = "1"; }
+    }
+  }
+
+  // Sheet helpers
+  const overlay = document.getElementById("wfSheetOverlay");
+  const sTitle = document.getElementById("wfSheetTitle");
+  const sBody = document.getElementById("wfSheetBody");
+  const sClose = document.getElementById("wfSheetCloseBtn");
+
+  function openSheet(titleHtml, bodyHtml) {
+    if (!overlay || !sTitle || !sBody) return;
+    sTitle.innerHTML = titleHtml;
+    sBody.innerHTML = bodyHtml;
+    overlay.classList.remove("hidden");
+    bindInlineHelpDots(sBody);
+  }
+
+  function closeSheet() {
+    if (overlay) overlay.classList.add("hidden");
+  }
+
+  if (sClose) sClose.onclick = closeSheet;
+  if (overlay) overlay.addEventListener("click", (e) => { if (e.target === overlay) closeSheet(); });
+
+  function wfEnsureVisible(primaryEl, popEl) {
+    setTimeout(() => {
+      const margin = 18;
+      const vh = window.innerHeight || document.documentElement.clientHeight;
+      const rects = [];
+      if (primaryEl) rects.push(primaryEl.getBoundingClientRect());
+      if (popEl) rects.push(popEl.getBoundingClientRect());
+      if (!rects.length) return;
+      const top = Math.min(...rects.map((r) => r.top));
+      const bottom = Math.max(...rects.map((r) => r.bottom));
+      if (top >= margin && bottom <= vh - margin) return;
+      const delta = (bottom - top <= vh - margin * 2)
+        ? (bottom > vh - margin ? bottom - (vh - margin) : top - margin)
+        : (top - margin);
+      try { window.scrollBy({ top: delta, behavior: "smooth" }); } catch (_) { window.scrollBy(0, delta); }
+    }, 60);
+  }
+
+  function closeAllSingleInlinePops() {
+    document.querySelectorAll("[data-wf-pop]").forEach((p) => p.remove());
+    document.querySelectorAll(".wf-info-dot[data-wf-help]").forEach((d) => {
+      d.classList.remove("open");
+      d.setAttribute("aria-expanded", "false");
+    });
+  }
+
+  function bindInlineHelpDots(scope) {
+    (scope || document).querySelectorAll(".wf-info-dot[data-wf-help]").forEach((dot) => {
+      if (dot.dataset.wfBound) return;
+      dot.dataset.wfBound = "1";
+      dot.setAttribute("aria-expanded", "false");
+      const toggleFn = (e) => {
+        e.stopPropagation();
+        e.preventDefault();
+        const id = dot.getAttribute("data-wf-help");
+        const item = HELP_ITEMS.find((x) => x.id === id);
+        if (!item) return;
+        const host = dot.closest(".wf-sec-card, .wf-note-box, .wf-help-wrap") || dot.parentElement;
+        const existing = host ? host.querySelector(`[data-wf-pop="${id}"]`) : null;
+        if (existing) {
+          existing.remove();
+          dot.classList.remove("open");
+          dot.setAttribute("aria-expanded", "false");
+          return;
+        }
+        if (true) {
+          closeAllSingleInlinePops();
+        }
+        const wrap = document.createElement("div");
+        wrap.setAttribute("data-wf-pop", id);
+        wrap.innerHTML = helpCardHtml(item);
+        host.appendChild(wrap);
+        dot.classList.add("open");
+        dot.setAttribute("aria-expanded", "true");
+        wfEnsureVisible(dot, wrap);
+      };
+      dot.addEventListener("click", toggleFn);
+      dot.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") toggleFn(e);
+      });
+    });
+  }
+
+  // Tap-outside closes any open inline help pop-down
+  document.addEventListener("click", (e) => {
+    if (e.target.closest(".wf-info-dot[data-wf-help]") || e.target.closest(".wf-help-pop")) return;
+    closeAllSingleInlinePops();
+  });
+
+  // Open Table of Contents
+  function openTOC() {
+    const unlockRule = wfState.coreMode
+      ? "Core mode is ON: mark Got It on all 10 Core phrases to unlock the next module."
+      : "Full Path is ON: mark Got It on all 25 phrases to unlock the next module (switch to Core anytime for 10).";
+
+    let sectionsHtml = "";
+    SECTIONS.forEach((sec) => {
+      let modsHtml = "";
+      sec.mods.forEach((m) => {
+        const unlocked = isModuleUnlocked(m);
+        const got = wfState.modPhrasesGotIt[m] || 0;
+        const target = wfState.coreMode ? 10 : 25;
+        modsHtml += `
+          <div class="wf-mod-row">
+            <div class="wf-mod-meta">
+              <div class="wf-mod-name">${unlocked ? "&#9989;" : "&#128274;"} Module ${String(m).padStart(2, "0")}: ${MOD_TITLES[m]}</div>
+              <div class="wf-mod-sub">${got} / ${target} ${wfState.coreMode ? "Core " : ""}phrases marked Got It</div>
+            </div>
+            <div class="wf-mod-actions">
+              ${unlocked
+                ? `<button class="wf-pill-btn primary" type="button" data-wf-open-mod="${m}">Open</button>`
+                : `<button class="wf-pill-btn" type="button" data-wf-peek-mod="${m}">Peek</button>`
+              }
+            </div>
+          </div>
+        `;
+      });
+      const tUnlocked = isSectionTestUnlocked(sec);
+      sectionsHtml += `
+        <div class="wf-sec-card">
+          <div class="wf-sec-head">
+            <span>${sec.title}</span>
+            ${iDot("softLockPeek", "Soft Lock and Peek")}
+          </div>
+          ${modsHtml}
+          <div class="wf-test-banner">
+            <span>${tUnlocked ? "&#9989;" : "&#128274;"} ${sec.testLabel}</span>
+            <button class="wf-pill-btn ${tUnlocked ? "primary" : ""}" type="button" data-wf-pretest="${sec.id}">${tUnlocked ? "Open Test" : "Preview Test"}</button>
+          </div>
+        </div>
+      `;
+    });
+
+    const body = `
+      <div class="wf-note-box">
+        <div class="wf-inline-help-row">
+          <strong>Course Order: Phrases &rarr; Self-Tests &rarr; Word Swap</strong>
+          ${iDot("toc", "Table of Contents")}
+        </div>
+        <p style="margin-top:4px;">${unlockRule}</p>
+        <p style="margin-top:4px;"><strong>Local Replies (2 ways to study):</strong> Learn all phrases first and then their Local Replies, or open Local Replies together on each card. Both are required before each Self-Test unlocks.</p>
+        <p style="margin-top:4px;"><strong>Core shortcut:</strong> 100 starred Core phrases (10/module) and 40 Core Word Swapping stems (4/module). Locked modules allow read-only <strong>Peek</strong> with zero saved progress or bookmarks.</p>
+      </div>
+      ${sectionsHtml}
+      <div class="wf-sec-card">
+        <div class="wf-sec-head">
+          <span>Word Swap Practice (After Section 4)</span>
+          ${iDot("wordSwap", "Word Swapping")}
+        </div>
+        <div class="wf-mod-row">
+          <div class="wf-mod-meta">
+            <div class="wf-mod-name">100 Stems &middot; 400 Spoken Swaps</div>
+            <div class="wf-mod-sub">40 Core stems (4/module) &middot; Lossless FLAC audio</div>
+          </div>
+          <button class="wf-pill-btn primary" type="button" id="wfTocOpenWsBtn">Open</button>
+        </div>
+      </div>
+    `;
+    openSheet("&#9737; Table of Contents", body);
+
+    sBody.querySelectorAll("[data-wf-open-mod]").forEach((btn) => {
+      btn.onclick = () => {
+        const m = Number(btn.getAttribute("data-wf-open-mod"));
+        setPeekMode(null);
+        closeSheet();
+        if (typeof loadModuleCards === "function") {
+          const sel = document.getElementById("moduleSelect");
+          if (sel) sel.value = String(m);
+          loadModuleCards(m);
+        }
+        const doorway = document.getElementById("doorwayView");
+        const stage = document.getElementById("readingStage");
+        const zone = document.getElementById("interactionZone");
+        if (doorway) doorway.classList.add("hidden");
+        if (stage) stage.classList.remove("hidden");
+        if (zone) zone.classList.remove("hidden");
+      };
+    });
+
+    sBody.querySelectorAll("[data-wf-peek-mod]").forEach((btn) => {
+      btn.onclick = () => {
+        const m = Number(btn.getAttribute("data-wf-peek-mod"));
+        setPeekMode(m);
+        closeSheet();
+        if (typeof loadModuleCards === "function") {
+          const sel = document.getElementById("moduleSelect");
+          if (sel) sel.value = String(m);
+          loadModuleCards(m);
+        }
+        const doorway = document.getElementById("doorwayView");
+        const stage = document.getElementById("readingStage");
+        const zone = document.getElementById("interactionZone");
+        if (doorway) doorway.classList.add("hidden");
+        if (stage) stage.classList.remove("hidden");
+        if (zone) zone.classList.remove("hidden");
+      };
+    });
+
+    sBody.querySelectorAll("[data-wf-pretest]").forEach((btn) => {
+      btn.onclick = () => {
+        const sid = Number(btn.getAttribute("data-wf-pretest"));
+        openPreTestTransition(sid);
+      };
+    });
+
+    const openWsBtn = document.getElementById("wfTocOpenWsBtn");
+    if (openWsBtn) openWsBtn.onclick = () => {
+      closeSheet();
+      const ws = document.getElementById("wsContainer");
+      const app = document.querySelector(".viewport-container");
+      if (ws) ws.classList.remove("hidden");
+      if (app) app.classList.add("hidden");
+    };
+  }
+
+  // Open Pre-Test Transition Screen (matches Table of Contents sections)
+  function openPreTestTransition(sectionId) {
+    const sec = SECTIONS.find((s) => s.id === sectionId) || SECTIONS[0];
+    const unlocked = isSectionTestUnlocked(sec);
+    const body = `
+      <div class="wf-note-box">
+        <div class="wf-inline-help-row">
+          <strong>${sec.testLabel}</strong>
+          ${iDot("selfTest", "Section Self-Tests")}
+        </div>
+        <p style="margin-top:6px;">Before taking this Self-Test, make sure you have marked <strong>Got It</strong> on <strong>both</strong>:</p>
+        <p style="margin-top:4px;">1. All phrases in ${sec.title} (${wfState.coreMode ? "10 Core per module" : "25 per module"})</p>
+        <p style="margin-top:2px;">2. All Local Replies (what locals may say back)</p>
+      </div>
+      <div class="wf-sec-card">
+        <div class="wf-sec-head">
+          <span>Status: ${unlocked ? "Unlocked — Ready to Take" : "Locked Until Phrases + Replies Are Done"}</span>
+        </div>
+        <p style="font-size:13.5px;line-height:1.45;">Self-Tests are never split into Core vs. All. Once unlocked, you can retake this test anytime to build confidence.</p>
+        <div style="display:flex;gap:8px;margin-top:4px;">
+          <button class="wf-pill-btn" type="button" id="wfBackTocBtn">&larr; Back to Contents</button>
+          <button class="wf-pill-btn primary" type="button" id="wfStartCheckBtn">${unlocked ? "Start Self-Test" : "Preview Self-Test"}</button>
+        </div>
+      </div>
+    `;
+    openSheet("&#10003; Pre-Test Checkpoint", body);
+    const back = document.getElementById("wfBackTocBtn");
+    if (back) back.onclick = openTOC;
+    const go = document.getElementById("wfStartCheckBtn");
+    const checkMap = { 1: "first", 2: "second", 3: "third", 4: "final" };
+    if (go) go.onclick = () => {
+      closeSheet();
+      const cid = checkMap[sec.id] || "first";
+      if (typeof launchMilestoneCheck === "function") {
+        launchMilestoneCheck(cid);
+      } else {
+        const btn = document.getElementById("openCheckBtn");
+        if (btn) btn.click();
+      }
+    };
+  }
+
+  // Open Unified My Progress (Phrases + Self-Tests + Word Swap per module, unique max 250)
+  function openUnifiedProgress() {
+    let totalUniquePhrases = 0;
+    for (let m = 1; m <= 10; m++) totalUniquePhrases += Math.min(25, wfState.modPhrasesGotIt[m] || 0);
+    const testsPassed = Object.values(wfState.sectionTestPassed).filter(Boolean).length;
+    let totalWs = 0;
+    for (let m = 1; m <= 10; m++) totalWs += Math.min(10, wfState.modWordSwapDone[m] || 0);
+
+    let rows = "";
+    SECTIONS.forEach((sec) => {
+      rows += `<div class="wf-sec-card"><div class="wf-sec-head"><span>${sec.title}</span><span>${wfState.sectionTestPassed[sec.id] ? "Test Passed" : "Test Pending"}</span></div>`;
+      sec.mods.forEach((m) => {
+        const p = Math.min(25, wfState.modPhrasesGotIt[m] || 0);
+        const w = Math.min(10, wfState.modWordSwapDone[m] || 0);
+        rows += `
+          <div class="wf-mod-row">
+            <div class="wf-mod-meta">
+              <div class="wf-mod-name">Module ${String(m).padStart(2, "0")}: ${MOD_TITLES[m]}</div>
+              <div class="wf-mod-sub">Phrases: ${p}/25 &middot; Word Swap: ${w}/10</div>
+            </div>
+            <span style="font-size:12px;font-weight:800;">${isModuleUnlocked(m) ? "Open" : "Locked"}</span>
+          </div>
+        `;
+      });
+      rows += `</div>`;
+    });
+
+    const body = `
+      <div class="wf-sec-card">
+        <div class="wf-inline-help-row">
+          <strong>Course Summary (Unique Cards Only)</strong>
+          ${iDot("progress", "Unified My Progress")}
+        </div>
+        <div class="wf-prog-grid">
+          <div class="wf-prog-stat"><div class="wf-prog-num">${totalUniquePhrases}/250</div><div class="wf-prog-lbl">Phrases</div></div>
+          <div class="wf-prog-stat"><div class="wf-prog-num">${testsPassed}/4</div><div class="wf-prog-lbl">Self-Tests</div></div>
+          <div class="wf-prog-stat"><div class="wf-prog-num">${totalWs}/100</div><div class="wf-prog-lbl">Word Swap</div></div>
+        </div>
+      </div>
+      ${rows}
+    `;
+    openSheet("&#128202; My Progress", body);
+  }
+
+  // Open All-Open Opposite-Theme Help Guide (single source for App + Walkthrough!)
+  function openAllHelpSheet() {
+    const cards = HELP_ITEMS.map((item) => `
+      <div class="wf-help-all-item">
+        <div class="wf-help-all-title">${item.title}</div>
+        ${helpCardHtml(item)}
+      </div>
+    `).join("");
+    const body = `
+      <div class="wf-note-box">
+        <strong>One Single Source — App &amp; Walkthrough</strong>
+        <p style="margin-top:4px;">Every box below automatically swaps to the opposite theme (Deep Teal in Day Mode, warm Apricot in Night Mode) so it clearly stands out on iPhone.</p>
+      </div>
+      ${cards}
+    `;
+    openSheet("&#8505; Feature Guide (14 Controls)", body);
+  }
+
+  // Hook strip buttons
+  const tocBtn = document.getElementById("wfTocBtn");
+  const coreBtn = document.getElementById("wfCoreBtn");
+  const progBtn = document.getElementById("wfProgBtn");
+  const peekExit = document.getElementById("wfPeekExitBtn");
+
+  if (tocBtn) tocBtn.onclick = openTOC;
+  if (coreBtn) coreBtn.onclick = () => {
+    wfState.coreMode = !wfState.coreMode;
+    saveWfState();
+    updateStripUI();
+  };
+  if (progBtn) progBtn.onclick = openUnifiedProgress;
+  if (peekExit) peekExit.onclick = () => {
+    setPeekMode(null);
+    openTOC();
+  };
+
+  // Intercept Word Swapping back button gracefully so viewport-container reappears
+  const wsBack = document.getElementById("wsBackAlphaBtn");
+  if (wsBack) {
+    wsBack.addEventListener("click", () => {
+      const ws = document.getElementById("wsContainer");
+      const app = document.querySelector(".viewport-container");
+      if (ws) ws.classList.add("hidden");
+      if (app) app.classList.remove("hidden");
+    });
+  }
+
+  // Override Menu Progress button to open Unified My Progress cleanly
+  document.addEventListener("click", (e) => {
+    const t = e.target.closest("#mProgressBtn, #openReadinessBtn");
+    if (t) {
+      e.preventDefault();
+      e.stopPropagation();
+      const modal = document.getElementById("modalOverlay");
+      if (modal) modal.classList.add("hidden");
+      openUnifiedProgress();
+    }
+  }, true);
+
+  // === Step A: Live Storage Sync & Read-Only Peek Guard ===
+  window.wfState = wfState;
+
+  function modFromCardId(cardId) {
+    const m = /^card_(\d+)$/.exec(String(cardId || ""));
+    if (!m) return null;
+    const n = parseInt(m[1], 10);
+    if (!Number.isFinite(n) || n < 1 || n > 250) return null;
+    return Math.floor((n - 1) / 25) + 1;
+  }
+
+  // Ensure tracking maps exist on wfState
+  if (!wfState.modRepliesSeenCards || typeof wfState.modRepliesSeenCards !== "object") {
+    wfState.modRepliesSeenCards = {};
+  }
+  if (!wfState.modWsSeenStems || typeof wfState.modWsSeenStems !== "object") {
+    wfState.modWsSeenStems = {};
+  }
+
+  function recomputeRepliesAndWsCounts() {
+    for (let m = 1; m <= 10; m++) {
+      const rArr = Array.isArray(wfState.modRepliesSeenCards[m]) ? wfState.modRepliesSeenCards[m] : [];
+      wfState.modRepliesGotIt[m] = Math.min(25, new Set(rArr).size);
+      const wArr = Array.isArray(wfState.modWsSeenStems[m]) ? wfState.modWsSeenStems[m] : [];
+      wfState.modWordSwapDone[m] = Math.min(10, new Set(wArr).size);
+    }
+  }
+
+  async function syncWfStateFromStorage() {
+    try {
+      if (typeof Storage !== "undefined" && typeof Storage.getAllCardProgress === "function") {
+        const all = await Storage.getAllCardProgress();
+        const modSets = {};
+        for (let m = 1; m <= 10; m++) modSets[m] = new Set();
+        (all || []).forEach((rec) => {
+          if (!rec || !rec.cardId) return;
+          if ((rec.streak || 0) > 0 || rec.graduated) {
+            const mod = modFromCardId(rec.cardId);
+            if (mod) modSets[mod].add(rec.cardId);
+          }
+        });
+        for (let m = 1; m <= 10; m++) {
+          wfState.modPhrasesGotIt[m] = Math.min(25, modSets[m].size);
+        }
+      }
+    } catch (e) {}
+    recomputeRepliesAndWsCounts();
+    saveWfState();
+  }
+  window.wfSyncFromStorage = syncWfStateFromStorage;
+
+  window.wfRecordWordSwap = function(modNum, stemId) {
+    if (wfState.peekModule) return; // Zero saved progress while peeking
+    const m = Number(modNum);
+    if (!Number.isFinite(m) || m < 1 || m > 10 || !stemId) return;
+    if (!Array.isArray(wfState.modWsSeenStems[m])) wfState.modWsSeenStems[m] = [];
+    if (!wfState.modWsSeenStems[m].includes(stemId)) {
+      wfState.modWsSeenStems[m].push(stemId);
+      recomputeRepliesAndWsCounts();
+      saveWfState();
+    }
+  };
+
+  function recordCurrentCardReplySeen() {
+    if (wfState.peekModule) return; // Zero saved progress while peeking
+    try {
+      const card = (typeof activeCards !== "undefined" && typeof currentIndex !== "undefined") ? activeCards[currentIndex] : null;
+      const cid = card && card.id;
+      const mod = modFromCardId(cid);
+      if (!mod || !cid) return;
+      if (!Array.isArray(wfState.modRepliesSeenCards[mod])) wfState.modRepliesSeenCards[mod] = [];
+      if (!wfState.modRepliesSeenCards[mod].includes(cid)) {
+        wfState.modRepliesSeenCards[mod].push(cid);
+        recomputeRepliesAndWsCounts();
+        saveWfState();
+      }
+    } catch (e) {}
+  }
+
+  // Capture-phase Read-Only Peek guard (blocks grading, bookmarking, and reply tracking while peeking)
+  document.addEventListener("click", (e) => {
+    if (wfState.peekModule) {
+      const blocked = e.target.closest("#gotItBtn, #hesitatedBtn, #cardBookmarkBtn");
+      if (blocked) {
+        e.preventDefault();
+        e.stopPropagation();
+        const txt = document.getElementById("wfPeekText");
+        if (txt) {
+          txt.textContent = "Read-Only Peek: Grading and bookmarks are turned off while peeking.";
+          setTimeout(() => {
+            if (wfState.peekModule && txt) {
+              txt.textContent = `Read-Only Peek (Module ${String(wfState.peekModule).padStart(2, "0")}): Zero progress or bookmarks saved.`;
+            }
+          }, 2200);
+        }
+        return;
+      }
+    }
+    if (e.target.closest("#gotItBtn")) {
+      setTimeout(() => { syncWfStateFromStorage(); }, 180);
+    }
+    if (e.target.closest("#repliesToggle, .expansion-bricks")) {
+      recordCurrentCardReplySeen();
+    }
+    if (e.target.closest("#mResetBtn")) {
+      // Clear unified state after user confirms Reset in native handler
+      setTimeout(() => {
+        try {
+          if (!localStorage.getItem(WF_KEY) || localStorage.length === 0) {
+            wfState.modPhrasesGotIt = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0, 8: 0, 9: 0, 10: 0 };
+            wfState.modRepliesGotIt = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0, 8: 0, 9: 0, 10: 0 };
+            wfState.modWordSwapDone = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0, 8: 0, 9: 0, 10: 0 };
+            wfState.sectionTestPassed = { 1: false, 2: false, 3: false, 4: false };
+            wfState.modRepliesSeenCards = {};
+            wfState.modWsSeenStems = {};
+            saveWfState();
+          }
+        } catch (err) {}
+      }, 250);
+    }
+  }, true);
+
+  // Sync TOC/Progress immediately before opening
+  if (tocBtn) tocBtn.onclick = async () => { await syncWfStateFromStorage(); openTOC(); };
+  if (progBtn) progBtn.onclick = async () => { await syncWfStateFromStorage(); openUnifiedProgress(); };
+  if (coreBtn) coreBtn.onclick = () => {
+    wfState.coreMode = !wfState.coreMode;
+    saveWfState();
+    updateStripUI();
+    if (typeof wsRenderCard === "function") {
+      const ws = document.getElementById("wsContainer");
+      if (ws && !ws.classList.contains("hidden")) {
+        wsStemIdx = 0; wsSwapIdx = 0; wsRenderCard(false);
+      }
+    }
+  };
+
+  // === Step C: Mount Individual Opposite-Theme Inline i-Icons Beside Real Controls ===
+  function mountInlineIcon(anchorEl, helpId, label, placeMode) {
+    if (!anchorEl) return;
+    if (document.querySelector(`[data-wf-mounted="${helpId}"]`)) return;
+    const host = document.createElement("div");
+    host.className = "wf-help-wrap wf-inline-host";
+    host.setAttribute("data-wf-mounted", helpId);
+    const dot = document.createElement("span");
+    dot.className = "wf-info-dot";
+    dot.setAttribute("role", "button");
+    dot.setAttribute("tabindex", "0");
+    dot.setAttribute("data-wf-help", helpId);
+    dot.setAttribute("aria-label", "About " + label);
+    dot.textContent = "i";
+    host.appendChild(dot);
+
+    if (placeMode === "after") {
+      anchorEl.insertAdjacentElement("afterend", host);
+    } else if (placeMode === "inside-end") {
+      anchorEl.appendChild(host);
+    } else if (placeMode === "before") {
+      anchorEl.insertAdjacentElement("beforebegin", host);
+    }
+    bindInlineHelpDots(host);
+  }
+
+  function mountAllOnScreenIcons() {
+    // 1. Bookmarks & Note corner row
+    const bmBtn = document.getElementById("cardBookmarkBtn");
+    const noteBtn = document.getElementById("cardNoteBtn");
+    const cornerRow = bmBtn ? bmBtn.parentElement : null;
+    if (bmBtn && !document.querySelector('[data-wf-mounted="bookmarks"]')) {
+      mountInlineIcon(bmBtn, "bookmarks", "Bookmarks", "after");
+    }
+    if (noteBtn && !document.querySelector('[data-wf-mounted="astrolabeNote"]')) {
+      mountInlineIcon(noteBtn, "astrolabeNote", "Note (Astrolabe Icon)", "after");
+    }
+    if (cornerRow) cornerRow.style.flexWrap = "wrap";
+
+    // 2. Local Replies toggle button
+    const repBtn = document.getElementById("repliesToggle");
+    if (repBtn && !document.querySelector('[data-wf-mounted="localReplies"]')) {
+      mountInlineIcon(repBtn, "localReplies", "Local Replies", "after");
+    }
+
+    // 3. Speed Slider row
+    const speedRow = document.querySelector(".speed-control");
+    if (speedRow && !document.querySelector('[data-wf-mounted="audioSpeed"]')) {
+      mountInlineIcon(speedRow, "audioSpeed", "Listen and Speed Slider", "inside-end");
+    }
+
+    // 4. Got It / Needs Practice row
+    const navRow = document.querySelector(".nav-controls");
+    if (navRow && !document.querySelector('[data-wf-mounted="grading"]')) {
+      mountInlineIcon(navRow, "grading", "Got It and Needs Practice", "after");
+    }
+
+    // 5. Word Swapping Play button
+    const wsPlay = document.getElementById("wsPlayBtn");
+    if (wsPlay && !document.querySelector('[data-wf-mounted="wordSwap"]')) {
+      mountInlineIcon(wsPlay, "wordSwap", "Word Swapping", "after");
+    }
+  }
+
+  function syncInlineHelpAllOpen(isOpen) {
+    document.querySelectorAll(".wf-help-wrap[data-wf-mounted]").forEach((host) => {
+      const id = host.getAttribute("data-wf-mounted");
+      const dot = host.querySelector(".wf-info-dot");
+      const existing = host.querySelector(`[data-wf-pop="${id}"]`);
+      if (isOpen) {
+        if (!existing) {
+          const item = HELP_ITEMS.find((x) => x.id === id);
+          if (item) {
+            const wrap = document.createElement("div");
+            wrap.setAttribute("data-wf-pop", id);
+            wrap.innerHTML = helpCardHtml(item);
+            host.appendChild(wrap);
+          }
+        }
+        if (dot) dot.classList.add("open");
+      } else {
+        if (existing) existing.remove();
+        if (dot) dot.classList.remove("open");
+      }
+    });
+  }
+
+
+  // === Mount DS Visual-Matched Top Instruction Strip + Built-In Guided Tour Bar ===
+  const peekAnchor = document.getElementById("wfPeekBanner") || document.getElementById("wfUnifiedStrip");
+  if (peekAnchor && !document.getElementById("wfAudioBar")) {
+    const intro = document.createElement("div");
+    intro.id = "wfHelpIntroTop";
+    intro.className = "wf-help-intro";
+    intro.innerHTML = `
+      <span class="wf-info-dot" aria-hidden="true">i</span>
+      <span><strong style="display:block;font-size:13.5px;margin-bottom:2px;">Read these instructions first:</strong>Tap any <strong>i</strong> icon to see what it does and why it helps. Tap outside a card to close it, or press <strong>Play</strong> below for a guided tour.</span>
+    `;
+    peekAnchor.insertAdjacentElement("afterend", intro);
+
+    const bar = document.createElement("div");
+    bar.id = "wfAudioBar";
+    bar.className = "wf-audio-bar";
+    bar.innerHTML = `
+      <button id="wfAudioPlayBtn" class="wf-audio-play-btn" type="button" aria-label="Play guided tour">&#9654;</button>
+      <div class="wf-audio-meta">
+        <div class="wf-audio-title-row">
+          <span>Wayfarer Guided Tour &middot; What / Why</span>
+          <span class="wf-audio-sub" id="wfAudioTime">0:00 / 4:16</span>
+        </div>
+        <div class="wf-tour-status" id="wfTourStatus">Tap Play for the 12-stop guided audio tour.</div>
+        <input id="wfAudioScrub" class="wf-audio-scrubber" type="range" min="0" max="100" value="0" step="0.1" aria-label="Tour progress" />
+      </div>
+      <audio id="wfWalkthroughAudio" preload="none" src="wayfarer_walkthrough.mp4"></audio>
+    `;
+    intro.insertAdjacentElement("afterend", bar);
+  }
+
+  // Synced Guided Tour Controller (works with real wayfarer_walkthrough.mp4 OR silent timed preview)
+  (function initWfTour() {
+    const audio = document.getElementById("wfWalkthroughAudio");
+    const playBtn = document.getElementById("wfAudioPlayBtn");
+    const scrub = document.getElementById("wfAudioScrub");
+    const timeEl = document.getElementById("wfAudioTime");
+    const statusEl = document.getElementById("wfTourStatus");
+    if (!playBtn || !scrub || !timeEl || !statusEl) return;
+
+    const PREVIEW_DURATION = 256; // seconds for silent visual walkthrough preview until mp4 is attached
+    let simTimer = null;
+    let simTime = 0;
+    let simRunning = false;
+    let usingRealAudio = false;
+    let lastCueIdx = -1;
+
+    function fmt(sec) {
+      if (!isFinite(sec) || sec < 0) return "0:00";
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return m + ":" + (s < 10 ? "0" + s : s);
+    }
+
+    function clearSpots() {
+      document.querySelectorAll(".wf-tour-spot").forEach((el) => el.classList.remove("wf-tour-spot"));
+    }
+
+    function showCardView() {
+      closeSheet();
+      const ws = document.getElementById("wsContainer");
+      const app = document.querySelector(".viewport-container");
+      if (ws) ws.classList.add("hidden");
+      if (app) app.classList.remove("hidden");
+      const doorway = document.getElementById("doorwayView");
+      const stage = document.getElementById("readingStage");
+      const zone = document.getElementById("interactionZone");
+      if (doorway) doorway.classList.add("hidden");
+      if (stage) stage.classList.remove("hidden");
+      if (zone) zone.classList.remove("hidden");
+    }
+
+    function setThemeDark(isDark) {
+      document.body.classList.toggle("dark-mode", Boolean(isDark));
+    }
+
+    function spotAndPop(selector, helpId) {
+      clearSpots();
+      closeAllSingleInlinePops();
+      const el = selector ? document.querySelector(selector) : null;
+      if (el) el.classList.add("wf-tour-spot");
+      let popWrap = null;
+      if (helpId) {
+        const item = HELP_ITEMS.find((x) => x.id === helpId);
+        const host = document.querySelector(`[data-wf-mounted="${helpId}"]`) || (el ? el.parentElement : null);
+        if (item && host) {
+          popWrap = document.createElement("div");
+          popWrap.setAttribute("data-wf-pop", helpId);
+          popWrap.innerHTML = helpCardHtml(item);
+          host.appendChild(popWrap);
+          const dot = host.querySelector(".wf-info-dot");
+          if (dot) { dot.classList.add("open"); dot.setAttribute("aria-expanded", "true"); }
+        }
+      }
+      if (el || popWrap) wfEnsureVisible(el || popWrap, popWrap);
+    }
+
+    const WF_TOUR_CUES = [
+      { t: 0.00,   label: "1. Welcome · Single-File App & Walkthrough", run: () => { showCardView(); clearSpots(); closeAllSingleInlinePops(); } },
+      { t: 22.91,  label: "2. Table of Contents · Sections 1–4", run: () => { showCardView(); spotAndPop("#wfTocBtn", null); } },
+      { t: 40.17,  label: "3. Full Path / Core Switch · 250 or 100", run: () => { showCardView(); spotAndPop("#wfCoreBtn", null); } },
+      { t: 64.77,  label: "4. Soft Lock & Read-Only Peek", run: () => { showCardView(); spotAndPop("#wfTocBtn", null); } },
+      { t: 87.82,  label: "5. Day / Night Mode · Opposite-Theme Help", run: () => { showCardView(); setThemeDark(false); spotAndPop("#menuBtn", null); } },
+      { t: 108.05, label: "6. Module Selector & Inline i-Icons", run: () => { showCardView(); setThemeDark(true); spotAndPop("#moduleSelect", null); } },
+      { t: 130.51, label: "7. Bookmarks & Note (Astrolabe Icon)", run: () => { showCardView(); spotAndPop("#cardBookmarkBtn", "bookmarks"); } },
+      { t: 152.33, label: "8. Local Replies · Two Ways to Study", run: () => { showCardView(); spotAndPop("#repliesToggle", "localReplies"); } },
+      { t: 174.16, label: "9. Listen & Pitch-Locked Speed Slider", run: () => { showCardView(); spotAndPop(".speed-control", "audioSpeed"); } },
+      { t: 193.99, label: "10. Got It / Needs Practice · Unique Cards", run: () => { showCardView(); spotAndPop(".nav-controls", "grading"); } },
+      { t: 208.48, label: "11. Self-Tests & Word Swapping", run: () => { showCardView(); spotAndPop("#wfTocBtn", null); } },
+      { t: 238.02, label: "12. Unified My Progress · Ready to Explore", run: () => { showCardView(); spotAndPop("#wfProgBtn", null); } }
+    ];
+
+
+    function runCue(cur) {
+      let idx = 0;
+      for (let i = 0; i < WF_TOUR_CUES.length; i++) {
+        if (cur >= WF_TOUR_CUES[i].t) idx = i;
+      }
+      if (idx !== lastCueIdx) {
+        lastCueIdx = idx;
+        statusEl.textContent = "Tour: " + WF_TOUR_CUES[idx].label;
+        WF_TOUR_CUES[idx].run();
+      }
+    }
+
+    function stopSim() {
+      simRunning = false;
+      if (simTimer) { clearInterval(simTimer); simTimer = null; }
+      playBtn.innerHTML = "&#9654;";
+      playBtn.classList.remove("playing");
+    }
+
+    function startSim() {
+      stopSim();
+      simRunning = true;
+      playBtn.innerHTML = "&#10074;&#10074;";
+      playBtn.classList.add("playing");
+      runCue(simTime);
+      simTimer = setInterval(() => {
+        simTime += 0.5;
+        if (simTime >= PREVIEW_DURATION) {
+          simTime = 0;
+          lastCueIdx = -1;
+          stopSim();
+          clearSpots();
+          closeAllSingleInlinePops();
+          scrub.value = 0;
+          timeEl.textContent = "0:00 / " + fmt(PREVIEW_DURATION);
+          statusEl.textContent = "Preview tour finished — tap Play to replay.";
+          return;
+        }
+        scrub.value = (simTime / PREVIEW_DURATION) * 100;
+        timeEl.textContent = fmt(simTime) + " / " + fmt(PREVIEW_DURATION);
+        runCue(simTime);
+      }, 500);
+    }
+
+    playBtn.addEventListener("click", () => {
+      if (audio && audio.readyState >= 1 && isFinite(audio.duration) && audio.duration > 0) {
+        usingRealAudio = true;
+        if (audio.paused) audio.play().catch(() => startSim());
+        else audio.pause();
+        return;
+      }
+      usingRealAudio = false;
+      if (simRunning) {
+        stopSim();
+        statusEl.textContent = "Paused — tap any control or Play to resume.";
+      } else {
+        startSim();
+      }
+    });
+
+    if (audio) {
+      audio.addEventListener("play", () => {
+        usingRealAudio = true;
+        stopSim();
+        playBtn.innerHTML = "&#10074;&#10074;";
+        playBtn.classList.add("playing");
+        runCue(audio.currentTime);
+      });
+      audio.addEventListener("pause", () => {
+        playBtn.innerHTML = "&#9654;";
+        playBtn.classList.remove("playing");
+      });
+      audio.addEventListener("loadedmetadata", () => {
+        if (isFinite(audio.duration) && audio.duration > 0) {
+          timeEl.textContent = "0:00 / " + fmt(audio.duration);
+          statusEl.textContent = "Tap Play for the guided audio tour.";
+        }
+      });
+      audio.addEventListener("timeupdate", () => {
+        if (!usingRealAudio || !isFinite(audio.duration) || audio.duration <= 0) return;
+        scrub.value = (audio.currentTime / audio.duration) * 100;
+        timeEl.textContent = fmt(audio.currentTime) + " / " + fmt(audio.duration);
+        if (!audio.paused) runCue(audio.currentTime);
+      });
+      audio.addEventListener("ended", () => {
+        scrub.value = 0;
+        lastCueIdx = -1;
+        clearSpots();
+        statusEl.textContent = "Tour finished — press Play to replay.";
+      });
+    }
+
+    scrub.addEventListener("input", () => {
+      const pct = Number(scrub.value) / 100;
+      if (usingRealAudio && audio && isFinite(audio.duration) && audio.duration > 0) {
+        audio.currentTime = pct * audio.duration;
+        lastCueIdx = -1;
+        runCue(audio.currentTime);
+      } else {
+        simTime = pct * PREVIEW_DURATION;
+        timeEl.textContent = fmt(simTime) + " / " + fmt(PREVIEW_DURATION);
+        lastCueIdx = -1;
+        runCue(simTime);
+      }
+    });
+  })();
+
+  mountAllOnScreenIcons();
+  syncWfStateFromStorage();
+  updateStripUI();
 })();
 </script>
 
