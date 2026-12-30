@@ -1855,12 +1855,13 @@ body.wf-in-onboarding .app-header {
           <span class="ob-dot active" data-ob-dot="0"></span>
           <span class="ob-dot" data-ob-dot="1"></span>
           <span class="ob-dot" data-ob-dot="2"></span>
+          <span class="ob-dot" data-ob-dot="3"></span>
         </div>
 
         <div id="obStep0" class="ob-step">
           <h1 class="doorway-title">Welcome to Wayfarer</h1>
-          <div class="doorway-note">An offline, modular Castilian Spanish course built for real travel &mdash; study anywhere with no internet needed. Go online for support, diagnostics, bug fixes, new modules, and updates. Tap <strong>Quick Tour (Next &rarr;)</strong> to see how it works, or tap <strong>Printable PDF Manual</strong>.</div>
-          <div class="doorway-note"><strong>Course Overview:</strong> 250 Castilian Spanish phrases across 10 modules, 100 Word Swapping stems (400 combinations), and optional Test Yourself checks &mdash; all open from the start.</div>
+          <div class="doorway-note">An offline, modular Castilian Spanish course built for real travel &mdash; study anywhere with no internet or mobile data needed, and no data charges while you travel. Go online for support, diagnostics, bug fixes, new modules, and updates. Tap <strong>Quick Tour (Next &rarr;)</strong> to see how it works, or tap <strong>Printable PDF Manual</strong> to read it here, save it to your device, or print it on paper.</div>
+          <div class="doorway-note"><strong>Course Overview:</strong> 250 Castilian Spanish phrases across 10 modules, 100 Word Swapping stems (400 combinations), and optional Test Yourself checks. Modules open step by step as you progress, with read-only Peek mode so you can look ahead anytime.</div>
           <button id="obNext0" class="doorway-btn" type="button">Quick Tour (Next &rarr;)</button>
           <div class="ob-actions" style="grid-template-columns: 1fr;">
             <button id="obPaperBtn" class="ob-sec-btn" type="button">Printable PDF Manual</button>
@@ -1874,11 +1875,10 @@ body.wf-in-onboarding .app-header {
             <div style="font-weight:700;margin-bottom:5px;">Sample: Buenos d&iacute;as. &mdash; <span id="obSamplePhon" style="font-family:monospace;"><span class="ob-syl phon-syl">BWEH</span>&bull;<span class="ob-syl phon-syl">nos</span> <span class="ob-syl phon-syl">DEE</span>&bull;<span class="ob-syl phon-syl">as.</span></span></div>
             <div style="display:flex;gap:8px;margin-top:6px;">
               <button id="obTryAudioBtn" class="ob-sec-btn" style="flex:1;font-weight:700;min-height:40px;" type="button">&#9654; Try Audio Sample</button>
-              <button id="obPhonGuideBtn" class="ob-sec-btn" style="flex:1;font-weight:700;min-height:40px;" type="button">Why Phonetics First?</button>
             </div>
           </div>
           <div class="doorway-note"><strong>&#10022; Note (Astrolabe):</strong> Tap the <strong>Note</strong> button at the top right of any card for fast, practical tips on Spanish manners and everyday use.</div>
-          <button id="obNext1" class="doorway-btn" type="button">Next: Practice &amp; Test Yourself &rarr;</button>
+          <button id="obNext1" class="doorway-btn" type="button">Next: Why Phonetics First &rarr;</button>
           <div class="ob-actions" style="grid-template-columns: 1fr;">
             <button id="obBack1" class="ob-sec-btn" type="button">&larr; Back</button>
           </div>
@@ -1886,18 +1886,38 @@ body.wf-in-onboarding .app-header {
 
         <div id="obStepPhonetics" class="ob-step hidden">
           <h1 class="doorway-title">Why Phonetics First</h1>
-          <div class="doorway-note"><strong>Why Phonetics First:</strong> You do not need grammar rules to speak clearly in Spain. Reading simple sound-by-sound guides while hearing real Castilian voices builds muscle memory fast.</div>
-          <div class="doorway-note"><strong>How to Read the Guides:</strong> Each dot splits a syllable. CAPITAL letters show where to put the stress. Example: <strong>ther&bull;VEH&bull;thah</strong> (cerveza, beer).</div>
-          <div class="doorway-note"><strong>Five Clean Vowels:</strong> Spanish vowels never drift. a = ah (father), e = eh (bed), i = ee (see), o = oh (more), u = oo (food).</div>
-          <div class="doorway-note"><strong>Key Castilian Sounds:</strong> z, and c before e or i, sound like th in think (Gracias = GRAH-thyas). j, and g before e or i, sound like a soft breathy h (Jugo = HOO-goh). ll sounds like y (Calle = KAH-yeh). &ntilde; sounds like ny in canyon (Ma&ntilde;ana = mah-NYAH-nah). rr is a strong rolled r.</div>
-          <button id="obPhonBackBtn" class="doorway-btn" type="button">&larr; Back to Quick Tour</button>
+          <div class="doorway-note">Phonetics is a great place to start speaking clearly in Spanish &mdash; or any language. Reading and speaking full sound-by-sound guides while hearing real Castilian voices builds confidence fast, and you can take it further with future Wayfarer courses.</div>
+          <div class="doorway-note"><strong>How to Read the Guides:</strong> Each dot splits a syllable. CAPITAL letters show where to put the emphasis.<br><br>Example: <strong>ther&bull;VEH&bull;thah</strong> (<em>cerveza</em>, beer).</div>
+          <div class="doorway-note"><strong>Five Clean Vowels:</strong> Spanish vowels keep one steady sound.<br><br>
+            <div style="margin-bottom:8px;"><strong>a</strong> = ah (<em>father</em>)</div>
+            <div style="margin-bottom:8px;"><strong>e</strong> = eh (<em>bed</em>)</div>
+            <div style="margin-bottom:8px;"><strong>i</strong> = ee (<em>see</em>)</div>
+            <div style="margin-bottom:8px;"><strong>o</strong> = oh (<em>more</em>)</div>
+            <div><strong>u</strong> = oo (<em>food</em>)</div>
+          </div>
+          <div class="doorway-note"><strong>Key Castilian Sounds:</strong><br><br>
+            <div style="margin-bottom:10px;"><strong>z</strong>, and <strong>c</strong> before <strong>e</strong> or <strong>i</strong> = <em>th</em> in think<br><em>Gracias</em> = GRAH-thyas</div>
+            <div style="margin-bottom:10px;"><strong>j</strong>, and <strong>g</strong> before <strong>e</strong> or <strong>i</strong> = soft breathy <em>h</em><br><em>Jugo</em> = HOO-goh</div>
+            <div style="margin-bottom:10px;"><strong>ll</strong> = <em>y</em><br><em>Calle</em> = KAH-yeh</div>
+            <div style="margin-bottom:10px;"><strong>&ntilde;</strong> = <em>ny</em> in canyon<br><em>Ma&ntilde;ana</em> = mah-NYAH-nah</div>
+            <div><strong>rr</strong> = strong rolled <em>r</em></div>
+          </div>
+          <button id="obPhonNextBtn" class="doorway-btn" type="button">Next: Practice &amp; Test Yourself &rarr;</button>
+          <div class="ob-actions" style="grid-template-columns: 1fr;">
+            <button id="obPhonBackBtn" class="ob-sec-btn" type="button">&larr; Back</button>
+          </div>
         </div>
 
         <div id="obStep2" class="ob-step hidden">
           <h1 class="doorway-title" style="margin-bottom:8px;">Practice, Modes &amp; Test Yourself</h1>
-          <div class="doorway-note"><strong>Smart Review &amp; Bookmarks:</strong> Tap <strong>Needs Practice</strong> to keep listening right on the card, <strong>Got It</strong> to move on, or <strong>&#9733; Bookmark</strong> to save personal favorites. Smart Review tracks every card in the background and brings it back when due.</div>
-          <div class="doorway-note"><strong>Local Replies:</strong> Tap <strong>Play Local Replies</strong> on any card to hear what Spaniards actually say back in real conversation.</div>
-          <div class="doorway-note"><strong>Word Swapping &amp; Test Yourself:</strong> Word Swapping is open from the start (100 stems / 400 combinations). Take the optional <strong>Test Yourself</strong> check anytime (20 questions).</div>
+          <div class="doorway-note">
+            <div style="margin-bottom:10px;"><strong>Smart Review (Spaced Repetition):</strong> Tracks every card automatically in the background and brings back the ones you need to practise at the right time so they stick.</div>
+            <div style="margin-bottom:10px;"><strong>Needs Practice:</strong> Keeps you right on the phrase so you can hear and practise it again.</div>
+            <div style="margin-bottom:10px;"><strong>Got It:</strong> Marks the phrase done and moves you smoothly on to the next one.</div>
+            <div><strong>&#9733; Bookmark:</strong> Saves your personal favourites so you can jump back to them anytime.</div>
+          </div>
+          <div class="doorway-note"><strong>Local Replies:</strong> Tap <strong>Play Local Replies</strong> to hear what Spaniards actually say back in real conversation. Learn replies right after each phrase, or work through all the phrases in a module first and come back to replies later &mdash; whichever suits you best.</div>
+          <div class="doorway-note"><strong>Word Swapping &amp; Test Yourself:</strong> Build your own sentences across 100 Word Swapping stems (400 combinations), and check your progress anytime with the optional <strong>Test Yourself</strong> quiz (20 questions). Modules unlock step by step, with read-only Peek mode if you want to look ahead.</div>
           <div class="doorway-note" style="text-align:center;">
             <div style="font-weight:700;margin-bottom:4px;">Word Swap Sample: Disculpe, tengo <span id="obWsSlot" style="text-decoration:underline;">una pregunta</span>.</div>
             <div id="obWsEng" style="font-size:12px;opacity:0.85;margin-bottom:6px;">Excuse me, I have a question.</div>
@@ -1907,11 +1927,10 @@ body.wf-in-onboarding .app-header {
             </div>
           </div>
           <button id="startModBtn" class="doorway-btn" type="button">Start Learning &rarr;</button>
-          <div class="ob-actions">
+          <div class="ob-actions" style="grid-template-columns: 1fr;">
             <button id="obBack2" class="ob-sec-btn" type="button">&larr; Back</button>
           </div>
         </div>
-        <div id="obScrollBar" class="ob-scroll-bar"><button id="obScrollUp" class="ob-scroll-btn" type="button">&#9650; Up</button><button id="obScrollDown" class="ob-scroll-btn" type="button">&#9660; Down</button></div>
       </div>
     </section>
 
@@ -4342,14 +4361,19 @@ if (closeModalBtn) closeModalBtn.addEventListener('click', () => {
 
   function setObStep(step) {
     const isPhon = step === 'phonetics';
+    const activeDot = step === 0 ? 0 : step === 1 ? 1 : isPhon ? 2 : 3;
     [0, 1, 2].forEach((i) => {
       const el = document.getElementById('obStep' + i);
       if (el) el.classList.toggle('hidden', isPhon || i !== step);
-      const dot = document.querySelector('[data-ob-dot="' + i + '"]');
-      if (dot) dot.classList.toggle('active', isPhon ? i === 1 : i === step);
     });
     const phonEl = document.getElementById('obStepPhonetics');
     if (phonEl) phonEl.classList.toggle('hidden', !isPhon);
+    [0, 1, 2, 3].forEach((d) => {
+      const dot = document.querySelector('[data-ob-dot="' + d + '"]');
+      if (dot) dot.classList.toggle('active', d === activeDot);
+    });
+    const dv = document.getElementById('doorwayView');
+    if (dv) dv.scrollTop = 0;
     updateObScrollBar();
   }
   function enterApp() {
@@ -4364,11 +4388,11 @@ if (closeModalBtn) closeModalBtn.addEventListener('click', () => {
     }
   }
   const n0 = document.getElementById('obNext0'); if (n0) n0.addEventListener('click', () => setObStep(1));
-  const n1 = document.getElementById('obNext1'); if (n1) n1.addEventListener('click', () => setObStep(2));
+  const n1 = document.getElementById('obNext1'); if (n1) n1.addEventListener('click', () => setObStep('phonetics'));
+  const pn = document.getElementById('obPhonNextBtn'); if (pn) pn.addEventListener('click', () => setObStep(2));
   const b1 = document.getElementById('obBack1'); if (b1) b1.addEventListener('click', () => setObStep(0));
-  const b2 = document.getElementById('obBack2'); if (b2) b2.addEventListener('click', () => setObStep(1));
-  const pg = document.getElementById('obPhonGuideBtn'); if (pg) pg.addEventListener('click', () => setObStep('phonetics'));
   const pbk = document.getElementById('obPhonBackBtn'); if (pbk) pbk.addEventListener('click', () => setObStep(1));
+  const b2 = document.getElementById('obBack2'); if (b2) b2.addEventListener('click', () => setObStep('phonetics'));
   const s0 = document.getElementById('obSkip0'); if (s0) s0.addEventListener('click', enterApp);
   const s1 = document.getElementById('obSkip1'); if (s1) s1.addEventListener('click', enterApp);
   const tryBtn = document.getElementById('obTryAudioBtn');
@@ -6001,10 +6025,10 @@ window.JW_REVIEW_CONTEXT = function () {
       screen = 'Onboarding'; locationId = 'Page 1';
     } else if (!document.getElementById('obStep1').classList.contains('hidden')) {
       screen = 'Onboarding'; locationId = 'Page 2';
-    } else if (!document.getElementById('obStep2').classList.contains('hidden')) {
-      screen = 'Onboarding'; locationId = 'Page 3';
     } else if (!document.getElementById('obStepPhonetics').classList.contains('hidden')) {
-      screen = 'Onboarding'; locationId = 'Phonetics Guide';
+      screen = 'Onboarding'; locationId = 'Page 3';
+    } else if (!document.getElementById('obStep2').classList.contains('hidden')) {
+      screen = 'Onboarding'; locationId = 'Page 4';
     } else {
       screen = 'Onboarding'; locationId = 'Intro';
     }
