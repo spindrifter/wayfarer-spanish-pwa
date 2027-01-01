@@ -947,6 +947,7 @@ body {
   body { background: #fff !important; color: #000 !important; overflow: visible !important; height: auto !important; }
   .viewport-container { height: auto !important; max-width: 100% !important; }
   .hidden { display: none !important; }
+  .doorway, .reading-stage, .ws-stage-top, .wf-sheet-body, .modal-card { padding-bottom: 0 !important; }
 }
 
 .brick-item { padding: 6px 10px !important; }
@@ -1912,7 +1913,7 @@ body.wf-in-onboarding .app-header {
           <h1 class="doorway-title" style="margin-bottom:8px;">Practice, Modes &amp; Test Yourself</h1>
           <div class="doorway-note">
             <div style="margin-bottom:10px;"><strong>Smart Review (Spaced Repetition):</strong> Tracks every card automatically in the background and brings back the ones you need to practise at the right time so they stick.</div>
-            <div style="margin-bottom:10px;"><strong>Needs Practice:</strong> Keeps you right on the phrase so you can hear and practise it again.</div>
+            <div style="margin-bottom:10px;"><strong>Needs Practice:</strong> Keeps you on the phrase so you can hear it again, and puts it into your <strong>Smart Review</strong> queue so it comes back automatically until it sticks.</div>
             <div style="margin-bottom:10px;"><strong>Got It:</strong> Marks the phrase done and moves you smoothly on to the next one.</div>
             <div><strong>&#9733; Bookmark:</strong> Saves your personal favourites so you can jump back to them anytime.</div>
           </div>
@@ -4430,8 +4431,16 @@ if (closeModalBtn) closeModalBtn.addEventListener('click', () => {
       const engEl = document.getElementById('obWsEng');
       if (slotEl) slotEl.textContent = swap.es;
       if (engEl) engEl.textContent = stem.en.replace('{s}', swap.en);
-      if (typeof wsPlaySwap === 'function') {
+      const fullEs = (typeof wsRenderTemplate === 'function')
+        ? wsRenderTemplate(stem.es, swap.es, false)
+        : stem.es.replace('{s}', swap.es);
+      const file = (typeof wsBlockToFile === 'function') ? wsBlockToFile(swap.b, stem.mod) : null;
+      const cacheKey = file ? (file + '|' + swap.start + '|' + swap.dur) : '';
+      const hasCached = Boolean(cacheKey && typeof wsWavUrlCache !== 'undefined' && wsWavUrlCache[cacheKey]);
+      if (hasCached && typeof wsPlaySwap === 'function') {
         await wsPlaySwap(swap, stem);
+      } else if (typeof wsSpeakFallback === 'function') {
+        wsSpeakFallback(fullEs);
       }
     });
   }
