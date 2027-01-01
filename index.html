@@ -1850,6 +1850,28 @@ body.wf-in-onboarding #wfTocBtn { display: none !important; }
   -webkit-overflow-scrolling: touch !important;
   min-height: 0 !important;
 }
+
+/* Native full-page scrolling on iPhone Safari (fixes trapped curriculum screen) */
+html, body {
+  height: auto !important;
+  min-height: 100vh !important;
+  min-height: 100dvh !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch !important;
+}
+.viewport-container {
+  height: auto !important;
+  min-height: 100vh !important;
+  min-height: 100dvh !important;
+  overflow: visible !important;
+  padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px)) !important;
+}
+.reading-stage,
+.doorway {
+  overflow-y: visible !important;
+  flex: 1 0 auto !important;
+}
 /* TEMP_REVIEW_PAD_START — remove before public launch */
 .doorway,
 .reading-stage,
@@ -5188,7 +5210,7 @@ function closeWordSwapping() {
     tocEl.id = "wfTocBtn";
     tocEl.className = "theme-btn";
     tocEl.type = "button";
-    tocEl.innerHTML = "&#9737; Module Content";
+    tocEl.innerHTML = "Modules";
     const modSel = document.getElementById("moduleSelect");
     if (modSel && modSel.parentNode === header) {
       modSel.insertAdjacentElement("afterend", tocEl);
