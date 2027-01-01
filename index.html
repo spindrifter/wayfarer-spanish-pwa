@@ -1901,6 +1901,11 @@ html, body {
 .card-corner-actions {
   margin-bottom: 10px !important;
 }
+
+/* Extra breathing room between Speed slider and Got It / Needs Practice row */
+.interaction-zone .nav-controls {
+  margin-top: 18px !important;
+}
 /* TEMP_REVIEW_PAD_START — remove before public launch */
 .viewport-container,
 .wf-sheet-body,
@@ -3925,6 +3930,7 @@ function goToIntroHome() {
 }
 
 function renderCard(index) {
+  try { window.scrollTo(0, 0); } catch (e) {} document.documentElement.scrollTop = 0; document.body.scrollTop = 0;
   if (typeof AudioEngine !== 'undefined') AudioEngine.stopAll();
   stopPhoneticSweep();
   if (!activeCards.length) {
@@ -4475,9 +4481,11 @@ if (closeModalBtn) closeModalBtn.addEventListener('click', () => {
     });
     const dv = document.getElementById('doorwayView');
     if (dv) dv.scrollTop = 0;
+    try { window.scrollTo(0, 0); } catch (e) {} document.documentElement.scrollTop = 0; document.body.scrollTop = 0;
     updateObScrollBar();
   }
   function enterApp() {
+    try { window.scrollTo(0, 0); } catch (e) {} document.documentElement.scrollTop = 0; document.body.scrollTop = 0;
     if (typeof AudioEngine !== 'undefined') AudioEngine.init();
     document.getElementById('doorwayView').classList.add('hidden');
     document.getElementById('readingStage').classList.remove('hidden');
