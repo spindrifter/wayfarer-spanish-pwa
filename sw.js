@@ -1,4 +1,4 @@
-const CACHE_NAME = 'wayfarer-pwa-v18';
+const CACHE_NAME = 'wayfarer-pwa-v19';
 const CORE_ASSETS = ['./index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (e) => {

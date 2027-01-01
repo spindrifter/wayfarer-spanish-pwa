@@ -1811,6 +1811,26 @@ body.wf-in-onboarding .app-header {
 /* Hide duplicate Module 01 dropdown now that Module Content sits in the top header */
 #moduleSelect { display: none !important; }
 body.wf-in-onboarding #wfTocBtn { display: none !important; }
+
+/* Keep all header controls cleanly visible with zero right-edge clipping on iPhone 11 Pro */
+.app-header {
+  gap: 6px !important;
+  padding: 8px 8px !important;
+  flex-wrap: nowrap !important;
+}
+.app-header #cardCounter {
+  font-size: 11px !important;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+}
+.app-header #wfTocBtn,
+.app-header #focusDeckBtn,
+.app-header #menuBtn {
+  font-size: 11.5px !important;
+  padding: 6px 8px !important;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+}
 /* TEMP_REVIEW_PAD_START — remove before public launch */
 .doorway,
 .reading-stage,
@@ -1839,7 +1859,7 @@ body.wf-in-onboarding #wfTocBtn { display: none !important; }
         <option value="9">Module 09</option>
         <option value="10">Module 10</option>
       </select>
-      <button id="focusDeckBtn" class="theme-btn" type="button">★ Bookmarks (0)</button>
+      <button id="focusDeckBtn" class="theme-btn" type="button">★ (0)</button>
       <button id="menuBtn" class="theme-btn" type="button">☰ Menu</button>
       
     </header>
@@ -3766,7 +3786,7 @@ async function refreshStatusPills() {
   const [deck, prog] = await Promise.all([Focus.getFocusDeck(), Progression.getState()]);
   if (focusDeckBtn) {
     focusDeckBtn.classList.toggle('bm-active', Boolean(focusMode));
-    focusDeckBtn.textContent = focusMode ? `★ Exit Bookmarks (${deck.length})` : `★ Bookmarks (${deck.length})`;
+    focusDeckBtn.textContent = focusMode ? `★ Exit (${deck.length})` : `★ (${deck.length})`;
   }
   const tier = getStudyTier();
   if (moduleSelect) {
