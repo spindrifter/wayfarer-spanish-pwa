@@ -195,16 +195,28 @@ body {
 .phon-syl.active { background: var(--accent-amber); color: var(--btn-audio-bg); }
 
 .replies-toggle-btn {
-  margin-top: 12px;
+  margin-top: 14px;
   align-self: center;
-  padding: 6px 14px;
+  padding: 10px 18px;
   border-radius: 999px;
-  border: 1px solid var(--border-color);
-  background: var(--card-bg);
+  border: 2px solid var(--accent-amber);
+  background: var(--amber-soft);
   color: var(--text-main);
-  font-size: 12.5px;
-  font-weight: 600;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
   cursor: pointer;
+}
+.replies-toggle-btn:active { transform: scale(0.98); }
+@keyframes audioNudgePulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.65); }
+  50% { box-shadow: 0 0 0 8px rgba(251, 191, 36, 0); }
+}
+.audio-blocked-pulse {
+  outline: 2px solid var(--accent-amber);
+  outline-offset: 2px;
+  animation: audioNudgePulse 1.2s ease-in-out 3;
 }
 
 .replies-none { margin-top: 12px; font-size: 12px; color: var(--text-muted); font-style: italic; }
@@ -1873,9 +1885,7 @@ html, body {
   flex: 1 0 auto !important;
 }
 /* TEMP_REVIEW_PAD_START — remove before public launch */
-.doorway,
-.reading-stage,
-.ws-stage-top,
+.viewport-container,
 .wf-sheet-body,
 .modal-card {
   padding-bottom: 60vh !important;
@@ -1979,7 +1989,7 @@ html, body {
           <div class="doorway-note">
             <div style="margin-bottom:10px;"><strong>Smart Review (Spaced Repetition):</strong> Tracks every card automatically in the background and brings back the ones you need to practise at the right time so they stick.</div>
             <div style="margin-bottom:10px;"><strong>Needs Practice:</strong> Keeps you on the phrase so you can hear it again, and puts it into your <strong>Smart Review</strong> queue so it comes back automatically until it sticks.</div>
-            <div style="margin-bottom:10px;"><strong>Got It:</strong> Marks the phrase done and moves you smoothly on to the next one.</div>
+            <div style="margin-bottom:10px;"><strong>Got It:</strong> Marks the phrase done and moves you smoothly on to the next phrase/response.</div>
             <div><strong>&#9733; Bookmark:</strong> Saves your personal favourites so you can jump back to them anytime.</div>
           </div>
           <div class="doorway-note"><strong>Local Replies:</strong> Tap <strong>Play Local Replies</strong> to hear what Spaniards actually say back in real conversation. Learn replies right after each phrase, or work through all the phrases in a module first and come back to replies later &mdash; whichever suits you best.</div>
@@ -3042,7 +3052,7 @@ class AudioControllerEngine {
     if (!this.audioCtx) {
       this.audioCtx = new Ctx();
     }
-    if (this.audioCtx.state === 'suspended') {
+    if (this.audioCtx.state === 'suspended' || this.audioCtx.state === 'interrupted') {
       try { this.audioCtx.resume(); } catch (e) {}
     }
     return this.audioCtx;
@@ -3087,6 +3097,8 @@ class AudioControllerEngine {
     this._pendingStartCb = null;
     const myToken = this._pendingToken;
     if (window.__wayfarerDiag) window.__wayfarerDiag.lastAudioStatus = 'playing';
+    const _abClear = document.getElementById('audioBtn');
+    if (_abClear) _abClear.classList.remove('audio-blocked-pulse');
     if (cb) cb();
     if (this._pendingIsFallback && this._pendingClipDur > 0) {
       if (this.stopTimer) { clearTimeout(this.stopTimer); this.stopTimer = null; }
@@ -3098,7 +3110,7 @@ class AudioControllerEngine {
   }
   init() {
     const ctx = this._ensureAudioCtx();
-    if (ctx && !this._unlocked) {
+    if (ctx && (!this._unlocked || ctx.state !== 'running')) {
       try {
         const buf = ctx.createBuffer(1, 1, 22050);
         const src = ctx.createBufferSource();
@@ -3132,7 +3144,7 @@ class AudioControllerEngine {
   }
   async ensureReady() {
     const ctx = this._ensureAudioCtx();
-    if (ctx && ctx.state === 'suspended') {
+    if (ctx && (ctx.state === 'suspended' || ctx.state === 'interrupted')) {
       try { await ctx.resume(); } catch (e) {}
     }
   }
@@ -3244,6 +3256,12 @@ class AudioControllerEngine {
           window.__wayfarerDiag.lastAudioStatus = 'blocked';
           window.__wayfarerDiag.lastError = 'Audio play blocked: ' + (err && err.message ? err.message : String(err));
         }
+        const ab = document.getElementById('audioBtn');
+        if (ab) {
+          ab.classList.remove('audio-blocked-pulse');
+          void ab.offsetWidth;
+          ab.classList.add('audio-blocked-pulse');
+        }
       });
     };
 
@@ -3276,7 +3294,7 @@ class AudioControllerEngine {
 
     const ctx = this._ensureAudioCtx();
     if (ctx) {
-      if (ctx.state === 'suspended') {
+      if (ctx.state === 'suspended' || ctx.state === 'interrupted') {
         try { await ctx.resume(); } catch (e) {}
       }
       const buffer = await this._decodeModuleBuffer(mod);
